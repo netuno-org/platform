@@ -71,6 +71,10 @@ public interface BuilderBase {
         return getBuilder() instanceof ClickHouse;
     }
 
+    default boolean isOracle() {
+        return getBuilder() instanceof Oracle;
+    }
+
     default boolean sequence() {
         return isPostgreSQL() || isH2() || isDuckDB();
     }
