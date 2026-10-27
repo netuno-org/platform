@@ -71,11 +71,11 @@ public class Oracle implements Builder {
     }
 
     public void setup() {
-        throw new DBError("Oracle is only supported as an additional database yet.").setLogFatal(true);
+        coreBusiness.setup();
     }
 
     public void createIndex(String table, String column) {
-        throw new DBError("Oracle is only supported as an additional database yet.").setLogFatal(true);
+        coreBusiness.createIndex(table, column);
     }
 
     public String escapeStart() {
