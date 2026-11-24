@@ -161,6 +161,13 @@ public class Column extends ManagerBase {
                 if (this == Type.VARCHAR || this == Type.TEXT) {
                     return "String";
                 }
+            } else if (isOracle(builder)) {
+                if (this == Type.UUID) {
+                    return "varchar2(36)";
+                }
+                if (this == Type.TEXT) {
+                    return "clob";
+                }
             }
             return super.toString().toLowerCase();
         }

@@ -115,7 +115,7 @@ public class Table extends ManagerBase {
             }
             CheckExists checkExists = new CheckExists(this);
             if (!checkExists.table(name)) {
-                if (isH2() || isPostgreSQL() || isMariaDB() || isMSSQL() || isDuckDB() || isClickHouse()) {
+                if (isH2() || isPostgreSQL() || isMariaDB() || isMSSQL() || isDuckDB() || isClickHouse() || isOracle()) {
                     String columnsDefinitions = "";
                     String extraDefinitions = "";
                     for (Column column : columns) {
