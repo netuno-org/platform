@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-package org.netuno.cli.monitoring;
+package org.netuno.cli.monitorization;
 
 import com.vdurmont.emoji.EmojiParser;
 import java.io.IOException;
@@ -34,7 +34,7 @@ import org.apache.logging.log4j.Logger;
 import org.netuno.cli.Config;
 import org.netuno.cli.MainArg;
 import org.netuno.cli.utils.ConfigScript;
-import org.netuno.cli.utils.OS;
+import org.netuno.cli.utils.Terminal;
 import org.netuno.psamata.Values;
 import org.netuno.psamata.io.InputStream;
 import oshi.SystemInfo;
@@ -51,7 +51,7 @@ import picocli.CommandLine;
  * 
  * @author Eduardo Fonseca Velasques - @eduveks
  */
-@CommandLine.Command(name = "stats", helpCommand = true, description = "Monitoring statistics.")
+@CommandLine.Command(name = "stats", helpCommand = true, description = "Monitorization statistics.")
 public class Stats implements MainArg {
     
     private static Logger logger = LogManager.getLogger(Stats.class);
@@ -95,7 +95,7 @@ public class Stats implements MainArg {
         if (logLines.length >= 2) {
             beforeEntry = Values.fromJSON(logLines[logLines.length - 2]);
         } else {
-            System.err.println(OS.consoleOutput("@|red Not enough log entries|@"));
+            System.err.println(Terminal.render("@|red Not enough log entries|@"));
             return;
         }
         Values afterEntry = Values.fromJSON(logLines[logLines.length - 1]);
@@ -334,7 +334,7 @@ public class Stats implements MainArg {
 
         NumberFormat numberFormat = new DecimalFormat("###,##0.0");
         String output = 
-                EmojiParser.parseToUnicode(":eyes:") + " "+ entryAfter.getString("moment") +" - Monitoring Statistics:\n"
+                EmojiParser.parseToUnicode(":eyes:") + " "+ entryAfter.getString("moment") +" - Monitorization Statistics:\n"
                 + "\t"+ (
                     entryBefore.getValues("cpu").getBoolean("critical") 
                         || entryAfter.getValues("cpu").getBoolean("critical") 
