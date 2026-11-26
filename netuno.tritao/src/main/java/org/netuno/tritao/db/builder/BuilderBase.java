@@ -76,7 +76,7 @@ public interface BuilderBase {
     }
 
     default boolean sequence() {
-        return isPostgreSQL() || isH2() || isDuckDB();
+        return isPostgreSQL() || isH2() || isDuckDB() || isOracle();
     }
 
     default boolean isId(String id) {
@@ -115,7 +115,7 @@ public interface BuilderBase {
         }
         String insertCommand = "insert into "
                 + getBuilder().escape(tableName) +"("
-                + getBuilder().escapeStart() + data.keysToString(getBuilder().escapeEnd() +", "+ getBuilder().escapeStart()) + getBuilder().escapeEnd()
+                + getBuilder().escapeStart() + (isOracle() ? data.keysToString(getBuilder().escapeEnd() +", "+ getBuilder().escapeStart()).toUpperCase() : data.keysToString(getBuilder().escapeEnd() +", "+ getBuilder().escapeStart())) + getBuilder().escapeEnd()
                 +") values("
                 + data.valuesToString(", ", new Values()
                         .set("booleanTrue", getBuilder().booleanTrue())

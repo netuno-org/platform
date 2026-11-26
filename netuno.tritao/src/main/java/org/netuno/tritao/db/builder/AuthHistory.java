@@ -50,14 +50,16 @@ public interface AuthHistory extends BuilderBase {
         if (ip != null && !ip.isBlank() && !ip.equals("0.0.0.0")) {
             where += " AND ip = '" + DB.sqlInjection(ip) + "'";
         }
-        where += " AND moment >= '" + DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").format(LocalDateTime.now().minusMinutes(authAttemptsInterval)) + "'";
+        where += " AND moment >= " + (isOracle() ? "TIMESTAMP " : "") + "'" + DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").format(LocalDateTime.now().minusMinutes(authAttemptsInterval)) + "'";
         String order = " ORDER BY moment DESC";
         String sql = "SELECT ";
         if (isMSSQL()) {
             sql += " TOP "+ authAttemptsMaxFails;
         }
         sql += select + " FROM " + from + where + order;
-        if (!isMSSQL()) {
+        if (isOracle()) {
+            sql += " FETCH FIRST "+ authAttemptsMaxFails +" ROWS ONLY";
+        } else if (!isMSSQL()) {
             sql += " LIMIT "+ authAttemptsMaxFails;
         }
         List<Values> rows = getExecutor().query(sql);
@@ -180,7 +182,9 @@ public interface AuthHistory extends BuilderBase {
             sql += " TOP 1";
         }
         sql += select + " FROM " + from + where + order;
-        if (!isMSSQL()) {
+        if (isOracle()) {
+            sql += " FETCH FIRST 1 ROWS ONLY";
+        } else if (!isMSSQL()) {
             sql += " LIMIT 1";
         }
         List<Values> results = getExecutor().query(sql);
@@ -200,7 +204,7 @@ public interface AuthHistory extends BuilderBase {
         String order = " ORDER BY moment DESC";
         int pageSize = 10;
         String sql = "SELECT "+ select + " FROM " + from + where + order;
-        if (isMSSQL()) {
+        if (isMSSQL() || isOracle()) {
             sql += " OFFSET "+ (page * pageSize) +" ROWS";
             sql += " FETCH NEXT "+ pageSize +" ROWS ONLY";
         } else {

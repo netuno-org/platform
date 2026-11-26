@@ -36,7 +36,7 @@ public interface User extends BuilderBase {
         if (term.equals("")) {
             return null;
         }
-        String select = " * ";
+        String select = " netuno_user.* ";
         String from = " netuno_user inner join netuno_group on netuno_user.group_id = netuno_group.id ";
         String where = "where 1 = 1 ";
         where += " and (lower(" + getBuilder().escape("user") + ") = lower(?)";
@@ -56,7 +56,7 @@ public interface User extends BuilderBase {
         if (user.equals("") || pass.equals("")) {
             return null;
         }
-        String select = " * ";
+        String select = " netuno_user.* ";
         String from = " netuno_user inner join netuno_group on netuno_user.group_id = netuno_group.id ";
         String where = "where 1 = 1 ";
         where += " and (lower(" + getBuilder().escape("user") + ") = lower(?)";
@@ -83,7 +83,7 @@ public interface User extends BuilderBase {
     }
 
     default List<Values> selectUserSearch(String term) {
-        String select = " *, "
+        String select = " netuno_user.*, "
                 + "(select netuno_group.name from netuno_group where netuno_group.id = netuno_user.group_id) as group_name, "
                 + "(select netuno_group.netuno_group from netuno_group where netuno_group.id = netuno_user.group_id) as netuno_group ";
         String from = " netuno_user ";
@@ -105,7 +105,7 @@ public interface User extends BuilderBase {
     }
 
     default List<Values> selectUsersByIdAndGroupId(String user_id, String group_id) {
-        String select = " *, (select netuno_group.name from netuno_group where netuno_group.id = netuno_user.group_id) as group_name ";
+        String select = " netuno_user.*, (select netuno_group.name from netuno_group where netuno_group.id = netuno_user.group_id) as group_name ";
         String from = " netuno_user ";
         String where = "where 1 = 1 ";
         if (!user_id.equals("") && !user_id.equals("0")) {
@@ -120,7 +120,7 @@ public interface User extends BuilderBase {
     }
 
     default List<Values> selectUserByEmail(String email) {
-        String select = " *, (select netuno_group.name from netuno_group where netuno_group.id = netuno_user.group_id) as group_name ";
+        String select = " netuno_user.*, (select netuno_group.name from netuno_group where netuno_group.id = netuno_user.group_id) as group_name ";
         String from = " netuno_user ";
         String where = "where 1 = 1 ";
         if (!email.equals("") && !email.isEmpty() && !email.isBlank()) {
@@ -132,7 +132,7 @@ public interface User extends BuilderBase {
     }
 
     default List<Values> selectUserByNonce(String nonce) {
-        String select = " *, (select netuno_group.name from netuno_group where netuno_group.id = netuno_user.group_id) as group_name ";
+        String select = " netuno_user.*, (select netuno_group.name from netuno_group where netuno_group.id = netuno_user.group_id) as group_name ";
         String from = " netuno_user ";
         String where = "where 1 = 1 ";
         if (!nonce.equals("") && !nonce.isEmpty() && !nonce.isBlank()) {
@@ -144,7 +144,7 @@ public interface User extends BuilderBase {
     }
 
     default Values getUser(String user) {
-        String select = " * ";
+        String select = " netuno_user.* ";
         String from = " netuno_user ";
         String where = "where 1 = 1 ";
         where += " and " + getBuilder().escape("user") + " = '" + DB.sqlInjection(user) + "'";
@@ -171,7 +171,7 @@ public interface User extends BuilderBase {
         if (uid.isEmpty() || uid.equals("0")) {
             return null;
         }
-        String select = " *, (select netuno_group.name from netuno_group where netuno_group.id = netuno_user.group_id) as group_name ";
+        String select = " netuno_user.*, (select netuno_group.name from netuno_group where netuno_group.id = netuno_user.group_id) as group_name ";
         String from = " netuno_user ";
         String where = "where 1 = 1 ";
         if (!uid.equals("")) {
@@ -195,7 +195,7 @@ public interface User extends BuilderBase {
     }
 
     default List<Values> selectUserOther(String id, String name, String user) {
-        String select = " * ";
+        String select = " netuno_user.* ";
         String from = " netuno_user ";
         String where = "where 1 = 1 ";
         if (!id.equals("") && !id.equals("0")) {

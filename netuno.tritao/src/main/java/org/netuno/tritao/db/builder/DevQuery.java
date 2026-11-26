@@ -11,7 +11,7 @@ public interface DevQuery extends BuilderBase {
         String sql = "SELECT * FROM netuno_query_history";
         sql += " ORDER BY moment DESC";
         int pageSize = 10;
-        if (isMSSQL()) {
+        if (isMSSQL() || isOracle()) {
             if (page > 0) {
                 sql += " OFFSET "+ (page * pageSize) +" ROWS";
             }
@@ -67,7 +67,7 @@ public interface DevQuery extends BuilderBase {
         String sql = "SELECT * FROM netuno_query_stored";
         sql += " ORDER BY name DESC";
         int pageSize = 10;
-        if (isMSSQL()) {
+        if (isMSSQL() || isOracle()) {
             if (page > 0) {
                 sql += " OFFSET "+ (page * pageSize) +" ROWS";
             }

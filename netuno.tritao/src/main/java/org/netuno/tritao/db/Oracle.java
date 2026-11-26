@@ -28,7 +28,7 @@ import java.util.List;
 
 /**
  * Oracle Database Builder - Core Operations
- * @author Eduardo Fonseca Velasques - @eduveks
+ * @author Jailton Araujo Santos - @JailtonAraujo
  */
 public class Oracle implements Builder {
 
@@ -86,12 +86,15 @@ public class Oracle implements Builder {
         return "\"";
     }
 
+    /**
+     * Oracle folds unquoted identifiers to uppercase.
+     */
     public String escape(String data) {
-        return escapeStart() + data + escapeEnd();
+        return escapeStart() + data.toUpperCase() + escapeEnd();
     }
 
     public String getUUIDFunction() {
-        return "uuid()";
+        return "lower(regexp_replace(rawtohex(sys_guid()), '(.{8})(.{4})(.{4})(.{4})(.{12})', '\\1-\\2-\\3-\\4-\\5'))";
     }
 
     public String getCurrentTimeStampFunction() {
@@ -115,7 +118,7 @@ public class Oracle implements Builder {
     }
 
     public String unaccent(String input) {
-        return "nlssort("+ input +", 'NLS_SORT=BINARY_AI')";
+        return "("+ input +" collate binary_ai)";
     }
 
     public String searchComparison(String input) {

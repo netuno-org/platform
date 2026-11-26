@@ -65,7 +65,7 @@ public class Table extends ManagerBase {
             String oldRawSQLName = DB.sqlInjectionRawName(oldName);
             String newRawSQLName = DB.sqlInjectionRawName(newName);
             if (!new CheckExists(this).table(newRawSQLName)) {
-                if (isH2() || isPostgreSQL() || isDuckDB()) {
+                if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
                     getExecutor().execute("alter table " + getBuilder().escape(oldRawSQLName) + " rename to " + getBuilder().escape(newRawSQLName) + "");
                 } else if (isMariaDB() || isClickHouse()) {
                     getExecutor().execute("rename table " + getBuilder().escape(oldRawSQLName) + " to " + getBuilder().escape(newRawSQLName) + "");
@@ -158,7 +158,7 @@ public class Table extends ManagerBase {
                                 column +";";
                         if (isPostgreSQL() || isH2() || isDuckDB() || isClickHouse()) {
                             alterTableCommands += command;
-                        } else if (isMariaDB() || isMSSQL()) {
+                        } else if (isMariaDB() || isMSSQL() || isOracle()) {
                             getExecutor().execute(command);
                         } else {
                             throw new Exception("Not supported!");

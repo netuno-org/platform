@@ -134,7 +134,7 @@ public class Link extends ManagerBase {
 
     public String getQuery(int limit) {
         String query = queryBuilder(link, filter, deep) + (
-                isMSSQL() ? " offset 0 rows fetch next "+ limit +" rows only" :
+                isMSSQL() || isOracle() ? " offset 0 rows fetch next "+ limit +" rows only" :
                         " limit "+ limit
         );
         return query;

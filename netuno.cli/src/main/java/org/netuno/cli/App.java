@@ -39,7 +39,7 @@ public class App implements MainArg {
     @CommandLine.Option(names = { "-n", "name" }, paramLabel = "demo", description = "Create or rebuild all default files and folders to an application.")
     protected String name = "";
 
-    @CommandLine.Option(names = { "-e", "engine" }, paramLabel = "pg", description = "Set your database engine: h2, pg, mariadb, mssql...")
+    @CommandLine.Option(names = { "-e", "engine" }, paramLabel = "pg", description = "Set your database engine: h2, pg, mariadb, mssql, oracle...")
     protected String dbEngine = "";
 
     @CommandLine.Option(names = { "-h", "host" }, paramLabel = "localhost", description = "Set your database host name")
@@ -131,6 +131,7 @@ public class App implements MainArg {
                     System.out.println(Terminal.render("\t@|green 2|@ - PostgreSQL"));
                     System.out.println(Terminal.render("\t@|green 3|@ - MariaDB"));
                     System.out.println(Terminal.render("\t@|green 4|@ - Microsoft SQL Server"));
+                    System.out.println(Terminal.render("\t@|green 5|@ - Oracle (23ai or later)"));
                     System.out.print(Terminal.render("@|yellow Choose your database:|@ @|cyan [1]|@ "));
                     String option = scanner.nextLine();
                     if (option.isEmpty() || option.equals("1")) {
@@ -141,6 +142,8 @@ public class App implements MainArg {
                         dbEngine = "mariadb";
                     } else if (option.equals("4")) {
                         dbEngine = "mssql";
+                    } else if (option.equals("5")) {
+                        dbEngine = "oracle";
                     }
                 }
                 if (!dbEngine.isEmpty()) {
@@ -166,6 +169,7 @@ public class App implements MainArg {
                                 (dbEngine.equals("pg") ? "5432" :
                                         dbEngine.equals("mariadb") ? "3306" :
                                                 dbEngine.equals("mssql") ? "1433" :
+                                                dbEngine.equals("oracle") ? "1521" :
                                                         "")
                                 +"]|@ "));
                         dbPort = scanner.nextLine();
@@ -176,6 +180,8 @@ public class App implements MainArg {
                                 dbPort = "3306";
                             } else if (dbEngine.equals("mssql")) {
                                 dbPort = "1433";
+                            } else if (dbEngine.equals("oracle")) {
+                                dbPort = "1521";
                             }
                         }
                     }
@@ -209,6 +215,11 @@ public class App implements MainArg {
                 System.out.println("When using PostgreSQL execute this command below in your database before start the Netuno Server:");
                 System.out.println();
                 System.out.println(Terminal.render("@|yellow CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\";|@"));
+                System.out.println();
+            }
+            if (dbEngine.equalsIgnoreCase("oracle")) {
+                System.out.println();
+                System.out.println("When using Oracle the database name is the service name (e.g. FREEPDB1) and the user schema will hold the Netuno tables.");
                 System.out.println();
             }
             if (!dbEngine.equals("h2")) {
