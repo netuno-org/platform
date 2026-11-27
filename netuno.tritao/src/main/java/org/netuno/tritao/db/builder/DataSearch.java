@@ -218,14 +218,22 @@ public interface DataSearch extends BuilderBase, TableSelect, TableDesignSelect 
         if (offset < 0) {
             offset = 0;
         }
-        if (!orderBy.equals("")) {
+        if (!orderBy.equals("") && isOracle()) {
+            java.util.regex.Matcher orderByMatcher = java.util.regex.Pattern.compile("\\[([^\\]]*)\\]").matcher(orderBy);
+            StringBuilder orderByEscaped = new StringBuilder();
+            while (orderByMatcher.find()) {
+                orderByMatcher.appendReplacement(orderByEscaped, java.util.regex.Matcher.quoteReplacement(getBuilder().escape(orderByMatcher.group(1))));
+            }
+            orderByMatcher.appendTail(orderByEscaped);
+            order += "," + orderByEscaped;
+        } else if (!orderBy.equals("")) {
             order += "," + orderBy.replace("[", getBuilder().escapeStart()).replace("]", getBuilder().escapeEnd());
         }
         if (!order.equals("")) {
             order = " order by " + order.substring(1);
         }
         String search = "select ".concat(fields).concat(" from ").concat(tables).concat(filters).concat(order);
-        if (isMSSQL()) {
+        if (isMSSQL() || isOracle()) {
             if (order.isEmpty() && (offset > 0 || length > 0)) {
                 search += " order by 1";
             }
