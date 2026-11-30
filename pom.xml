@@ -39,7 +39,7 @@
         <groovy.version>5.1.2</groovy.version>
         <jruby.version>10.1.1.0</jruby.version>
         <kotlin.version>2.4.21</kotlin.version>
-        <javet.swc4j.version>2.2.0</javet.swc4j.version>
+        <javet.swc4j.version>2.3.0</javet.swc4j.version>
         <arrow.version>2.2.3</arrow.version>
         <jjwt.version>0.13.0</jjwt.version>
         <apache.poi.version>6.0.0</apache.poi.version>
