@@ -43,17 +43,6 @@ import java.util.Set;
 public class DBExecutor {
 
     private static Logger logger = LogManager.getLogger(DBExecutor.class);
-
-    private static final Set<String> ORACLE_RESERVED_IDENTIFIERS = Set.of("uid", "user", "lock");
-
-    private static final Set<String> ORACLE_FROM_CLAUSE_START = Set.of("from", "join");
-
-    private static final Set<String> ORACLE_FROM_CLAUSE_END = Set.of(
-            "select", "where", "on", "using", "group", "order", "having",
-            "union", "intersect", "minus", "except", "offset", "fetch",
-            "connect", "start", "window", "set", "values", "returning", "with"
-    );
-
     private List<DBConnection> dbConnections = new ArrayList<DBConnection>();
     private Proteu proteu = null;
     private Hili hili = null;
@@ -139,6 +128,13 @@ public class DBExecutor {
      * Adapts generic SQL to Oracle, outside of literals and quoted names
      */
     private static String normalizeOracleSQL(String sql) {
+        Set<String> ORACLE_RESERVED_IDENTIFIERS = Set.of("uid", "user", "lock");
+        Set<String> ORACLE_FROM_CLAUSE_START = Set.of("from", "join");
+        Set<String> ORACLE_FROM_CLAUSE_END = Set.of(
+            "select", "where", "on", "using", "group", "order", "having",
+            "union", "intersect", "minus", "except", "offset", "fetch",
+            "connect", "start", "window", "set", "values", "returning", "with"
+        );
         StringBuilder result = new StringBuilder(sql.length() + 16);
         Deque<Boolean> fromClause = new ArrayDeque<>();
         fromClause.push(false);
