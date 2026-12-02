@@ -19,6 +19,7 @@ package org.netuno.cli.ws;
 
 import java.io.IOException;
 import java.net.Socket;
+import java.net.SocketException;
 import java.nio.ByteBuffer;
 import java.util.Map;
 import java.util.UUID;
@@ -66,6 +67,51 @@ public class WSEndpoint {
     private OutputStream streamOutput = null;
     
     private Semaphore streamSemaphore = new Semaphore(1);
+
+    private void openStream(Session session) {
+        try {
+            closeStream();
+            streamSocket = new Socket("127.0.0.1", Config.getPort());
+            streamOutput = new OutputStream(streamSocket.getOutputStream());
+            streamOutput.println("GET "+ this.config.getString("service") +" HTTP/1.1");
+            streamOutput.println("Host: "+ this.app.replace("_", "-"));
+            streamOutput.println("WS-App: "+ this.app);
+            streamOutput.println("WS-Session-Id: "+ session.getId());
+            if (this.config.getValues("config") != null) {
+                streamOutput.println("WS-Config: "+ this.config.getValues("config").toJSON());
+            }
+            streamOutput.println("WS-QS: "+ new Values(session.getRequestURI().getQuery(), "&", "=").toJSON());
+            streamOutput.println("WS-Stream: true");
+            streamOutput.println("WS-Message-Boundary: ----//>"+ UUID.randomUUID() +"<//----");
+            if (cookie != null && !cookie.isEmpty()) {
+                streamOutput.println("Cookie: "+ cookie);
+            }
+            if (authorization != null && !authorization.isEmpty()) {
+                streamOutput.println("Authorization: "+ authorization);
+            }
+            streamOutput.println("Content-Type: application/octet-stream");
+            streamOutput.println("Content-Length: "+ Long.MAX_VALUE);
+            streamOutput.println();
+        } catch (IOException ex) {
+            String urlService = App.getURL(this.app, this.config.getString("service"));
+            logger.warn("Starting connecting to stream "+ urlService +" of the app "+ this.app +".", ex);
+        }
+    }
+
+    private void closeStream() {
+        if (streamOutput != null) {
+            try {
+                streamOutput.close();
+            } catch (Throwable t) {}
+            streamOutput = null;
+        }
+        if (streamSocket != null) {
+            try {
+                streamSocket.close();
+            } catch (Throwable t) {}
+            streamSocket = null;
+        }
+    }
     
     @OnOpen
     public void onWebSocketConnect(Session session, EndpointConfig config) {
@@ -134,31 +180,7 @@ public class WSEndpoint {
                     response.toString()
             );
         } else {
-            try {
-                streamSocket = new Socket("127.0.0.1", Config.getPort());
-                streamOutput = new OutputStream(streamSocket.getOutputStream());
-                streamOutput.println("GET "+ this.config.getString("service") +" HTTP/1.1");
-                streamOutput.println("Host: "+ this.app.replace("_", "-"));
-                streamOutput.println("WS-App: "+ this.app);
-                streamOutput.println("WS-Session-Id: "+ session.getId());
-                if (this.config.getValues("config") != null) {
-                    streamOutput.println("WS-Config: "+ this.config.getValues("config").toJSON());
-                }
-                streamOutput.println("WS-QS: "+ new Values(session.getRequestURI().getQuery(), "&", "=").toJSON());
-                streamOutput.println("WS-Stream: true");
-                streamOutput.println("WS-Message-Boundary: ----//>"+ UUID.randomUUID() +"<//----");
-                if (cookie != null && !cookie.isEmpty()) {
-                    streamOutput.println("Cookie: "+ cookie);
-                }
-                if (authorization != null && !authorization.isEmpty()) {
-                    streamOutput.println("Authorization: "+ authorization);
-                }
-                streamOutput.println("Content-Type: application/octet-stream");
-                streamOutput.println("Content-Length: "+ Long.MAX_VALUE);
-                streamOutput.println();
-            } catch (IOException ex) {
-                logger.warn("Starting connecting to stream "+ urlService +" of the app "+ this.app +".", ex);
-            }
+            openStream(session);
         }
     }
 
@@ -189,7 +211,10 @@ public class WSEndpoint {
                 logger.warn("Web socket service endpoint of the "+ this.app +" app not found the configuration to service "+ urlServicePath +".");
                 return;
             }
-            if (streamSocket != null) {
+            if (streamSocket == null || streamSocket.isClosed()) {
+                openStream(session);
+            }
+            for (int repeat = 0; true; repeat++) {
                 try {
                     byte[] bytes = message.getBytes();
                     streamOutput.write(bytes);
@@ -198,11 +223,17 @@ public class WSEndpoint {
                     this.data.set("streamedBinary", false);
                     this.data.set("streamBytesLength", bytes.length);
                     streamSemaphore.release();
+                } catch (SocketException e) {
+                    if (repeat > 0) {
+                        logger.warn("A text message was received in session "+ session.getId() +" with bytes length "+ message.length() +", but no stream was connected to deliver it.", e);
+                        break;
+                    }
+                    openStream(session);
+                    continue;
                 } catch (IOException ex) {
                     logger.warn("Error sending binary stream.", ex);
                 }
-            } else {
-                logger.warn("A text message was received in session "+ session.getId() +" with bytes length "+ message.length() +", but no stream was connected to deliver it.");
+                break;
             }
             return;
         }
@@ -306,7 +337,10 @@ public class WSEndpoint {
         if (!this.config.getBoolean("enabled", true)) {
             return;
         }
-        if (streamSocket != null) {
+        if (streamSocket == null || streamSocket.isClosed()) {
+            openStream(session);
+        }
+        for (int repeat = 0; true; repeat++) {
             try {
                 byte[] bytes = byteBuffer.array();
                 streamOutput.write(bytes);
@@ -315,11 +349,17 @@ public class WSEndpoint {
                 this.data.set("streamedBinary", true);
                 this.data.set("streamBytesLength", bytes.length);
                 streamSemaphore.release();
+            } catch (SocketException e) {
+                if (repeat > 0) {
+                    logger.warn("A binary message was received in session "+ session.getId() +" with bytes length "+ byteBuffer.remaining() +", but no stream was connected to deliver it.", e);
+                    break;
+                }
+                openStream(session);
+                continue;
             } catch (IOException ex) {
                 logger.warn("Error sending binary stream.", ex);
             }
-        } else {
-            logger.warn("A binary message was received in session "+ session.getId() +" with bytes length "+ byteBuffer.remaining() +", but no stream was connected to deliver it.");
+            break;
         }
     }
 
@@ -358,22 +398,7 @@ public class WSEndpoint {
                                 urlService,
                                 response.toString());
             }
-            if (streamOutput != null) {
-                try {
-                    streamOutput.close();
-                    streamOutput = null;
-                } catch (IOException ex) {
-                    logger.warn("Error closing output stream.", ex);
-                }
-            }
-            if (streamSocket != null) {
-                try {
-                    streamSocket.close();
-                    streamSocket = null;
-                } catch (IOException ex) {
-                    logger.warn("Error closing socket stream.", ex);
-                }
-            }
+            closeStream();
         }
         this.data.clear();
     }
