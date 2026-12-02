@@ -49,6 +49,8 @@ public class DBVersion extends ManagerBase {
                 dbVersion = getExecutor().queryFirst("SELECT version() AS version");
             } else if (isMariaDB() || isMSSQL()) {
                 dbVersion = getExecutor().queryFirst("SELECT @@version AS version");
+            } else if (isOracle()) {
+                dbVersion = getExecutor().queryFirst("SELECT version_full AS version FROM product_component_version");
             }
             if (dbVersion != null) {
                 textVersion = dbVersion.getString("version");

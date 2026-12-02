@@ -57,10 +57,7 @@ public class Time extends ComponentBase {
 
     public Component setValues(String prefix, Values values) {
         super.setValues(prefix, values);
-        value = getDataStructure().get(0).getValue();
-        if (value.indexOf(' ') > 0) {
-            value = value.substring(0, value.indexOf(' '));
-        }
+        value = extractTime(getDataStructure().getFirst().getValue());
         try {
         	dateFormat.parse(value);
         } catch (ParseException e) {
@@ -69,7 +66,7 @@ public class Time extends ComponentBase {
         if (value.length() == 5) {
         	value += ":00";
         }
-        getDataStructure().get(0).setValue(value);
+        getDataStructure().getFirst().setValue(value);
         return this;
     }
 
@@ -114,7 +111,27 @@ public class Time extends ComponentBase {
         return value;
     }
 
+    private static String extractTime(String value) {
+        if (value == null) {
+            return "";
+        }
+        value = value.trim();
+        int separator = value.indexOf(' ');
+        if (separator <= 0) {
+            separator = value.indexOf('T');
+        }
+        if (separator > 0) {
+            value = value.substring(separator + 1).trim();
+        }
+        int fraction = value.indexOf('.');
+        if (fraction > 0) {
+            value = value.substring(0, fraction);
+        }
+        return value;
+    }
+
     public static java.sql.Time parse(String value) {
+        value = extractTime(value);
         if (value.length() == 5) {
             value += ":00";
         }

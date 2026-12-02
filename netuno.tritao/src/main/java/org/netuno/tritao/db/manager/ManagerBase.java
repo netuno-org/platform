@@ -117,4 +117,8 @@ public abstract class ManagerBase implements BuilderBase {
     public static boolean isMSSQL(Builder builder) {
         return builder instanceof MSSQL;
     }
+
+    public static boolean isOracle(Builder builder) {
+        return builder instanceof Oracle;
+    }
 }

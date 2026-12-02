@@ -76,7 +76,7 @@ public interface DataLog extends BuilderBase {
         }
         sql += " ORDER BY moment DESC";
         int pageSize = 10;
-        if (isMSSQL()) {
+        if (isMSSQL() || isOracle()) {
             if (page > 0) {
                 sql += " OFFSET "+ (page * pageSize) +" ROWS";
             }

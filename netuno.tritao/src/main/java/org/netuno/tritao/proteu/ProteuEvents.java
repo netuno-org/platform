@@ -458,6 +458,24 @@ public class ProteuEvents implements Events {
                         config.setDataSource(new DataSourceImpl(url, info));
                         loadHikariConfig(app, config, db);
                         org.netuno.proteu.Config.getDataSources().set(Config.getDBKey(proteu, key), new HikariDataSource(config));
+                    } else if (dbEngine.equalsIgnoreCase("oracle") || dbEngine.equalsIgnoreCase("ora")) {
+                        HikariConfig config = new HikariConfig();
+                        config.setDriverClassName("oracle.jdbc.OracleDriver");
+
+                        if (db.hasKey("url")) {
+                            config.setJdbcUrl(db.getString("url"));
+                        } else {
+                            config.setJdbcUrl("jdbc:oracle:thin:@//"
+                                    + db.getString("host", "localhost")
+                                    + ":"
+                                    + db.getInt("port", 1521)
+                                    + "/"
+                                    + db.getString("name", app));
+                        }
+                        config.setUsername(db.getString("username"));
+                        config.setPassword(db.getString("password"));
+                        loadHikariConfig(app, config, db);
+                        org.netuno.proteu.Config.getDataSources().set(Config.getDBKey(proteu, key), new HikariDataSource(config));
                     } else {
                         String message = "App "+ app +" with invalid database engine: "+ dbEngine;
                         throw new DBError(message).setLogFatal(true);
@@ -510,6 +528,9 @@ public class ProteuEvents implements Events {
             } else if (dbEngine.equalsIgnoreCase("clickhouse")
                     || dbEngine.equalsIgnoreCase("ch")) {
                 builder = new org.netuno.tritao.db.ClickHouse(proteu, hili, key);
+            } else if (dbEngine.equalsIgnoreCase("oracle")
+                    || dbEngine.equalsIgnoreCase("ora")) {
+                builder = new org.netuno.tritao.db.Oracle(proteu, hili, key);
             }
             proteu.getConfig().set("_database:builder:"+ key, builder);
             proteu.getConfig().set("_database:naming:base:"+ key, "");

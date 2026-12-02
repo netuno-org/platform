@@ -66,7 +66,7 @@ public class Sequence extends ManagerBase {
     }
 
     public boolean supported() {
-        return isH2() || isPostgreSQL() || isDuckDB();
+        return isH2() || isPostgreSQL() || isDuckDB() || isOracle();
     }
 
     public Sequence create(String name) {
@@ -76,7 +76,7 @@ public class Sequence extends ManagerBase {
     public Sequence create(String name, int startWith) {
         try {
             String rawSQLName = DB.sqlInjectionRawName(name);
-            if ((isH2() || isPostgreSQL() || isDuckDB())
+            if ((isH2() || isPostgreSQL() || isDuckDB() || isOracle())
                 && !new CheckExists(this).sequence(rawSQLName)
             ) {
                 getExecutor().execute("create sequence "+ getBuilder().appendIfNotExists() +" " + getBuilder().escape(rawSQLName) + " start with " + startWith + ";");
@@ -89,7 +89,7 @@ public class Sequence extends ManagerBase {
 
     public Sequence drop(String name) {
         try {
-            if ((isH2() || isPostgreSQL() || isDuckDB())
+            if ((isH2() || isPostgreSQL() || isDuckDB() || isOracle())
                 && new CheckExists(this).sequence(name)
             ) {
                 getExecutor().execute("drop sequence "+ getBuilder().appendIfExists() +" "+ getBuilder().escape(DB.sqlInjectionRawName(name)) + "");
@@ -110,6 +110,8 @@ public class Sequence extends ManagerBase {
                     drop(oldRawSQLName);
                 } else if (isPostgreSQL() || isDuckDB()) {
                     getExecutor().execute("alter sequence " + getBuilder().escape(oldRawSQLName) + " rename to " + getBuilder().escape(newRawSQLName) + "");
+                } else if (isOracle()) {
+                    getExecutor().execute("rename " + getBuilder().escape(oldRawSQLName) + " to " + getBuilder().escape(newRawSQLName));
                 }
             }
         } catch (Exception e) {
@@ -137,6 +139,8 @@ public class Sequence extends ManagerBase {
                 value = getExecutor().query("select current_value from information_schema.sequences where sequence_name = " + getBuilder().escape(DB.sqlInjectionRawName(sequenceName)) + "").get(0).getInt("current_value");
             } else if (isPostgreSQL() || isDuckDB()) {
                 value = getExecutor().query("select last_value from " + getBuilder().escape(DB.sqlInjectionRawName(sequenceName)) + "").get(0).getInt("last_value");
+            } else if (isOracle()) {
+                value = getExecutor().query("select last_number from user_sequences where sequence_name = upper('" + DB.sqlInjectionRawName(sequenceName) + "')").get(0).getInt("last_number");
             }
             return value <= 0 ? 1 : value;
         } catch (Exception e) {
@@ -145,13 +149,20 @@ public class Sequence extends ManagerBase {
     }
 
     public String commandNextValue(String sequenceName) {
+        if (isOracle()) {
+            return getBuilder().escape(sequenceName) +".nextval";
+        }
         return "nextval('"+ sequenceName +"')";
     }
 
     public Sequence restart(String sequenceName, int nextValue) {
         try {
-            if (isH2() || isPostgreSQL() || isDuckDB()) {
-                getExecutor().execute("alter sequence " + getBuilder().escape(sequenceName) + " restart with " + nextValue + ";");
+            if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
+                if (isOracle()) {
+                    getExecutor().execute("alter sequence " + getBuilder().escape(sequenceName) + " restart start with " + nextValue);
+                } else {
+                    getExecutor().execute("alter sequence " + getBuilder().escape(sequenceName) + " restart with " + nextValue + ";");
+                }
             }
         } catch (Exception e) {
             throw new DBError(e).setLogFatal("Restarting sequence "+ sequenceName +" with "+ nextValue +".");
@@ -162,7 +173,7 @@ public class Sequence extends ManagerBase {
 
     public Sequence restart(String sequenceName, String tableName, String column) {
         try {
-            if (isH2() || isPostgreSQL() || isDuckDB()) {
+            if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
                 List<Values> result = getExecutor().query("select max(" + getBuilder().escape(column) + ") from " + getBuilder().escape(tableName));
                 if (result.size() == 1) {
                     int total = Integer.parseInt(result.get(0).values().iterator().next().toString());

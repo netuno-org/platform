@@ -32,6 +32,9 @@ import org.netuno.tritao.hili.Hili;
 import java.text.DateFormat;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Set;
 
 /**
  * Database Executor
@@ -40,7 +43,6 @@ import java.util.ArrayList;
 public class DBExecutor {
 
     private static Logger logger = LogManager.getLogger(DBExecutor.class);
-
     private List<DBConnection> dbConnections = new ArrayList<DBConnection>();
     private Proteu proteu = null;
     private Hili hili = null;
@@ -104,8 +106,112 @@ public class DBExecutor {
         }
     }
 
+    private boolean isOracle() {
+        return proteu.getConfig().get("_database:builder:"+ key) instanceof Oracle;
+    }
+
+    private String prepareOracleSQL(String sql) {
+        String trimmed = sql.trim();
+        while (trimmed.endsWith(";")) {
+            trimmed = trimmed.substring(0, trimmed.length() - 1).trim();
+        }
+        return normalizeOracleSQL(trimmed);
+    }
+
+    private static String normalizeOracleSQL(String sql) {
+        Set<String> ORACLE_RESERVED_IDENTIFIERS = Set.of("uid", "user", "lock");
+        Set<String> ORACLE_FROM_CLAUSE_START = Set.of("from", "join");
+        Set<String> ORACLE_FROM_CLAUSE_END = Set.of(
+            "select", "where", "on", "using", "group", "order", "having",
+            "union", "intersect", "minus", "except", "offset", "fetch",
+            "connect", "start", "window", "set", "values", "returning", "with"
+        );
+        StringBuilder result = new StringBuilder(sql.length() + 16);
+        Deque<Boolean> fromClause = new ArrayDeque<>();
+        fromClause.push(false);
+        int length = sql.length();
+        int i = 0;
+        while (i < length) {
+            char c = sql.charAt(i);
+            if (c == '(') {
+                fromClause.push(false);
+                result.append(c);
+                i++;
+            } else if (c == ')') {
+                if (fromClause.size() > 1) {
+                    fromClause.pop();
+                }
+                result.append(c);
+                i++;
+            } else if (c == '\'' || c == '"') {
+                int end = i + 1;
+                while (end < length) {
+                    if (sql.charAt(end) == c) {
+                        if (c == '\'' && end + 1 < length && sql.charAt(end + 1) == '\'') {
+                            end += 2;
+                            continue;
+                        }
+                        break;
+                    }
+                    end++;
+                }
+                end = Math.min(end + 1, length);
+                result.append(sql, i, end);
+                i = end;
+            } else if (isOracleIdentifierChar(c)) {
+                int end = i + 1;
+                while (end < length && isOracleIdentifierChar(sql.charAt(end))) {
+                    end++;
+                }
+                String token = sql.substring(i, end);
+                String lowerToken = token.toLowerCase();
+                if (ORACLE_FROM_CLAUSE_START.contains(lowerToken)) {
+                    fromClause.pop();
+                    fromClause.push(true);
+                } else if (ORACLE_FROM_CLAUSE_END.contains(lowerToken)) {
+                    fromClause.pop();
+                    fromClause.push(false);
+                }
+                if (lowerToken.equals("as") && fromClause.peek()) {
+                    // Drops the table alias AS, the surrounding spaces keep the alias separated.
+                } else if (ORACLE_RESERVED_IDENTIFIERS.contains(lowerToken)) {
+                    result.append('"').append(token.toUpperCase()).append('"');
+                } else {
+                    result.append(token);
+                }
+                i = end;
+            } else {
+                result.append(c);
+                i++;
+            }
+        }
+        return result.toString();
+    }
+
+    private static boolean isOracleIdentifierChar(char c) {
+        return Character.isLetterOrDigit(c) || c == '_' || c == '$' || c == '#';
+    }
+
+    private List<Values> normalizeUppercaseResult(List<Values> result) {
+        if (result == null || !isOracle()) {
+            return result;
+        }
+        List<Values> normalized = new ArrayList<>(result.size());
+        for (Values row : result) {
+            Values normalizedRow = new Values();
+            for (String rowKey : row.keys()) {
+                normalizedRow.set(rowKey.toLowerCase(), row.get(rowKey));
+            }
+            normalized.add(normalizedRow);
+        }
+        return normalized;
+    }
+
     public List<Values> query(String sql, Object... params) {
         try {
+            if (isOracle()) {
+                sql = prepareOracleSQL(sql);
+            }
             logger.trace("Executing query in " + getKey() + ": "+ sql);
             Connection con = getConnection();
             List<Values> result = null;
@@ -113,6 +219,9 @@ public class DBExecutor {
                 result = DB.executeQuery(getKey(), con, sql, params);
             } else {
                 result = DB.executeQuery(getKey(), con, sql);
+            }
+            if (isOracle()) {
+                result = normalizeUppercaseResult(result);
             }
             logger.trace("Query executed in " + getKey() + ": "+ sql);
             return result;
@@ -135,6 +244,9 @@ public class DBExecutor {
     }
 
     public int execute(String sql, Object... params) {
+        if (isOracle()) {
+            sql = prepareOracleSQL(sql);
+        }
         logger.trace("Executing command in " + getKey() + ": "+ sql);
         try {
             Connection con = getConnection();
@@ -152,6 +264,9 @@ public class DBExecutor {
     }
 
     public int insert(String sql, Object... params) {
+        if (isOracle()) {
+            sql = prepareOracleSQL(sql);
+        }
         logger.trace("Executing insert in " + getKey() + ": "+ sql);
         try {
             Connection con = getConnection();

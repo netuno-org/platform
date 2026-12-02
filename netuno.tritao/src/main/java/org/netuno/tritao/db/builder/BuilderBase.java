@@ -71,8 +71,12 @@ public interface BuilderBase {
         return getBuilder() instanceof ClickHouse;
     }
 
+    default boolean isOracle() {
+        return getBuilder() instanceof Oracle;
+    }
+
     default boolean sequence() {
-        return isPostgreSQL() || isH2() || isDuckDB();
+        return isPostgreSQL() || isH2() || isDuckDB() || isOracle();
     }
 
     default boolean isId(String id) {
@@ -111,7 +115,7 @@ public interface BuilderBase {
         }
         String insertCommand = "insert into "
                 + getBuilder().escape(tableName) +"("
-                + getBuilder().escapeStart() + data.keysToString(getBuilder().escapeEnd() +", "+ getBuilder().escapeStart()) + getBuilder().escapeEnd()
+                + getBuilder().escapeStart() + (isOracle() ? data.keysToString(getBuilder().escapeEnd() +", "+ getBuilder().escapeStart()).toUpperCase() : data.keysToString(getBuilder().escapeEnd() +", "+ getBuilder().escapeStart())) + getBuilder().escapeEnd()
                 +") values("
                 + data.valuesToString(", ", new Values()
                         .set("booleanTrue", getBuilder().booleanTrue())
@@ -207,11 +211,18 @@ public interface BuilderBase {
                 if (valueDate.isEmpty()) {
                     return "null";
                 }
+                if (isOracle()) {
+                    String datePart = valueDate.length() > 10 ? valueDate.substring(0, 10) : valueDate;
+                    return "to_date('".concat(DB.sqlInjection(datePart)).concat("', 'YYYY-MM-DD')");
+                }
                 return "'".concat(DB.sqlInjection(valueDate)).concat("'");
             case DateTime:
                 String valueDateTime = value;
                 if (valueDateTime.isEmpty()) {
                     return "null";
+                }
+                if (isOracle()) {
+                    return oracleTimestamp(valueDateTime.replace('T', ' '));
                 }
                 return "'".concat(DB.sqlInjection(valueDateTime)).concat("'");
             case Time:
@@ -219,11 +230,18 @@ public interface BuilderBase {
                 if (valueTime.isEmpty()) {
                     return "null";
                 }
+                if (isOracle()) {
+                    return oracleTimestamp("1970-01-01 ".concat(valueTime));
+                }
                 return "'".concat(DB.sqlInjection(valueTime)).concat("'");
             default:
                 break;
         }
         return "";
+    }
+
+    private String oracleTimestamp(String value) {
+        return "to_timestamp('".concat(DB.sqlInjection(value)).concat("', 'YYYY-MM-DD HH24:MI:SS.FF')");
     }
 
     default String searchComparison(String param) {
