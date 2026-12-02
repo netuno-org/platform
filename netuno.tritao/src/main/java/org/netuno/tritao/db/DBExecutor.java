@@ -110,23 +110,14 @@ public class DBExecutor {
         return proteu.getConfig().get("_database:builder:"+ key) instanceof Oracle;
     }
 
-    /**
-     * Oracle JDBC rejects a trailing semicolon in single statements.
-     */
-    private String prepareSQL(String sql) {
-        if (sql != null && isOracle()) {
-            String trimmed = sql.trim();
-            while (trimmed.endsWith(";")) {
-                trimmed = trimmed.substring(0, trimmed.length() - 1).trim();
-            }
-            return normalizeOracleSQL(trimmed);
+    private String prepareOracleSQL(String sql) {
+        String trimmed = sql.trim();
+        while (trimmed.endsWith(";")) {
+            trimmed = trimmed.substring(0, trimmed.length() - 1).trim();
         }
-        return sql;
+        return normalizeOracleSQL(trimmed);
     }
 
-    /**
-     * Adapts generic SQL to Oracle, outside of literals and quoted names
-     */
     private static String normalizeOracleSQL(String sql) {
         Set<String> ORACLE_RESERVED_IDENTIFIERS = Set.of("uid", "user", "lock");
         Set<String> ORACLE_FROM_CLAUSE_START = Set.of("from", "join");
@@ -201,10 +192,7 @@ public class DBExecutor {
         return Character.isLetterOrDigit(c) || c == '_' || c == '$' || c == '#';
     }
 
-    /**
-     * normalize column labels in uppercase to lowercase to match the other database engines.
-     */
-    private List<Values> prepareResult(List<Values> result) {
+    private List<Values> normalizeUppercaseResult(List<Values> result) {
         if (result == null || !isOracle()) {
             return result;
         }
@@ -222,7 +210,7 @@ public class DBExecutor {
     public List<Values> query(String sql, Object... params) {
         try {
             if (isOracle()) {
-                sql = prepareSQL(sql);
+                sql = prepareOracleSQL(sql);
             }
             logger.trace("Executing query in " + getKey() + ": "+ sql);
             Connection con = getConnection();
@@ -233,7 +221,7 @@ public class DBExecutor {
                 result = DB.executeQuery(getKey(), con, sql);
             }
             if (isOracle()) {
-                result = prepareResult(result);
+                result = normalizeUppercaseResult(result);
             }
             logger.trace("Query executed in " + getKey() + ": "+ sql);
             return result;
@@ -257,7 +245,7 @@ public class DBExecutor {
 
     public int execute(String sql, Object... params) {
         if (isOracle()) {
-            sql = prepareSQL(sql);
+            sql = prepareOracleSQL(sql);
         }
         logger.trace("Executing command in " + getKey() + ": "+ sql);
         try {
@@ -277,7 +265,7 @@ public class DBExecutor {
 
     public int insert(String sql, Object... params) {
         if (isOracle()) {
-            sql = prepareSQL(sql);
+            sql = prepareOracleSQL(sql);
         }
         logger.trace("Executing insert in " + getKey() + ": "+ sql);
         try {
