@@ -71,6 +71,8 @@ public class CheckExists extends ManagerBase {
             return getExecutor().query("select * from pg_class where relname = '" + DB.sqlInjection(name) + "' and relkind = 'S'").size() == 1;
         } else if (isDuckDB()) {
             return getExecutor().query("select * from duckdb_sequences() where sequence_name = '" + DB.sqlInjection(name) + "'").size() == 1;
+        } else if (isOracle()) {
+            return getExecutor().query("select sequence_name from user_sequences where sequence_name = upper('" + DB.sqlInjection(name) + "')").size() == 1;
         }
         return false;
     }
@@ -86,6 +88,8 @@ public class CheckExists extends ManagerBase {
             return getExecutor().query("select * from INFORMATION_SCHEMA.tables where table_schema = 'dbo' and table_name = '" + DB.sqlInjection(table) + "'").size() == 1;
         } else if (isDuckDB()) {
             return getExecutor().query("select * from INFORMATION_SCHEMA.tables where table_name = '" + DB.sqlInjection(table) + "'").size() == 1;
+        } else if (isOracle()) {
+            return getExecutor().query("select table_name from user_tables where table_name = upper('" + DB.sqlInjection(table) + "')").size() == 1;
         }
         return false;
     }
@@ -101,6 +105,8 @@ public class CheckExists extends ManagerBase {
             return getExecutor().query("select * from INFORMATION_SCHEMA.columns where table_schema = 'dbo' and table_name = '" + DB.sqlInjection(table) + "' and column_name = '"+ DB.sqlInjection(column) +"'").size() == 1;
         } else if (isDuckDB()) {
             return getExecutor().query("select * from INFORMATION_SCHEMA.columns where table_name = '" + DB.sqlInjection(table) + "' and column_name = '"+ DB.sqlInjection(column) +"'").size() == 1;
+        } else if (isOracle()) {
+            return getExecutor().query("select column_name from user_tab_columns where table_name = upper('" + DB.sqlInjection(table) + "') and column_name = upper('"+ DB.sqlInjection(column) +"')").size() == 1;
         }
         return false;
     }
@@ -120,6 +126,8 @@ public class CheckExists extends ManagerBase {
             return getExecutor().query("select * from sys.indexes where name = '"+ DB.sqlInjection(index) +"'").size() == 1;
         } else if (isDuckDB()) {
             return getExecutor().query("select * from duckdb_indexes() where index_name = '"+ DB.sqlInjection(index) +"'").size() == 1;
+        } else if (isOracle()) {
+            return getExecutor().query("select index_name from user_indexes where index_name = upper('"+ DB.sqlInjection(index) +"')").size() == 1;
         }
         return false;
     }

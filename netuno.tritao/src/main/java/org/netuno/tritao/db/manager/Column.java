@@ -161,6 +161,22 @@ public class Column extends ManagerBase {
                 if (this == Type.VARCHAR || this == Type.TEXT) {
                     return "String";
                 }
+            } else if (isOracle(builder)) {
+                if (this == Type.UUID) {
+                    return "varchar2(36)";
+                }
+                if (this == Type.TEXT) {
+                    return "clob";
+                }
+                if (this == Type.BIGINT) {
+                    return "number(19)";
+                }
+                if (this == Type.FLOAT) {
+                    return "binary_float";
+                }
+                if (this == Type.TIME) {
+                    return "timestamp";
+                }
             }
             return super.toString().toLowerCase();
         }
@@ -382,7 +398,7 @@ public class Column extends ManagerBase {
 
     public Column setDefault(String _default) {
         if (getType() == Type.VARCHAR || getType() == Type.TEXT) {
-            if (isH2() || isPostgreSQL() || isDuckDB()) {
+            if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
                 this._default = "'"+ DB.sqlInjection(_default) +"'";
             }
         } else {
@@ -488,6 +504,8 @@ public class Column extends ManagerBase {
                 getExecutor().execute("alter table " + getBuilder().escape(DB.sqlInjectionRawName(table)) + " modify column " + getBuilder().escape(DB.sqlInjectionRawName(getName())) + " " + toTypeDefinition() + " " + toDefaultDefinition() + ";");
             } else if (isMSSQL()) {
                 getExecutor().execute("alter table " + getBuilder().escape(DB.sqlInjectionRawName(table)) + " alter column " + getBuilder().escape(DB.sqlInjectionRawName(getName())) + " " + toTypeDefinition() + " " + toDefaultDefinition() + ";");
+            } else if (isOracle()) {
+                getExecutor().execute("alter table " + getBuilder().escape(DB.sqlInjectionRawName(table)) + " modify (" + getBuilder().escape(DB.sqlInjectionRawName(getName())) + " " + toTypeDefinition() + " " + toDefaultDefinition() + ")");
             } else if (isPostgreSQL() || isDuckDB()) {
                 //getManager().execute("alter table " + getBuilder().escape(DB.sqlInjectionRawName(table)) + " alter column " + getBuilder().escape(DB.sqlInjectionRawName(getName())) + " drop default;");
                 getExecutor().execute("alter table " + getBuilder().escape(DB.sqlInjectionRawName(table)) + " alter column " + getBuilder().escape(DB.sqlInjectionRawName(getName())) + " type " + toTypeDefinition()
@@ -514,7 +532,7 @@ public class Column extends ManagerBase {
                 DBVersion version = new DBVersion(this);
                 if (isH2()) {
                     getExecutor().execute("alter table " + getBuilder().escape(DB.sqlInjectionRawName(table)) + " alter column " + getBuilder().escape(oldRawSQLName) + " rename to " + getBuilder().escape(newRawSQLName) + "");
-                } else if (isPostgreSQL() || (isMariaDB() && version.getVersion() > 10.5) || isDuckDB() || isClickHouse()) {
+                } else if (isPostgreSQL() || (isMariaDB() && version.getVersion() > 10.5) || isDuckDB() || isClickHouse() || isOracle()) {
                     getExecutor().execute("alter table " + getBuilder().escape(DB.sqlInjectionRawName(table)) + " rename column " + getBuilder().escape(oldRawSQLName) + " to " + getBuilder().escape(newRawSQLName) + "");
                 } else if (isMSSQL()) {
                 	getExecutor().execute("exec sp_rename '" + DB.sqlInjectionRawName(table) + "." + oldRawSQLName + "', '" + newRawSQLName + "', 'COLUMN'");

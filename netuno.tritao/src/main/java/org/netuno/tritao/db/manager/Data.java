@@ -66,7 +66,7 @@ public class Data extends ManagerBase {
             queryCommand += " * ";
         }
         queryCommand += " from ";
-        queryCommand += getBuilder().escapeStart() + tableName + getBuilder().escapeEnd();
+        queryCommand += getBuilder().escape(tableName);
         if (query.hasKey("where")) {
             queryCommand += " where " + where(query.getValues("where"));
         }
@@ -95,7 +95,7 @@ public class Data extends ManagerBase {
                         columnsCommand += ", ";
                     }
                     if (column instanceof String) {
-                        columnsCommand += getBuilder().escapeStart() + DB.sqlInjectionRawName(column.toString()) + getBuilder().escapeEnd();
+                        columnsCommand += getBuilder().escape(DB.sqlInjectionRawName(column.toString()));
                     } else if (column instanceof Values) {
                         Values valuesColumn = (Values) column;
                         columnsCommand += columns(valuesColumn);
@@ -171,9 +171,11 @@ public class Data extends ManagerBase {
             }
             try {
                 if (isMSSQL() && type.equalsIgnoreCase("text") && object instanceof String) {
-                    where += "CONVERT(VARCHAR, " + getBuilder().escapeStart() + DB.sqlInjectionRawName(key) + getBuilder().escapeEnd() + ")";
+                    where += "CONVERT(VARCHAR, " + getBuilder().escape(DB.sqlInjectionRawName(key)) + ")";
+                } else if (isOracle() && type.equalsIgnoreCase("text") && object instanceof String) {
+                    where += "dbms_lob.substr(" + getBuilder().escape(DB.sqlInjectionRawName(key)) + ", 4000)";
                 } else {
-                    where += getBuilder().escapeStart() + DB.sqlInjectionRawName(key) + getBuilder().escapeEnd();
+                    where += getBuilder().escape(DB.sqlInjectionRawName(key));
                 }
             } catch (Exception e) {
                 throw new Error("Invalid column name: " + key, e);
@@ -249,6 +251,20 @@ public class Data extends ManagerBase {
         return getExecutor().execute(deleteCommand) == 1;
     }
 
+    /**
+     * Oracle identifiers are stored in uppercase, so the commands must follow the same rule.
+     */
+    private Values escapeKeys(Values data) {
+        if (!isOracle()) {
+            return data;
+        }
+        Values escaped = new Values();
+        for (String key : data.keys()) {
+            escaped.set(key.toUpperCase(), data.get(key));
+        }
+        return escaped;
+    }
+
     public boolean update(String tableName, String id, Values data) {
         return update(tableName, ensureIDFromUID(tableName, id), data);
     }
@@ -257,7 +273,7 @@ public class Data extends ManagerBase {
         String updateCommand = "update "
                 + getBuilder().escape(tableName) + " set "
                 + getBuilder().escapeStart()
-                + data.toString(
+                + escapeKeys(data).toString(
                         ", " + getBuilder().escapeStart(),
                         getBuilder().escapeEnd() + " = ",
                         new Values()
@@ -289,7 +305,7 @@ public class Data extends ManagerBase {
         }
         String insertCommand = "insert into "
                 + getBuilder().escape(tableName) + "("
-                + getBuilder().escapeStart() + data.keysToString(getBuilder().escapeEnd() + ", " + getBuilder().escapeStart()) + getBuilder().escapeEnd()
+                + getBuilder().escapeStart() + escapeKeys(data).keysToString(getBuilder().escapeEnd() + ", " + getBuilder().escapeStart()) + getBuilder().escapeEnd()
                 + ") values("
                 + data.valuesToString(", ", new Values()
                         .set("booleanTrue", getBuilder().booleanTrue())

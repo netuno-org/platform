@@ -108,8 +108,8 @@ public class OperationEngine extends Data {
         relationSQL = (relation.getAlias() != null ? this.escape(relation.getTableName()) + " " + this.escape(relation.getAlias()) : this.escape(relation.getTableName())) + " ON ";
         String finalRelationName = relation.getAlias() != null && !relation.getAlias().isEmpty() && !relation.getAlias().isBlank() ? this.escape(relation.getAlias()) : this.escape(relation.getTableName());
         switch (relation.getType()) {
-            case ManyToOne -> relationSQL += this.escape(table)+"."+this.escape(relation.getColumn()) + " = " + finalRelationName+".\"id\"";
-            case OneToMany -> relationSQL += finalRelationName+"."+this.escape(relation.getColumn()) + " = " + this.escape(table)+".\"id\"";
+            case ManyToOne -> relationSQL += this.escape(table)+"."+this.escape(relation.getColumn()) + " = " + finalRelationName+"."+this.escape("id");
+            case OneToMany -> relationSQL += finalRelationName+"."+this.escape(relation.getColumn()) + " = " + this.escape(table)+"."+this.escape("id");
         }
         for(Map.Entry<String, Join> subRelationEntry : relation.getSubRelations().entrySet()) {
             Join join = subRelationEntry.getValue();
@@ -142,6 +142,11 @@ public class OperationEngine extends Data {
 
     public String objectToValue(Object object) {
         return switch (object) {
+            case Boolean bool -> getBuilder().booleanValue(bool);
+            case Timestamp timestamp when isOracle() -> "TIMESTAMP '" + timestamp + "'";
+            case Date date when isOracle() -> "DATE '" + date + "'";
+            case LocalDateTime localDateTime when isOracle() -> "TIMESTAMP '" + Timestamp.valueOf(localDateTime) + "'";
+            case LocalDate localDate when isOracle() -> "DATE '" + Date.valueOf(localDate) + "'";
             case String string -> "'" + DB.sqlInjection(string) + "'";
             case UUID uuid -> "'" + uuid + "'";
             case Number number -> number.toString();
@@ -156,7 +161,6 @@ public class OperationEngine extends Data {
     }
 
     public String buildRelationOperatorSQL(RelationalOperator relationOperator, String table, String column) {
-//        getHili().resource().get(org.netuno.tritao.resource.DB.class).isPostgreSQL();
         return switch (relationOperator.getOperatorType()) {
             case Equals -> " " + table+"."+column + " = " + this.objectToValue(relationOperator.getValue());
             case NotEquals -> " " + table+"."+column + " != " + this.objectToValue(relationOperator.getValue());
@@ -232,13 +236,21 @@ public class OperationEngine extends Data {
             bottomSQL.append("\nORDER BY ").append(query.getOrder().getColumn()).append(" ").append(query.getOrder().getOrder());
         }
         if (query.getPagination() != null) {
-            bottomSQL
-                .append("\nLIMIT ").append(query.getPagination().getPageSize())
-                .append(" OFFSET ").append(query.getPagination().getOffset());
+            bottomSQL.append(this.buildLimitSQL(query.getPagination().getPageSize(), query.getPagination().getOffset()));
         } else {
-            bottomSQL.append("\nLIMIT ").append(query.getLimit());
+            bottomSQL.append(this.buildLimitSQL(query.getLimit(), null));
         }
         return  bottomSQL.toString();
+    }
+
+    public String buildLimitSQL(int limit, Integer offset) {
+        if (isOracle()) {
+            if (offset != null) {
+                return "\nOFFSET " + offset + " ROWS FETCH NEXT " + limit + " ROWS ONLY";
+            }
+            return "\nFETCH FIRST " + limit + " ROWS ONLY";
+        }
+        return "\nLIMIT " + limit + (offset != null ? " OFFSET " + offset : "");
     }
 
     public List<Values> execSuboperations(Operation query, List<Values> items) {
@@ -345,7 +357,7 @@ public class OperationEngine extends Data {
         if (query.getOrder() != null) {
             selectCommandSQL += "\nORDER BY " + this.escape(query.getOrder().getColumn()) + " " + query.getOrder().getOrder();
         }
-        selectCommandSQL += "\nLIMIT " + query.getLimit();
+        selectCommandSQL += this.buildLimitSQL(query.getLimit(), null);
         if (query.isDebug()) {
             logger.warn("SQL Command executed:\n {}", selectCommandSQL);
         }
@@ -365,7 +377,7 @@ public class OperationEngine extends Data {
         if (query.getOrder() != null) {
             selectCommandSQL += "\nORDER BY " + this.escape(query.getOrder().getColumn()) + " " + query.getOrder().getOrder();
         }
-        selectCommandSQL += "\nLIMIT 1";
+        selectCommandSQL += this.buildLimitSQL(1, null);
         if (query.isDebug()) {
             logger.warn("SQL Command executed:\n {}",selectCommandSQL);
         }
@@ -382,7 +394,7 @@ public class OperationEngine extends Data {
         if (pagination != null && pagination.getDistinct() != null && !pagination.getDistinct().isBlank()) {
             select = "SELECT COUNT(DISTINCT " + DB.sqlInjection(pagination.getDistinct()) + ") AS total \nFROM ";
         } else if (query.isDistinct()) {
-            select = "SELECT COUNT(DISTINCT " + this.escape(query.getFormName()) + "\".id\"" + ") AS total \nFROM ";
+            select = "SELECT COUNT(DISTINCT " + this.escape(query.getFormName() + ".id") + ") AS total \nFROM ";
         }
         String selectCommandSQL = select + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (pagination != null && pagination.isUseGroup() && query.getGroup() != null) {
@@ -405,7 +417,7 @@ public class OperationEngine extends Data {
         if (query.getOrder() != null) {
             selectCommandSQL += "\nORDER BY " + this.escape(query.getOrder().getColumn()) + " " + query.getOrder().getOrder();
         }
-        selectCommandSQL += "\nLIMIT "+query.getPagination().getPageSize() +" OFFSET " + query.getPagination().getOffset();
+        selectCommandSQL += this.buildLimitSQL(query.getPagination().getPageSize(), query.getPagination().getOffset());
         if (query.isDebug()) {
             logger.warn("SQL Command executed:\n {}",selectCommandSQL);
         }
@@ -420,7 +432,7 @@ public class OperationEngine extends Data {
         if (query.getOrder() != null) {
             selectIdsCommandSQL += "\nORDER BY " + query.getOrder().getColumn() + " " + query.getOrder().getOrder();
         }
-        selectIdsCommandSQL += "\nLIMIT " + query.getLimit();
+        selectIdsCommandSQL += this.buildLimitSQL(query.getLimit(), null);
         List<Values> recordIDs = getExecutor().query(selectIdsCommandSQL);
 
         return recordIDs;
@@ -679,6 +691,13 @@ public class OperationEngine extends Data {
     }
 
     public String escape(String data) {
+        if (isOracle()) {
+            if (data.contains(".")) {
+                var splitData = data.split("\\.");
+                return getBuilder().escape(splitData[0]) + "." + getBuilder().escape(splitData[1]);
+            }
+            return getBuilder().escape(data);
+        }
         if (data.contains(".")) {
             var splitData = data.split("\\.");
             return getBuilder().escapeStart() + splitData[0] +getBuilder().escapeEnd() + "." + getBuilder().escapeStart() + splitData[1] +getBuilder().escapeEnd();

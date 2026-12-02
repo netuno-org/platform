@@ -3313,6 +3313,51 @@ public class DB extends ResourceBase {
     @MethodDoc(translations = {
         @MethodTranslationDoc(
                 language = LanguageDoc.PT,
+                description = "Verifica se a base de dados conectada é Oracle.",
+                howToUse = {
+                    @SourceCodeDoc(
+                            type = SourceCodeTypeDoc.JavaScript,
+                            code = "const dbOracle = _db.init('oracle')\n"
+                            + "\n"
+                            + "if (dbOracle.isOracle()) {\n"
+                            + "    // A base de dados é Oracle\n"
+                            + "}"
+                    )
+                }),
+        @MethodTranslationDoc(
+                language = LanguageDoc.EN,
+                description = "Checks whether the connected database is Oracle.",
+                howToUse = {
+                    @SourceCodeDoc(
+                            type = SourceCodeTypeDoc.JavaScript,
+                            code = "const dbOracle = _db.init('oracle')\n"
+                            + "\n"
+                            + "if (dbOracle.isOracle()) {\n"
+                            + "    // The database is Oracle\n"
+                            + "}"
+                    )
+                })
+        },
+        parameters = {
+        },
+        returns = {
+            @ReturnTranslationDoc(
+                    language = LanguageDoc.PT,
+                    description = "Se é Oracle."
+            ),
+            @ReturnTranslationDoc(
+                    language = LanguageDoc.EN,
+                    description = "If it is Oracle."
+            )
+        }
+    )
+    public boolean isOracle() {
+        return ManagerBase.isOracle(Config.getDBBuilder(getProteu(), key));
+    }
+
+    @MethodDoc(translations = {
+        @MethodTranslationDoc(
+                language = LanguageDoc.PT,
                 description = "Obtém a codificação de início para definir nomes em base de dados, normalmente aspas (**\"**).",
                 howToUse = {}),
         @MethodTranslationDoc(
