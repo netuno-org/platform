@@ -24,6 +24,7 @@ import org.netuno.proteu.Proteu;
 import org.netuno.psamata.PsamataException;
 import org.netuno.psamata.Values;
 import org.netuno.tritao.config.Config;
+import org.netuno.tritao.db.DBExecutor;
 import org.netuno.tritao.db.form.Operation;
 import org.netuno.tritao.db.form.OperationEngine;
 import org.netuno.tritao.db.form.join.Relationship;
@@ -121,6 +122,7 @@ public class DB extends ResourceBase {
     private OperationEngine operationEngine = new OperationEngine(getProteu(), getHili());
     private LinkEngine linkEngine = new LinkEngine(getProteu(), getHili());
     private SuboperationEngine populateEngine = new SuboperationEngine(getProteu(), getHili());
+    private DBExecutor dbExecutor = new DBExecutor(getProteu(), getHili(), key);
 
     public DB(Proteu proteu, Hili hili) {
         super(proteu, hili);
@@ -203,6 +205,7 @@ public class DB extends ResourceBase {
         _db.key = key;
         try {
             _db.dbOps = new org.netuno.psamata.DB(key, Config.getDBExecutor(getProteu(), key).getConnection());
+            _db.dbExecutor = new DBExecutor(getProteu(), getHili(), key);
         } catch (Throwable e) {
             throw new ErrorException(getProteu(), getHili(), "Database connection failed!", e);
         }
@@ -1006,8 +1009,8 @@ public class DB extends ResourceBase {
     )
     public List<Values> query(String query) throws ResourceException {
         try {
-            return ops().query(query);
-        } catch (SQLException e) {
+            return dbExecutor.query(query);
+        } catch (Exception e) {
             throw new ResourceException("db.query(" + query + ")", e);
         }
     }
@@ -1085,8 +1088,8 @@ public class DB extends ResourceBase {
             params = new Values(params[0]).toArray();
         }
         try {
-            return ops().query(query, params);
-        } catch (SQLException e) {
+            return dbExecutor.query(query, params);
+        } catch (Exception e) {
             throw new ResourceException("db.query(" + query + ")", e);
         }
     }
@@ -1382,8 +1385,8 @@ public class DB extends ResourceBase {
     })
     public int execute(String command) throws ResourceException {
         try {
-            return ops().execute(command);
-        } catch (SQLException e) {
+            return dbExecutor.execute(command);
+        } catch (Exception e) {
             throw new ResourceException("db.execute(" + command + ")", e);
         }
     }
@@ -1523,8 +1526,8 @@ public class DB extends ResourceBase {
             params = new Values(params[0]).toArray();
         }
         try {
-            return ops().execute(command, params);
-        } catch (SQLException e) {
+            return dbExecutor.execute(command, params);
+        } catch (Exception e) {
             throw new ResourceException("db.execute(" + command + ")", e);
         }
     }
@@ -1824,7 +1827,7 @@ public class DB extends ResourceBase {
     )
     public List<Values> all(String tableName) throws ResourceException {
         try {
-            return ops().query("select * from " + org.netuno.psamata.DB.sqlInjectionRawName(tableName));
+            return dbExecutor.query("select * from " + org.netuno.psamata.DB.sqlInjectionRawName(tableName));
         } catch (Exception e) {
             throw new ResourceException("db.all(" + tableName + ")", e);
         }
