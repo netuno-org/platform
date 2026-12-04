@@ -39,7 +39,7 @@ public class App implements MainArg {
     @CommandLine.Option(names = { "-n", "name" }, paramLabel = "demo", description = "Create or rebuild all default files and folders to an application.")
     protected String name = "";
 
-    @CommandLine.Option(names = { "-e", "engine" }, paramLabel = "pg", description = "Set your database engine: h2, pg, mariadb, mssql, oracle...")
+    @CommandLine.Option(names = { "-e", "engine" }, paramLabel = "pg", description = "Set your database engine: h2, pg, maria, mssql, oracle, duck, ch...")
     protected String dbEngine = "";
 
     @CommandLine.Option(names = { "-h", "host" }, paramLabel = "localhost", description = "Set your database host name")
@@ -132,6 +132,8 @@ public class App implements MainArg {
                     System.out.println(Terminal.render("\t@|green 3|@ - MariaDB"));
                     System.out.println(Terminal.render("\t@|green 4|@ - Microsoft SQL Server"));
                     System.out.println(Terminal.render("\t@|green 5|@ - Oracle (23ai or later)"));
+                    System.out.println(Terminal.render("\t@|green 6|@ - DuckDB"));
+                    System.out.println(Terminal.render("\t@|green 7|@ - ClickHouse"));
                     System.out.print(Terminal.render("@|yellow Choose your database:|@ @|cyan [1]|@ "));
                     String option = scanner.nextLine();
                     if (option.isEmpty() || option.equals("1")) {
@@ -139,11 +141,15 @@ public class App implements MainArg {
                     } else if (option.equals("2")) {
                         dbEngine = "pg";
                     } else if (option.equals("3")) {
-                        dbEngine = "mariadb";
+                        dbEngine = "maria";
                     } else if (option.equals("4")) {
                         dbEngine = "mssql";
                     } else if (option.equals("5")) {
                         dbEngine = "oracle";
+                    } else if (option.equals("6")) {
+                        dbEngine = "duck";
+                    } else if (option.equals("7")) {
+                        dbEngine = "ch";
                     }
                 }
                 if (!dbEngine.isEmpty()) {
@@ -153,7 +159,7 @@ public class App implements MainArg {
                     System.err.println(Terminal.render("@|red Invalid database engine.|@"));
                 }
             }
-            if (!dbEngine.equals("h2")) {
+            if (!dbEngine.equals("h2") && !dbEngine.equals("duck")) {
                 while (true) {
                     if (dbHost.length() == 0) {
                         System.out.println();
@@ -169,8 +175,8 @@ public class App implements MainArg {
                                 (dbEngine.equals("pg") ? "5432" :
                                         dbEngine.equals("mariadb") ? "3306" :
                                                 dbEngine.equals("mssql") ? "1433" :
-                                                dbEngine.equals("oracle") ? "1521" :
-                                                        "")
+                                                        dbEngine.equals("oracle") ? "1521" :
+                                                                dbEngine.equals("ch") ? "8123" : "")
                                 +"]|@ "));
                         dbPort = scanner.nextLine();
                         if (dbPort.isEmpty()) {
@@ -182,6 +188,8 @@ public class App implements MainArg {
                                 dbPort = "1433";
                             } else if (dbEngine.equals("oracle")) {
                                 dbPort = "1521";
+                            } else if (dbEngine.equals("ch")) {
+                                dbPort = "8123";
                             }
                         }
                     }
@@ -212,7 +220,7 @@ public class App implements MainArg {
             }
             if (dbEngine.equalsIgnoreCase("pg")) {
                 System.out.println();
-                System.out.println("When using PostgreSQL execute this command below in your database before start the Netuno Server:");
+                System.out.println("When using PostgreSQL, execute this command in your database before starting the Netuno Server:");
                 System.out.println();
                 System.out.println(Terminal.render("@|yellow CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\";|@"));
                 System.out.println();
@@ -222,7 +230,12 @@ public class App implements MainArg {
                 System.out.println("When using Oracle the database name is the service name (e.g. FREEPDB1) and the user schema will hold the Netuno tables.");
                 System.out.println();
             }
-            if (!dbEngine.equals("h2")) {
+            if (dbEngine.equalsIgnoreCase("ch")) {
+                System.out.println();
+                System.out.println("When using ClickHouse, the server must be configured with Keeper.");
+                System.out.println();
+            }
+            if (!dbEngine.equals("h2") && !dbEngine.equals("duck")) {
                 if (dbUsername.length() == 0 && silent == false) {
                     System.out.println();
                     System.out.print(Terminal.render("@|yellow Database user name:|@ @|cyan ["+ name +"]|@ "));
