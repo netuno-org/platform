@@ -23,6 +23,7 @@ import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -37,6 +38,8 @@ public class OperationEngine extends Data {
         super(proteu, hili);
     }
     private static final Logger logger = LogManager.getLogger(OperationEngine.class);
+
+    private static final DateTimeFormatter MSSQL_DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS");
 
     public String buildQuerySQL(Operation query) {
         StringBuilder joinSQL = new StringBuilder();
@@ -147,6 +150,10 @@ public class OperationEngine extends Data {
             case Date date when isOracle() -> "DATE '" + date + "'";
             case LocalDateTime localDateTime when isOracle() -> "TIMESTAMP '" + Timestamp.valueOf(localDateTime) + "'";
             case LocalDate localDate when isOracle() -> "DATE '" + Date.valueOf(localDate) + "'";
+            case Timestamp timestamp when isMSSQL() -> "'" + timestamp.toLocalDateTime().format(MSSQL_DATETIME_FORMAT) + "'";
+            case Date date when isMSSQL() -> "'" + date.toLocalDate().format(DateTimeFormatter.BASIC_ISO_DATE) + "'";
+            case LocalDateTime localDateTime when isMSSQL() -> "'" + localDateTime.format(MSSQL_DATETIME_FORMAT) + "'";
+            case LocalDate localDate when isMSSQL() -> "'" + localDate.format(DateTimeFormatter.BASIC_ISO_DATE) + "'";
             case String string -> "'" + DB.sqlInjection(string) + "'";
             case UUID uuid -> "'" + uuid + "'";
             case Number number -> number.toString();
@@ -165,17 +172,17 @@ public class OperationEngine extends Data {
             case Equals -> " " + table+"."+column + " = " + this.objectToValue(relationOperator.getValue());
             case NotEquals -> " " + table+"."+column + " != " + this.objectToValue(relationOperator.getValue());
             case StartsWith ->
-                    " " + "LOWER(" +table+"."+column+ ")" + " LIKE " + "LOWER('"+DB.sqlInjection(relationOperator.getValue().toString())+"%')";
+                    " " + this.buildLowerColumnSQL(table, column) + " LIKE " + "LOWER('"+DB.sqlInjection(relationOperator.getValue().toString())+"%')";
             case EndsWith ->
-                    " " + "LOWER(" +table+"."+column+ ")" + " LIKE " + "LOWER('%"+DB.sqlInjection(relationOperator.getValue().toString())+"')";
+                    " " + this.buildLowerColumnSQL(table, column) + " LIKE " + "LOWER('%"+DB.sqlInjection(relationOperator.getValue().toString())+"')";
             case Contains ->
-                    " " + "LOWER(" +table+"."+column+ ")" + " LIKE " + "LOWER('%"+DB.sqlInjection(relationOperator.getValue().toString())+"%')";
+                    " " + this.buildLowerColumnSQL(table, column) + " LIKE " + "LOWER('%"+DB.sqlInjection(relationOperator.getValue().toString())+"%')";
             case NotContains ->
-                    " " + "LOWER(" +table+"."+column+ ")" + " NOT LIKE " + "LOWER('%"+DB.sqlInjection(relationOperator.getValue().toString())+"%')";
+                    " " + this.buildLowerColumnSQL(table, column) + " NOT LIKE " + "LOWER('%"+DB.sqlInjection(relationOperator.getValue().toString())+"%')";
             case NotStartsWith ->
-                    " " + "LOWER(" +table+"."+column+ ")" + " NOT LIKE " + "LOWER('"+DB.sqlInjection(relationOperator.getValue().toString())+"%')";
+                    " " + this.buildLowerColumnSQL(table, column) + " NOT LIKE " + "LOWER('"+DB.sqlInjection(relationOperator.getValue().toString())+"%')";
             case NotEndsWith ->
-                    " " + "LOWER(" +table+"."+column+ ")" + " NOT LIKE " + "LOWER('%"+DB.sqlInjection(relationOperator.getValue().toString())+"')";
+                    " " + this.buildLowerColumnSQL(table, column) + " NOT LIKE " + "LOWER('%"+DB.sqlInjection(relationOperator.getValue().toString())+"')";
             case In -> {
                 List<String> values = null;
                 if (relationOperator.getValue() instanceof Values) {
@@ -210,6 +217,13 @@ public class OperationEngine extends Data {
         };
     }
 
+    private String buildLowerColumnSQL(String table, String column) {
+        if (isMSSQL()) {
+            return "LOWER(CAST(" + table + "." + column + " AS NVARCHAR(MAX)))";
+        }
+        return "LOWER(" + table + "." + column + ")";
+    }
+
     public String buildSelectSQL(Operation query) {
         String select = "SELECT \n\t" + this.escape(query.getFormName()) +".*" + " \nFROM ";
         List <String> fields = query.getFieldsToGet().stream().map(field ->
@@ -236,14 +250,19 @@ public class OperationEngine extends Data {
             bottomSQL.append("\nORDER BY ").append(query.getOrder().getColumn()).append(" ").append(query.getOrder().getOrder());
         }
         if (query.getPagination() != null) {
-            bottomSQL.append(this.buildLimitSQL(query.getPagination().getPageSize(), query.getPagination().getOffset()));
+            bottomSQL.append(this.buildLimitSQL(query.getPagination().getPageSize(), query.getPagination().getOffset(), query.getOrder() != null));
         } else {
-            bottomSQL.append(this.buildLimitSQL(query.getLimit(), null));
+            bottomSQL.append(this.buildLimitSQL(query.getLimit(), null, query.getOrder() != null));
         }
         return  bottomSQL.toString();
     }
 
-    public String buildLimitSQL(int limit, Integer offset) {
+    public String buildLimitSQL(int limit, Integer offset, boolean hasOrder) {
+        if (isMSSQL()) {
+            // SQL Server does not support LIMIT, and OFFSET/FETCH requires an ORDER BY clause.
+            return (hasOrder ? "" : "\nORDER BY 1")
+                    + "\nOFFSET " + (offset != null ? offset : 0) + " ROWS FETCH NEXT " + limit + " ROWS ONLY";
+        }
         if (isOracle()) {
             if (offset != null) {
                 return "\nOFFSET " + offset + " ROWS FETCH NEXT " + limit + " ROWS ONLY";
@@ -357,7 +376,7 @@ public class OperationEngine extends Data {
         if (query.getOrder() != null) {
             selectCommandSQL += "\nORDER BY " + this.escape(query.getOrder().getColumn()) + " " + query.getOrder().getOrder();
         }
-        selectCommandSQL += this.buildLimitSQL(query.getLimit(), null);
+        selectCommandSQL += this.buildLimitSQL(query.getLimit(), null, query.getOrder() != null);
         if (query.isDebug()) {
             logger.warn("SQL Command executed:\n {}", selectCommandSQL);
         }
@@ -377,7 +396,7 @@ public class OperationEngine extends Data {
         if (query.getOrder() != null) {
             selectCommandSQL += "\nORDER BY " + this.escape(query.getOrder().getColumn()) + " " + query.getOrder().getOrder();
         }
-        selectCommandSQL += this.buildLimitSQL(1, null);
+        selectCommandSQL += this.buildLimitSQL(1, null, query.getOrder() != null);
         if (query.isDebug()) {
             logger.warn("SQL Command executed:\n {}",selectCommandSQL);
         }
@@ -417,7 +436,7 @@ public class OperationEngine extends Data {
         if (query.getOrder() != null) {
             selectCommandSQL += "\nORDER BY " + this.escape(query.getOrder().getColumn()) + " " + query.getOrder().getOrder();
         }
-        selectCommandSQL += this.buildLimitSQL(query.getPagination().getPageSize(), query.getPagination().getOffset());
+        selectCommandSQL += this.buildLimitSQL(query.getPagination().getPageSize(), query.getPagination().getOffset(), query.getOrder() != null);
         if (query.isDebug()) {
             logger.warn("SQL Command executed:\n {}",selectCommandSQL);
         }
@@ -432,7 +451,7 @@ public class OperationEngine extends Data {
         if (query.getOrder() != null) {
             selectIdsCommandSQL += "\nORDER BY " + query.getOrder().getColumn() + " " + query.getOrder().getOrder();
         }
-        selectIdsCommandSQL += this.buildLimitSQL(query.getLimit(), null);
+        selectIdsCommandSQL += this.buildLimitSQL(query.getLimit(), null, query.getOrder() != null);
         List<Values> recordIDs = getExecutor().query(selectIdsCommandSQL);
 
         return recordIDs;
