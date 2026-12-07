@@ -114,7 +114,7 @@ public class CodeClient extends Web {
                         long time = java.lang.System.currentTimeMillis();
                         try {
                             stat = Config.getDBExecutor(getProteu()).getConnection().createStatement();
-                            int count = stat.executeUpdate(commandLine);
+                            long count = stat.executeUpdate(commandLine);
                             command.set("count", count);
                             command.set("time", java.lang.System.currentTimeMillis() - time);
                         } catch (SQLException e) {

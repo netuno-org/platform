@@ -1483,7 +1483,7 @@ public class PostgreVectorStore extends VectorStore {
                     Values item = new Values();
                     item.put("name", rs.getString("name"));
                     item.put("dimensions", rs.getInt("dimensions"));
-                    item.put("count", rs.getInt("total"));
+                    item.put("count", rs.getLong("total"));
                     results.add(item);
                 }
             }

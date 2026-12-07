@@ -181,7 +181,7 @@ public class Query {
                         try {
                         	data.set("command.line", line.trim());
                         	stat = Config.getDBExecutor(proteu, dbKey).getConnection().createStatement();
-                            int count = stat.executeUpdate(line);
+                            long count = stat.executeUpdate(line);
                             data.set("command.result", "");
                             data.set("command.total", count);
                             data.set("command.time", java.lang.System.currentTimeMillis() - time);

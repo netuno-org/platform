@@ -343,9 +343,9 @@ public class MultiSelect extends ComponentBase {
                     "select uid, ".concat(linkFieldName)
                             .concat(" as \"link_uid\" from ").concat(reference.getRootTableName())
                             .concat(" where ").concat(linkFieldName).concat(" in (")
-                            .concat(DB.sqlInjectionIntSequence(dataIds)).concat(")")
+                            .concat(DB.sqlInjectionSequence(dataIds)).concat(")")
                             .concat(" and ").concat(referenceFieldName).concat(" = ")
-                            .concat(DB.sqlInjectionInt(referenceId))
+                            .concat(DB.sqlInjectionLong(referenceId))
             );
             String realDataIds = "";
             for (Values rowExists : rsExists) {

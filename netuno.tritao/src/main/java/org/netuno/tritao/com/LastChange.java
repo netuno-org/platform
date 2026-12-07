@@ -59,7 +59,7 @@ public class LastChange extends ComponentBase {
     
     private void loadDesignData() {
         getDesignData().set("com.lastchange.time", getDataStructure().get(0).getValue() != null && !getDataStructure().get(0).getValue().isEmpty() ? DateTime.getDateTimeString(getDataStructure().get(0).getValue()) : "");
-    	String userId = DB.sqlInjectionInt(getDataStructure().get(1).getValue());
+    	String userId = DB.sqlInjectionLong(getDataStructure().get(1).getValue());
         if (!userId.equals("0")) {
             getDesignData().set("com.lastchange.user_id", userId);
             Values rsUser = Config.getDBBuilder(getProteu()).getUserById(userId);
