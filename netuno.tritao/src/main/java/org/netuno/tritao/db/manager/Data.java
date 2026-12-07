@@ -206,10 +206,14 @@ public class Data extends ManagerBase {
             result += "'" + DB.sqlInjection(object.toString()) + "'";
         } else if (object instanceof Boolean) {
             result += getBuilder().booleanValue(object.toString());
-        } else if (object instanceof Byte || object instanceof Short || object instanceof Integer || object instanceof Long) {
+        } else if (object instanceof Byte || object instanceof Short || object instanceof Integer) {
             result += DB.sqlInjectionInt(object.toString());
-        } else if (object instanceof Float || object instanceof Double) {
+        } else if (object instanceof Long) {
+            result += DB.sqlInjectionLong(object.toString());
+        } else if (object instanceof Float) {
             result += DB.sqlInjectionFloat(object.toString().replace(",", "."));
+        } else if (object instanceof Double) {
+            result += DB.sqlInjectionDouble(object.toString().replace(",", "."));
         } else if (object instanceof Timestamp || object instanceof Date || object instanceof Time) {
             result += "'" + DB.sqlInjection(object.toString()) + "'";
         } else if (object instanceof Values) {
@@ -233,8 +237,8 @@ public class Data extends ManagerBase {
         return get(tableName, ensureIDFromUID(tableName, id));
     }
 
-    public Values get(String tableName, int id) {
-        List<Values> items = getExecutor().query("select * from " + getBuilder().escape(tableName) + " where id = " + DB.sqlInjectionInt(id + ""));
+    public Values get(String tableName, long id) {
+        List<Values> items = getExecutor().query("select * from " + getBuilder().escape(tableName) + " where id = " + DB.sqlInjectionLong(id + ""));
         if (items.size() != 1) {
             return null;
         }

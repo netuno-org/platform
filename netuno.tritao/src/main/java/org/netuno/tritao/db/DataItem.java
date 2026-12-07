@@ -98,7 +98,7 @@ public class DataItem {
     public Values values = new Values();
     public Values relationForm = new Values();
     public Values relationItem = new Values();
-    public int counter = 0;
+    public long counter = 0;
     public boolean programmatically = false;
 
     public boolean firebase = false;
@@ -358,11 +358,11 @@ public class DataItem {
         return this;
     }
 
-    public int getCounter() {
+    public long getCounter() {
         return counter;
     }
 
-    public DataItem setCounter(int counter) {
+    public DataItem setCounter(long counter) {
         this.counter = counter;
         return this;
     }

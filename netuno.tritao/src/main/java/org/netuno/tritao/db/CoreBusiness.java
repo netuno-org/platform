@@ -152,8 +152,8 @@ public class CoreBusiness extends ManagerBase {
         String select = " * ";
         String from = " netuno_client_hit ";
         String where = "where 1 = 1 ";
-        where += " and client_id = " + DB.sqlInjectionInt(clientId);
-        where += " and user_id = " + DB.sqlInjectionInt(userId);
+        where += " and client_id = " + DB.sqlInjectionLong(clientId);
+        where += " and user_id = " + DB.sqlInjectionLong(userId);
         where += " and identifier = '" + DB.sqlInjection(identifier) + "'";
         String sql = "select " + select + " from " + from + where;
         return getExecutor().query(sql);
@@ -164,7 +164,8 @@ public class CoreBusiness extends ManagerBase {
             insertInto(
                     "netuno_client_hit",
                     new Values().set("uid", "'" + UUID.randomUUID().toString() + "'")
-                            .set("client_id", DB.sqlInjectionInt(clientId)).set("user_id", DB.sqlInjectionInt(userId))
+                            .set("client_id", DB.sqlInjectionLong(clientId))
+                            .set("user_id", DB.sqlInjectionLong(userId))
                             .set("identifier", "'" + DB.sqlInjection(identifier) + "'")
             );
         }

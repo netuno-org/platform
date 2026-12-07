@@ -29,10 +29,10 @@ public class DataSelected {
     private List<Values> results = null;
     private String tableName = null;
     private String queryId = "";
-    private int total = -1;
-    private int offset = -1;
-    private int length = -1;
-    private int fullTotal = -1;
+    private long total = -1;
+    private long offset = -1;
+    private long length = -1;
+    private long fullTotal = -1;
 
     public DataSelected() {
         
@@ -48,20 +48,20 @@ public class DataSelected {
         this.fullTotal = fullTotal;
     }
 
-    public int getOffset() {
+    public long getOffset() {
         return offset;
     }
 
-    public DataSelected setOffset(int offset) {
+    public DataSelected setOffset(long offset) {
         this.offset = offset;
         return this;
     }
 
-    public int getLength() {
+    public long getLength() {
         return length;
     }
 
-    public void setLength(int length) {
+    public void setLength(long length) {
         this.length = length;
     }
 
@@ -89,19 +89,19 @@ public class DataSelected {
         this.tableName = tableName;
     }
 
-    public int getTotal() {
+    public long getTotal() {
         return total;
     }
 
-    public void setTotal(int total) {
+    public void setTotal(long total) {
         this.total = total;
     }
 
-	public int getFullTotal() {
+	public long getFullTotal() {
 		return fullTotal;
 	}
 
-	public void setFullTotal(int fullTotal) {
+	public void setFullTotal(long fullTotal) {
 		this.fullTotal = fullTotal;
 	}
 }
