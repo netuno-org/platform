@@ -43,8 +43,8 @@ public interface TableSelect extends BuilderBase {
         String select = " * ";
         String from = " netuno_table ";
         String where = "where 1 = 1 ";
-        if (data.hasKey("id") && data.getInt("id") > 0) {
-            where += " and id = " + DB.sqlInjectionInt(data.getString("id"));
+        if (data.hasKey("id") && data.getLong("id") > 0) {
+            where += " and id = " + DB.sqlInjectionLong(data.getString("id"));
         }
         if (data.hasKey("name") && !data.getString("name").isEmpty()) {
             where += " and name = '" + DB.sqlInjection(data.getString("name")) + "'";
@@ -116,7 +116,7 @@ public interface TableSelect extends BuilderBase {
         String from = " netuno_table ";
         String where = "where 1 = 1 ";
         if (!group_id.equals("") && !group_id.equals("0")) {
-            where += " and group_id >= " + DB.sqlInjectionInt(group_id);
+            where += " and group_id >= " + DB.sqlInjectionLong(group_id);
         }
         where += conditionToRestrictTables(getProteu().getRequestAll().getBoolean("report"));
         where += " and report = " + getBuilder().booleanValue(getProteu().getRequestAll().getBoolean("report"));
@@ -131,7 +131,7 @@ public interface TableSelect extends BuilderBase {
         String where = "where 1 = 1 ";
         where += conditionToRestrictTables(getProteu().getRequestAll().getBoolean("report"));
         if (!parent_id.equals("")) {
-            where += " and parent_id = " + DB.sqlInjectionInt(parent_id);
+            where += " and parent_id = " + DB.sqlInjectionLong(parent_id);
         }
         where += " and report = " + getBuilder().booleanValue(getProteu().getRequestAll().getBoolean("report"));
         String order = " order by reorder, title ";
@@ -197,14 +197,14 @@ public interface TableSelect extends BuilderBase {
         return getExecutor().query(sql);
     }
 
-    default int selectFormsCount() {
+    default long selectFormsCount() {
         String sql = "select count(id) as counter from netuno_table where report = " + getBuilder().booleanFalse();
-        return getExecutor().query(sql).get(0).getInt("counter");
+        return getExecutor().query(sql).get(0).getLong("counter");
     }
 
-    default int selectReportsCount() {
+    default long selectReportsCount() {
         String sql = "select count(id) as counter from netuno_table where report = " + getBuilder().booleanTrue();
-        return getExecutor().query(sql).get(0).getInt("counter");
+        return getExecutor().query(sql).get(0).getLong("counter");
     }
 
     private String conditionToRestrictTables(boolean isReport) {

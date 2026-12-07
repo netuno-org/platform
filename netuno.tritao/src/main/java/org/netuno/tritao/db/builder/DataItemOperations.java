@@ -43,7 +43,7 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
         update(table, getProteu().getRequestAll(), dataItem);
         if (dataItem.getStatusType() == DataItem.StatusType.Error) {
             getExecutor().execute("delete from ".concat(getBuilder().escape(table.getString("name"))).concat(" where id = ")
-                    .concat(DB.sqlInjectionInt(dataItem.getId())).concat(""));
+                    .concat(DB.sqlInjectionLong(dataItem.getId())).concat(""));
         }
         return dataItem;
     }
@@ -67,7 +67,7 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
         update(table, data, dataItem);
         if (dataItem.getStatusType() == DataItem.StatusType.Error) {
             getExecutor().execute("delete from ".concat(getBuilder().escape(tableName)).concat(" where id = ")
-                    .concat(DB.sqlInjectionInt(dataItem.getId())).concat(""));
+                    .concat(DB.sqlInjectionLong(dataItem.getId())).concat(""));
         }
         return dataItem;
     }
@@ -97,11 +97,11 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
                 true);
         Values userData = Auth.getUser(getProteu(), getHili());
         if (userData != null) {
-            insertData.set("user_id", DB.sqlInjectionInt(userData.getString("id")));
+            insertData.set("user_id", DB.sqlInjectionLong(userData.getString("id")));
         }
         Values groupData = Auth.getGroup(getProteu(), getHili());
         if (groupData != null) {
-            insertData.set("group_id", DB.sqlInjectionInt(groupData.getString("id")));
+            insertData.set("group_id", DB.sqlInjectionLong(groupData.getString("id")));
         }
 
         String id = "" + insertInto(tableName, insertData);
@@ -207,11 +207,11 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
 
         String update = "";
         /*
-         * if (controlUser && values.getInt("user_id") > 0) { update =
-         * update.concat(" user_id = ").concat(DB.sqlInjectionInt(values.getString(
+         * if (controlUser && values.getLong("user_id") > 0) { update =
+         * update.concat(" user_id = ").concat(DB.sqlInjectionLong(values.getString(
          * "user_id"))).concat(","); userIdLoaded = true; } if (controlGroup &&
-         * values.getInt("group_id") > 0) { update =
-         * update.concat(" group_id = ").concat(DB.sqlInjectionInt(values.getString(
+         * values.getLong("group_id") > 0) { update =
+         * update.concat(" group_id = ").concat(DB.sqlInjectionLong(values.getString(
          * "group_id"))).concat(","); groupIdLoaded = true; }
          */
         Values itemLog = new Values();

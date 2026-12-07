@@ -13,7 +13,7 @@ import java.util.List;
 
 public interface DataSearch extends BuilderBase, TableSelect, TableDesignSelect {
     default String selectSearchId(String query, String id) {
-        return query.replace(DataSelected.SELECT_SEARCH_ID_QUERY_MARK, DB.sqlInjectionInt("" + id));
+        return query.replace(DataSelected.SELECT_SEARCH_ID_QUERY_MARK, DB.sqlInjectionLong("" + id));
     }
 
     default DataSelected selectSearch() {

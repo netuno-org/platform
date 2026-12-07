@@ -13,11 +13,11 @@ public interface TableDesignSelect extends BuilderBase {
         String select = " * ";
         String from = " netuno_design ";
         String where = "where 1 = 1 ";
-        if (data.hasKey("id") && data.getInt("id") > 0) {
-            where += " and id = " + data.getInt("id");
+        if (data.hasKey("id") && data.getLong("id") > 0) {
+            where += " and id = " + data.getLong("id");
         }
-        if (data.hasKey("table_id") && data.getInt("table_id") > 0) {
-            where += " and table_id = " + data.getInt("table_id");
+        if (data.hasKey("table_id") && data.getLong("table_id") > 0) {
+            where += " and table_id = " + data.getLong("table_id");
         }
         if (data.hasKey("name") && !data.getString("name").isEmpty()) {
             where += " and name = '" + DB.sqlInjection(data.getString("name")) + "'";
@@ -51,10 +51,10 @@ public interface TableDesignSelect extends BuilderBase {
         String from = " netuno_design ";
         String where = "where 1 = 1 ";
         if (!id.equals("") && !id.equals("0")) {
-            where += " and id = " + DB.sqlInjectionInt(id);
+            where += " and id = " + DB.sqlInjectionLong(id);
         }
         if (!table_id.equals("") && !table_id.equals("0")) {
-            where += " and table_id = " + DB.sqlInjectionInt(table_id);
+            where += " and table_id = " + DB.sqlInjectionLong(table_id);
         }
         if (!name.equals("")) {
             where += " and name = '" + DB.sqlInjection(name) + "'";
@@ -71,11 +71,11 @@ public interface TableDesignSelect extends BuilderBase {
         String select = " * ";
         String from = " netuno_design ";
         String where = "where 1 = 1 ";
-        if (data.hasKey("id") && data.getInt("id") > 0) {
-            where += " and id = " + DB.sqlInjectionInt(data.getString("id"));
+        if (data.hasKey("id") && data.getLong("id") > 0) {
+            where += " and id = " + DB.sqlInjectionLong(data.getString("id"));
         }
-        if (data.hasKey("table_id") && data.getInt("table_id") > 0) {
-            where += " and table_id = " + DB.sqlInjectionInt(data.getString("table_id"));
+        if (data.hasKey("table_id") && data.getLong("table_id") > 0) {
+            where += " and table_id = " + DB.sqlInjectionLong(data.getString("table_id"));
         }
         if (data.hasKey("name") && !data.getString("name").isEmpty()) {
             where += " and name = '" + DB.sqlInjection(data.getString("name")) + "'";
@@ -93,7 +93,7 @@ public interface TableDesignSelect extends BuilderBase {
         String from = " netuno_design ";
         String where = "where 1 = 1 ";
         if (!table_id.equals("") && !table_id.equals("0")) {
-            where += " and table_id = " + DB.sqlInjectionInt(table_id);
+            where += " and table_id = " + DB.sqlInjectionLong(table_id);
         }
         String order = " order by y, x ";
         String sql = "select " + select + " from " + from + where + order;
@@ -158,7 +158,7 @@ public interface TableDesignSelect extends BuilderBase {
         String from = " netuno_design ";
         String where = "where 1 = 1 ";
         if (!table_id.equals("") && !table_id.equals("0")) {
-            where += " and table_id = " + DB.sqlInjectionInt(table_id);
+            where += " and table_id = " + DB.sqlInjectionLong(table_id);
         }
         String order = " ";
         String sql = "select " + select + " from " + from + where + order;

@@ -35,7 +35,7 @@ public interface Group extends BuilderBase {
         String from = " netuno_group ";
         String where = "where 1 = 1 ";
         if (!group_id.equals("") && !group_id.equals("0")) {
-            where += " and id = " + DB.sqlInjectionInt(group_id);
+            where += " and id = " + DB.sqlInjectionLong(group_id);
         }
         where += " and netuno_group <= 2";
         String order = " order by name ";
@@ -48,7 +48,7 @@ public interface Group extends BuilderBase {
         String from = " netuno_group ";
         String where = "where 1 = 1 ";
         if (!id.equals("") && !id.equals("0")) {
-            where += " and id <> " + DB.sqlInjectionInt(id);
+            where += " and id <> " + DB.sqlInjectionLong(id);
         }
         if (!name.equals("")) {
             where += " and name = '" + DB.sqlInjection(name) + "'";
@@ -81,7 +81,7 @@ public interface Group extends BuilderBase {
         String from = " netuno_group ";
         String where = "where 1 = 1 ";
         if (!group_id.equals("") && !group_id.equals("0")) {
-            where += " and id = " + DB.sqlInjectionInt(group_id);
+            where += " and id = " + DB.sqlInjectionLong(group_id);
         }
         String order = " order by name ";
         String sql = "select " + select + " from " + from + where + order;
@@ -159,7 +159,7 @@ public interface Group extends BuilderBase {
     }
 
     default boolean updateGroup(String id, Values values) {
-        if (id == null || id.isEmpty() || !id.matches("\\d+") || Integer.parseInt(id) <= 0) {
+        if (id == null || id.isEmpty() || !id.matches("\\d+") || Long.parseLong(id) <= 0) {
             return false;
         }
         String name = values.getString("name");
@@ -169,7 +169,7 @@ public interface Group extends BuilderBase {
                 return false;
             }
         }
-        id = "" + DB.sqlInjectionInt(id);
+        id = "" + DB.sqlInjectionLong(id);
         Values dataRecord = getGroupById(id);
         if (dataRecord == null) {
             return false;
@@ -216,7 +216,7 @@ public interface Group extends BuilderBase {
         return true;
     }
 
-    default int insertGroup(String name, String netuno_group, String login_allowed, String mail, String code, String active) {
+    default long insertGroup(String name, String netuno_group, String login_allowed, String mail, String code, String active) {
         Values data = new Values()
                 .set("name", name)
                 .set("netuno_group", netuno_group)
@@ -230,8 +230,8 @@ public interface Group extends BuilderBase {
         return insertGroup(data);
     }
 
-    default int insertGroup(Values values) {
-        if (values.hasKey("id") || values.getInt("id") > 0) {
+    default long insertGroup(Values values) {
+        if (values.hasKey("id") || values.getLong("id") > 0) {
             return 0;
         }
         String name = values.getString("name");
@@ -282,7 +282,7 @@ public interface Group extends BuilderBase {
         if (values.hasKey("extra")) {
             data.set("extra", "'" + DB.sqlInjection(values.getString("extra")) + "'");
         }
-        int id = insertInto("netuno_group", data);
+        long id = insertInto("netuno_group", data);
         Values record = getGroupById("" + id);
         dataItem.setRecord(record);
         dataItem.setStatus(DataItem.Status.Inserted);

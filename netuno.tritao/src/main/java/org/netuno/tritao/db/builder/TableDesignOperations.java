@@ -23,8 +23,8 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
     default boolean createTableField(Values data) {
         boolean result = false;
         try {
-            if (data.hasKey("netuno_table_id") && data.getInt("netuno_table_id") > 0) {
-                data.set("table_id", data.getInt("netuno_table_id"));
+            if (data.hasKey("netuno_table_id") && data.getLong("netuno_table_id") > 0) {
+                data.set("table_id", data.getLong("netuno_table_id"));
             }
             List<Values> rsTableDesign = selectTableDesign(
                     data.getString("table_id"),
@@ -79,11 +79,11 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
                 }
 
                 Values values = new Values();
-                if (data.hasKey("id") && data.getInt("id") > 0) {
-                    values.set("id", data.getInt("id"));
+                if (data.hasKey("id") && data.getLong("id") > 0) {
+                    values.set("id", data.getLong("id"));
                 }
                 values.set("uid", "'" + data.getString("uid", UUID.randomUUID().toString()) + "'");
-                values.set("table_id", DB.sqlInjectionInt(data.getString("table_id")));
+                values.set("table_id", DB.sqlInjectionLong(data.getString("table_id")));
                 values.set("name", "'" + DB.sqlInjection(data.getString("name")) + "'");
                 values.set("title", "'" + DB.sqlInjection(data.getString("title")) + "'");
                 values.set("description", "'" + DB.sqlInjection(data.getString("description")) + "'");
@@ -149,9 +149,9 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
         boolean result = false;
         try {
             List<Values> rsTableDesign = getExecutor().query("select * from netuno_design where table_id = "
-                    + DB.sqlInjectionInt(data.getString("netuno_table_id")) + " and name = '"
+                    + DB.sqlInjectionLong(data.getString("netuno_table_id")) + " and name = '"
                     + DB.sqlInjection(data.getString("name")) + "' and id != "
-                    + DB.sqlInjectionInt(data.getString("id")));
+                    + DB.sqlInjectionLong(data.getString("id")));
             if (rsTableDesign.isEmpty()) {
                 List<Values> rsTable = selectTable(data.getString("netuno_table_id"), "", "");
                 Values table = rsTable.getFirst();
@@ -300,7 +300,7 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
                         + values.toString(", ", " = ",
                         new Values().set("booleanTrue", getBuilder().booleanTrue()).set("booleanFalse",
                                 getBuilder().booleanFalse()))
-                        + " where id = " + DB.sqlInjectionInt(data.getString("id")) + ";");
+                        + " where id = " + DB.sqlInjectionLong(data.getString("id")) + ";");
 
                 new org.netuno.tritao.resource.Setup(getProteu(), getHili()).autoCreateSchema();
 
@@ -318,8 +318,8 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
     }
 
     default boolean deleteTableField(Values data) {
-        if (data.hasKey("netuno_table_id") && data.getInt("netuno_table_id") > 0) {
-            data.set("table_id", data.getInt("netuno_table_id"));
+        if (data.hasKey("netuno_table_id") && data.getLong("netuno_table_id") > 0) {
+            data.set("table_id", data.getLong("netuno_table_id"));
         }
         boolean result = false;
         try {
@@ -377,7 +377,7 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
                         values.set("id", new Sequence(this).commandNextValue("netuno_design_id"));
                     }
                     values.set("uid", "'" + UUID.randomUUID() + "'");
-                    values.set("table_id", DB.sqlInjectionInt(table.getString("id")));
+                    values.set("table_id", DB.sqlInjectionLong(table.getString("id")));
                     values.set("name", "'" + DB.sqlInjection(field.getString("name")) + "'");
                     values.set("unique", field.getBoolean("unique"));
                     values.set("mandatory", field.getBoolean("mandatory"));
@@ -399,10 +399,10 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
                     values.set("whenview", field.getBoolean("whenview"));
                     values.set("whennew", field.getBoolean("whennew"));
                     values.set("whenexport", field.getBoolean("whenexport"));
-                    values.set("view_user_id", DB.sqlInjectionInt(field.getString("view_user_id")));
-                    values.set("view_group_id", DB.sqlInjectionInt(field.getString("view_group_id")));
-                    values.set("edit_user_id", DB.sqlInjectionInt(field.getString("edit_user_id")));
-                    values.set("edit_group_id", DB.sqlInjectionInt(field.getString("edit_group_id")));
+                    values.set("view_user_id", DB.sqlInjectionLong(field.getString("view_user_id")));
+                    values.set("view_group_id", DB.sqlInjectionLong(field.getString("view_group_id")));
+                    values.set("edit_user_id", DB.sqlInjectionLong(field.getString("edit_user_id")));
+                    values.set("edit_group_id", DB.sqlInjectionLong(field.getString("edit_group_id")));
                     values.set("properties", "'" + DB.sqlInjection(field.getString("properties")) + "'");
 
                     if (!field.getBoolean("report")) {
@@ -434,7 +434,7 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
     default void updateTableFieldXY(String fieldId, int x, int y) {
         try {
             getExecutor().execute("update netuno_design set x = " + x + ", y = " + y
-                    + " where id = " + DB.sqlInjectionInt(fieldId)
+                    + " where id = " + DB.sqlInjectionLong(fieldId)
                     + ";");
         } catch (Exception e) {
             throw new Error(e);

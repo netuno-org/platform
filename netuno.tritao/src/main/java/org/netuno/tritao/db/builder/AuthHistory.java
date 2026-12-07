@@ -46,7 +46,7 @@ public interface AuthHistory extends BuilderBase {
         String select = " success ";
         String from = " netuno_auth_history ";
         String where = "WHERE 1 = 1";
-        where += " AND user_id = "+ DB.sqlInjectionInt(userId);
+        where += " AND user_id = "+ DB.sqlInjectionLong(userId);
         if (ip != null && !ip.isBlank() && !ip.equals("0.0.0.0")) {
             where += " AND ip = '" + DB.sqlInjection(ip) + "'";
         }
@@ -111,7 +111,7 @@ public interface AuthHistory extends BuilderBase {
         );
     }
 
-    default int insertAuthHistory(Values values) {
+    default long insertAuthHistory(Values values) {
         DataItem dataItem = new DataItem(getProteu(), "0", "");
         dataItem.setFormName("netuno_auth_history");
         dataItem.setValues(values);
@@ -128,7 +128,7 @@ public interface AuthHistory extends BuilderBase {
             data.set("uid", "'" + DB.sqlInjection(values.getString("uid")) + "'");
         }
         if (values.hasKey("user_id")) {
-            data.set("user_id", values.getInt("user_id"));
+            data.set("user_id", values.getLong("user_id"));
         }
         data.set("moment", getBuilder().getCurrentTimeStampFunction());
         if (values.hasKey("ip")) {
@@ -144,7 +144,7 @@ public interface AuthHistory extends BuilderBase {
             data.set("unlock", values.getBoolean("unlock"));
         }
 
-        int id = insertInto("netuno_auth_history", data);
+        long id = insertInto("netuno_auth_history", data);
         Values record = getAuthHistoryById("" + id);
         dataItem.setRecord(getAuthHistoryById("" + id));
         dataItem.setStatus(DataItem.Status.Inserted);
@@ -200,7 +200,7 @@ public interface AuthHistory extends BuilderBase {
         }
         String select = " * ";
         String from = " netuno_auth_history ";
-        String where = "WHERE user_id = " + DB.sqlInjectionInt(userId);
+        String where = "WHERE user_id = " + DB.sqlInjectionLong(userId);
         String order = " ORDER BY moment DESC";
         int pageSize = 10;
         String sql = "SELECT "+ select + " FROM " + from + where + order;

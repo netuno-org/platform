@@ -29,14 +29,14 @@ import java.util.List;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 public interface AuthProvider extends BuilderBase {
-    default int insertAuthProvider(String name, String code) {
+    default long insertAuthProvider(String name, String code) {
         Values data = new Values()
                 .set("name", name)
                 .set("code", code);
         return insertAuthProvider(data);
     }
 
-    default int insertAuthProvider(Values values) {
+    default long insertAuthProvider(Values values) {
         if (values.hasKey("id") || values.getInt("id") > 0) {
             return 0;
         }
@@ -60,7 +60,7 @@ public interface AuthProvider extends BuilderBase {
             data.set("code", "'" + DB.sqlInjection(values.getString("code")) + "'");
         }
 
-        int id = insertInto("netuno_auth_provider", data);
+        long id = insertInto("netuno_auth_provider", data);
         Values record = getAuthProviderById("" + id);
         dataItem.setRecord(getAuthProviderById("" + id));
         dataItem.setStatus(DataItem.Status.Inserted);
@@ -217,10 +217,10 @@ public interface AuthProvider extends BuilderBase {
     }
 
     default int clearOldAuthProviderUser(String provider_id, String code) {
-        return getExecutor().execute("DELETE FROM netuno_auth_provider_user WHERE provider_id = "+ DB.sqlInjectionInt(provider_id) +" AND code NOT LIKE '" + DB.sqlInjection(code) + "' ");
+        return getExecutor().execute("DELETE FROM netuno_auth_provider_user WHERE provider_id = "+ DB.sqlInjectionLong(provider_id) +" AND code NOT LIKE '" + DB.sqlInjection(code) + "' ");
     }
 
-    default int insertAuthProviderUser(Values values) {
+    default long insertAuthProviderUser(Values values) {
         DataItem dataItem = new DataItem(getProteu(), "0", "");
         dataItem.setFormName("netuno_auth_provider_user");
         dataItem.setValues(values);
@@ -235,10 +235,10 @@ public interface AuthProvider extends BuilderBase {
         Values data = new Values();
 
         if (values.hasKey("provider_id")) {
-            data.set("provider_id", values.getInt("provider_id"));
+            data.set("provider_id", values.getLong("provider_id"));
         }
         if (values.hasKey("user_id")) {
-            data.set("user_id", values.getInt("user_id"));
+            data.set("user_id", values.getLong("user_id"));
         }
         if (values.hasKey("uid")) {
             data.set("uid", "'" + DB.sqlInjection(values.getString("uid")) + "'");
@@ -259,8 +259,8 @@ public interface AuthProvider extends BuilderBase {
             data.set("avatar", "'" + DB.sqlInjection(values.getString("avatar")) + "'");
         }
 
-        int id = insertInto("netuno_auth_provider_user", data);
-        Values record = getAuthProviderUserById(Integer.toString(id));
+        long id = insertInto("netuno_auth_provider_user", data);
+        Values record = getAuthProviderUserById(Long.toString(id));
         dataItem.setRecord(record);
         dataItem.setStatus(DataItem.Status.Inserted);
         dataItem.setId(record.getString("id"));
@@ -277,7 +277,7 @@ public interface AuthProvider extends BuilderBase {
         if (!isId(id)) {
             return false;
         }
-        id = "" + DB.sqlInjectionInt(id);
+        id = "" + DB.sqlInjectionLong(id);
         Values dataRecord = getAuthProviderUserById(id);
         if (dataRecord == null) {
             return false;
@@ -294,10 +294,10 @@ public interface AuthProvider extends BuilderBase {
         }
         String update = "";
         if (values.hasKey("provider_id")) {
-            update += ", provider_id = " + DB.sqlInjectionInt(values.getString("provider_id"));
+            update += ", provider_id = " + DB.sqlInjectionLong(values.getString("provider_id"));
         }
         if (values.hasKey("user_id")) {
-            update += ", user_id = " + DB.sqlInjectionInt(values.getString("user_id"));
+            update += ", user_id = " + DB.sqlInjectionLong(values.getString("user_id"));
         }
         if (values.hasKey("code")) {
             update += ", code = '" + DB.sqlInjection(values.getString("code")) + "'";
@@ -325,7 +325,7 @@ public interface AuthProvider extends BuilderBase {
     }
 
     default boolean deleteAuthProviderUser(String id) {
-        id = DB.sqlInjectionInt(id);
+        id = DB.sqlInjectionLong(id);
         Values dataRecord = getAuthProviderUserById(id);
         if (dataRecord == null) {
             return false;

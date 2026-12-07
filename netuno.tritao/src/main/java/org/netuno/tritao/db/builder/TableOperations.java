@@ -31,15 +31,15 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
                     Table table = new Table(this);
                     table.create(
                             name,
-                            table.newColumn().setName("id").setType(Column.Type.INT).setPrimaryKey(true),
+                            table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
                             table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                            table.newColumn().setName("user_id").setType(Column.Type.INT).setNotNull(true)
+                            table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setNotNull(true)
                                     .setDefault(0),
-                            table.newColumn().setName("group_id").setType(Column.Type.INT).setNotNull(true)
+                            table.newColumn().setName("group_id").setType(Column.Type.BIGINT).setNotNull(true)
                                     .setDefault(0),
                             table.newColumn().setName("lastchange_time").setType(Column.Type.TIMESTAMP).setNotNull(true)
                                     .setDefault(),
-                            table.newColumn().setName("lastchange_user_id").setType(Column.Type.INT).setNotNull(true)
+                            table.newColumn().setName("lastchange_user_id").setType(Column.Type.BIGINT).setNotNull(true)
                                     .setDefault(0),
                             table.newColumn().setName("active").setType(Column.Type.BOOLEAN).setNotNull(true)
                                     .setDefault(true),
@@ -56,7 +56,7 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
                 new Sequence(this).create(name + "_id", 1);
             }
             List<Values> rsParentTable = null;
-            if (data.getInt("parent_id") > 0) {
+            if (data.getLong("parent_id") > 0) {
                 rsParentTable = Config.getDBBuilder(getProteu()).selectTable(data.getString("parent_id"));
             } else if (data.get("parent_uid") != null && !data.getString("parent_uid").isEmpty() && !data.getString("uid").equals("0")) {
                 rsParentTable = Config.getDBBuilder(getProteu()).selectTable("", "",
@@ -75,8 +75,8 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
                 group = getItemByUId("netuno_group", data.getString("group_uid"));
             }
             Values values = new Values();
-            if (data.hasKey("id") && data.getInt("id") > 0) {
-                values.set("id", data.getInt("id"));
+            if (data.hasKey("id") && data.getLong("id") > 0) {
+                values.set("id", data.getLong("id"));
             }
             values.set("uid", "'"
                     + (data.getString("uid").isEmpty() ? UUID.randomUUID().toString() : data.getString("uid")) + "'");
@@ -85,7 +85,7 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
             values.set("description", "'" + DB.sqlInjection(data.getString("description")) + "'");
             values.set("parent_id",
                     rsParentTable != null && rsParentTable.size() == 1 ? rsParentTable.get(0).getString("id")
-                            : (data.getInt("parent_id") > 0 ? data.getInt("parent_id") + "" : "0")
+                            : (data.getLong("parent_id") > 0 ? data.getLong("parent_id") + "" : "0")
             );
             if (data.getBoolean("report")) {
                 values.set("report_behaviour", data.getInt("behaviour", 0));
@@ -125,7 +125,7 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
             List<Values> tablesNew = selectTable("", newName, "");
             List<Values> tablesOld = selectTable(data.getString("id"), "", "");
             if (tablesOld.size() != 1 || (tablesNew.size() > 0
-                    && tablesNew.get(0).getInt("id") != data.getInt("id"))) {
+                    && tablesNew.get(0).getLong("id") != data.getLong("id"))) {
                 return false;
             }
             String oldName = tablesOld.get(0).getString("name");
@@ -157,7 +157,7 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
                 }
             }
             List<Values> rsParentTable = null;
-            if (data.getInt("parent_id") > 0) {
+            if (data.getLong("parent_id") > 0) {
                 rsParentTable = Config.getDBBuilder(getProteu())
                         .selectTable(data.getString("parent_id"));
             } else if (!data.getString("parent_uid").isEmpty()) {
@@ -202,7 +202,7 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
             values.set("firebase", "'" + DB.sqlInjection(data.getString("firebase")) + "'");
 
             getExecutor().execute("update netuno_table set " + values.toString(", ", " = ") + " where id = "
-                    + DB.sqlInjectionInt(data.getString("id")) + ";");
+                    + DB.sqlInjectionLong(data.getString("id")) + ";");
 
             new org.netuno.tritao.resource.Setup(getProteu(), getHili()).autoCreateSchema();
 

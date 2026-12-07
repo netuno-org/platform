@@ -86,11 +86,11 @@ public interface BuilderBase {
         return true;
     }
 
-    default int insertInto(String tableName, Values data) {
-        int id = 0;
+    default long insertInto(String tableName, Values data) {
+        long id = 0;
         if (data.hasKey("id")) {
-            if (data.getInt("id") > 0) {
-                id = data.getInt("id");
+            if (data.getLong("id") > 0) {
+                id = data.getLong("id");
             } else {
                 data.unset("id");
             }
@@ -103,14 +103,14 @@ public interface BuilderBase {
                                 + new Sequence(getManager()).commandNextValue(tableName + "_id")
                                 + " as id"
                 );
-                id = sequence.getFirst().getInt("id");
+                id = sequence.getFirst().getLong("id");
                 data.set("id", id);
             } else {
                 sequenceRestart = true;
             }
         }
         if (isClickHouse()) {
-            id = getExecutor().query("SELECT generateSerialID('"+ getDatabaseName() +"."+ tableName +".id') AS id").getFirst().getInt("id");
+            id = getExecutor().query("SELECT generateSerialID('"+ getDatabaseName() +"."+ tableName +".id') AS id").getFirst().getLong("id");
             data.set("id", id);
         }
         String insertCommand = "insert into "

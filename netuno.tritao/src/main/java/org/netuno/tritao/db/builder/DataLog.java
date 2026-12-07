@@ -17,23 +17,23 @@ public interface DataLog extends BuilderBase {
                     .set("item_id", dataItem.getId()).set("data", "'" + DB.sqlInjection(data.toJSON()) + "'");
             Values userData = Auth.getUser(getProteu(), getHili());
             if (userData != null) {
-                insertData.set("user_id", DB.sqlInjectionInt(userData.getString("id")));
+                insertData.set("user_id", DB.sqlInjectionLong(userData.getString("id")));
             }
             Values groupData = Auth.getGroup(getProteu(), getHili());
             if (groupData != null) {
-                insertData.set("group_id", DB.sqlInjectionInt(groupData.getString("id")));
+                insertData.set("group_id", DB.sqlInjectionLong(groupData.getString("id")));
             }
             insertInto("netuno_log", insertData);
         }
     }
 
     default void saveLog(LogAction action, Values data) {
-        if (getProteu().getRequestAll().getInt("netuno_table_id") > 0
-                && getProteu().getRequestAll().getInt("netuno_item_id") > 0) {
+        if (getProteu().getRequestAll().getLong("netuno_table_id") > 0
+                && getProteu().getRequestAll().getLong("netuno_item_id") > 0) {
             insertInto("netuno_log",
                     new Values().set("uid", "'" + UUID.randomUUID().toString() + "'")
-                            .set("user_id", DB.sqlInjectionInt(Auth.getUser(getProteu(), getHili()).getString("id")))
-                            .set("group_id", DB.sqlInjectionInt(Auth.getGroup(getProteu(), getHili()).getString("id")))
+                            .set("user_id", DB.sqlInjectionLong(Auth.getUser(getProteu(), getHili()).getString("id")))
+                            .set("group_id", DB.sqlInjectionLong(Auth.getGroup(getProteu(), getHili()).getString("id")))
                             .set("action", action.toInt())
                             .set("table_id", getProteu().getRequestAll().getString("netuno_table_id"))
                             .set("item_id", getProteu().getRequestAll().getString("netuno_item_id"))

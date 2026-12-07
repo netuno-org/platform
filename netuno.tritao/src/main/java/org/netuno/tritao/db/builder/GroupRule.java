@@ -37,10 +37,10 @@ public interface GroupRule extends BuilderBase {
         String from = " netuno_group_rule ";
         String where = "where 1 = 1 ";
         if (!group_id.equals("") && !group_id.equals("0")) {
-            where += " and group_id = " + DB.sqlInjectionInt(group_id);
+            where += " and group_id = " + DB.sqlInjectionLong(group_id);
         }
         if (!table_id.equals("") && !table_id.equals("0")) {
-            where += " and table_id = " + DB.sqlInjectionInt(table_id);
+            where += " and table_id = " + DB.sqlInjectionLong(table_id);
         }
         if (active.equals("1") || active.equalsIgnoreCase("true")) {
             where += " and active = " + getBuilder().booleanTrue();
@@ -55,10 +55,10 @@ public interface GroupRule extends BuilderBase {
         if (rsTritaoGroupRule.size() == 0) {
             Values data = new Values();
             if (!group_id.equals("")) {
-                data.set("group_id", DB.sqlInjectionInt(group_id));
+                data.set("group_id", DB.sqlInjectionLong(group_id));
             }
             if (!table_id.equals("")) {
-                data.set("table_id", DB.sqlInjectionInt(table_id));
+                data.set("table_id", DB.sqlInjectionLong(table_id));
             }
             if (!active.equals("")) {
                 data.set("active", Boolean.valueOf(DB.sqlInjectionBoolean(active)));
@@ -74,13 +74,13 @@ public interface GroupRule extends BuilderBase {
             }
             insertInto("netuno_group_rule", data);
         } else {
-            String id = "" + DB.sqlInjectionInt(rsTritaoGroupRule.get(0).getString("id"));
+            String id = "" + DB.sqlInjectionLong(rsTritaoGroupRule.get(0).getString("id"));
             String update = "";
             if (!group_id.equals("")) {
                 update += ", group_id = " + DB.sqlInjectionInt(group_id) + "";
             }
             if (!table_id.equals("")) {
-                update += ", table_id = " + DB.sqlInjectionInt(table_id) + "";
+                update += ", table_id = " + DB.sqlInjectionLong(table_id) + "";
             }
             if (!active.equals("")) {
                 update += ", active = " + getBuilder().booleanValue(active) + "";

@@ -109,10 +109,10 @@ public interface User extends BuilderBase {
         String from = " netuno_user ";
         String where = "where 1 = 1 ";
         if (!user_id.equals("") && !user_id.equals("0")) {
-            where += " and id = " + DB.sqlInjectionInt(user_id);
+            where += " and id = " + DB.sqlInjectionLong(user_id);
         }
         if (!group_id.equals("") && !group_id.equals("0")) {
-            where += " and group_id > " + DB.sqlInjectionInt(group_id);
+            where += " and group_id > " + DB.sqlInjectionLong(group_id);
         }
         String order = " order by name ";
         String sql = "select " + select + " from " + from + where + order;
@@ -288,7 +288,7 @@ public interface User extends BuilderBase {
             update += ", " + getBuilder().escape("code") + " = '" + DB.sqlInjection(values.getString("code")) + "'";
         }
         if (values.hasKey("group_id")) {
-            update += ", group_id = " + DB.sqlInjectionInt(values.getString("group_id")) + "";
+            update += ", group_id = " + DB.sqlInjectionLong(values.getString("group_id")) + "";
         }
         if (values.hasKey("nonce")) {
             update += ", nonce = '" + DB.sqlInjection(values.getString("nonce")) + "'";
@@ -312,7 +312,7 @@ public interface User extends BuilderBase {
         return true;
     }
 
-    default int insertUser(String name, String user, String pass, String noPass, String mail, String code, String group, String active) {
+    default long insertUser(String name, String user, String pass, String noPass, String mail, String code, String group, String active) {
         Values data = new Values()
                 .set("name", name)
                 .set("user", user)
@@ -331,8 +331,8 @@ public interface User extends BuilderBase {
         return insertUser(data);
     }
 
-    default int insertUser(Values values) {
-        if (values.hasKey("id") || values.getInt("id") > 0) {
+    default long insertUser(Values values) {
+        if (values.hasKey("id") || values.getLong("id") > 0) {
             return 0;
         }
         String name = values.getString("name");
@@ -393,7 +393,7 @@ public interface User extends BuilderBase {
         if (values.hasKey("extra")) {
             data.set("extra", "'" + DB.sqlInjection(values.getString("extra")) + "'");
         }
-        int id = insertInto("netuno_user", data);
+        long id = insertInto("netuno_user", data);
         Values record = getUserById("" + id);
         dataItem.setRecord(getUserById("" + id));
         dataItem.setStatus(DataItem.Status.Inserted);
@@ -405,7 +405,7 @@ public interface User extends BuilderBase {
     }
 
     default boolean deleteUser(String id) {
-        id = "" + DB.sqlInjectionInt(id);
+        id = "" + DB.sqlInjectionLong(id);
         Values dataRecord = getUserById(id);
         if (dataRecord == null) {
             return false;
