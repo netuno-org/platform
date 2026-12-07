@@ -11,14 +11,14 @@ import java.util.List;
  */
 public class Page {
     private List<Values> items = new ArrayList<>();
-    private int totalElements;
+    private long totalElements;
     private int totalPages;
     private int pageNumber;
     private int pageSize;
     private boolean hasNext;
     private boolean hasPrevious;
 
-    public Page(List<Values> items, int totalElements, Pagination pagination) {
+    public Page(List<Values> items, long totalElements, Pagination pagination) {
         this.items = items;
         this.totalElements = totalElements;
         this.pageNumber = pagination.getPage();
@@ -52,11 +52,11 @@ public class Page {
         return this;
     }
 
-    public int getTotalElements() {
+    public long getTotalElements() {
         return totalElements;
     }
 
-    public Page setTotalElements(int totalElements) {
+    public Page setTotalElements(long totalElements) {
         this.totalElements = totalElements;
         return this;
     }

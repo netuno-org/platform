@@ -407,7 +407,7 @@ public class OperationEngine extends Data {
         return !query.getSuboperations().isEmpty() ? this.execSuboperations(query, items).getFirst() : items.getFirst();
     }
 
-    public int count(Operation query) {
+    public long count(Operation query) {
         final var pagination = query.getPagination();
         String select = "SELECT COUNT("+this.escape(query.getFormName())+".id"+") AS total \nFROM ";
         if (pagination != null && pagination.getDistinct() != null && !pagination.getDistinct().isBlank()) {
@@ -424,7 +424,7 @@ public class OperationEngine extends Data {
         }
         var dbTotal = getExecutor().query(selectCommandSQL);
 
-        return !dbTotal.isEmpty() ? dbTotal.getFirst().getInt("total") : 0;
+        return !dbTotal.isEmpty() ? dbTotal.getFirst().getLong("total") : 0;
     }
 
     public Page page(Operation query) {
@@ -442,7 +442,7 @@ public class OperationEngine extends Data {
         }
         List<Values> items = getExecutor().query(selectCommandSQL);
         var finalItems = !query.getSuboperations().isEmpty() ? this.execSuboperations(query, items) : items;
-        int total = this.count(query);
+        long total = this.count(query);
         return new Page(finalItems.isEmpty() ? Collections.EMPTY_LIST : finalItems , total, query.getPagination());
     }
 

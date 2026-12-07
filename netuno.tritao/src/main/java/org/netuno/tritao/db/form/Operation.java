@@ -1835,7 +1835,7 @@ public class Operation {
             )
         }
     )
-    public int count() {
+    public long count() {
         return operationalEngine.count(this);
     }
 }
