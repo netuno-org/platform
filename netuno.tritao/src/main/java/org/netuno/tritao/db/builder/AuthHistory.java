@@ -160,7 +160,7 @@ public interface AuthHistory extends BuilderBase {
         }
         String select = " * ";
         String from = " netuno_auth_history ";
-        String where = "WHERE id = " + DB.sqlInjectionInt(id);
+        String where = "WHERE id = " + DB.sqlInjectionLong(id);
         String sql = "SELECT " + select + " FROM " + from + where;
         List<Values> results = getExecutor().query(sql);
         if (results.size() == 1) {
@@ -175,7 +175,7 @@ public interface AuthHistory extends BuilderBase {
         }
         String select = " * ";
         String from = " netuno_auth_history ";
-        String where = "WHERE user_id = " + DB.sqlInjectionInt(userId);
+        String where = "WHERE user_id = " + DB.sqlInjectionLong(userId);
         String order = " ORDER BY moment DESC";
         String sql = "SELECT ";
         if (isMSSQL()) {

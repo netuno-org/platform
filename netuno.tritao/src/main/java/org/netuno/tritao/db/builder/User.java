@@ -199,7 +199,7 @@ public interface User extends BuilderBase {
         String from = " netuno_user ";
         String where = "where 1 = 1 ";
         if (!id.equals("") && !id.equals("0")) {
-            where += " and id <> " + DB.sqlInjectionInt(id);
+            where += " and id <> " + DB.sqlInjectionLong(id);
         }
         if (!name.equals("")) {
             where += " and name = '" + DB.sqlInjection(name) + "'";
@@ -212,9 +212,9 @@ public interface User extends BuilderBase {
         return getExecutor().query(sql);
     }
 
-    default int selectUsersCount() {
+    default long selectUsersCount() {
         String sql = "select count(id) as counter from netuno_user where active = " + getBuilder().booleanTrue();
-        return getExecutor().query(sql).get(0).getInt("counter");
+        return getExecutor().query(sql).get(0).getLong("counter");
     }
 
     default boolean updateUser(String id, String name, String user, String pass, String noPass, String mail, String code, String group, String active) {
@@ -253,7 +253,7 @@ public interface User extends BuilderBase {
                 return false;
             }
         }
-        id = "" + DB.sqlInjectionInt(id);
+        id = "" + DB.sqlInjectionLong(id);
         Values dataRecord = getUserById(id);
         if (dataRecord == null) {
             return false;
@@ -376,7 +376,7 @@ public interface User extends BuilderBase {
             data.set("mail", "'" + DB.sqlInjection(values.getString("mail")) + "'");
         }
         if (values.hasKey("group_id")) {
-            data.set("group_id", DB.sqlInjectionInt(values.getString("group_id")));
+            data.set("group_id", DB.sqlInjectionLong(values.getString("group_id")));
         }
         if (values.hasKey("nonce")) {
             data.set("nonce", DB.sqlInjection(values.getString("nonce")));

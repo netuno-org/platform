@@ -204,7 +204,7 @@ public interface DataSearch extends BuilderBase, TableSelect, TableDesignSelect 
         }
         if (rowTritaoTable.getBoolean("show_id") && data.hasKey("id") && data.getInt("id") > 0) {
             filters += " and ".concat(getBuilder().escape(tableName)).concat(".id = ")
-                    .concat(DB.sqlInjectionInt(data.getString("id")));
+                    .concat(DB.sqlInjectionLong(data.getString("id")));
         }
         if (controlActive) {
             if (data.hasKey("active")) {

@@ -11,7 +11,7 @@ public interface DataItemGet extends BuilderBase {
             return null;
         }
         List<Values> rows = getExecutor()
-                .query("select * from " + getBuilder().escape(tableName) + " where id = " + DB.sqlInjectionInt(id));
+                .query("select * from " + getBuilder().escape(tableName) + " where id = " + DB.sqlInjectionLong(id));
         if (rows.size() > 0) {
             return rows.get(0);
         }

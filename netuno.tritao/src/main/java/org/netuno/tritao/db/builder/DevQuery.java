@@ -38,10 +38,10 @@ public interface DevQuery extends BuilderBase {
             data.set("command", "'" + DB.sqlInjection(values.getString("command")) + "'");
         }
         if (values.hasKey("count")) {
-            data.set("count", DB.sqlInjectionInt(values.getString("count")));
+            data.set("count", DB.sqlInjectionLong(values.getString("count")));
         }
         if (values.hasKey("time")) {
-            data.set("time", DB.sqlInjectionInt(values.getString("time")));
+            data.set("time", DB.sqlInjectionLong(values.getString("time")));
         }
         insertInto("netuno_query_history", data);
     }

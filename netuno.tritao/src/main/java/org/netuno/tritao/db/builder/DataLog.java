@@ -72,7 +72,7 @@ public interface DataLog extends BuilderBase {
             sql += " AND action = "+ DB.sqlInjectionInt(filters.getString("action"));
         }
         if (filters.hasKey("item_id") && !filters.getString("item_id").isEmpty()) {
-            sql += " AND item_id = "+ DB.sqlInjectionInt(filters.getString("item_id"));
+            sql += " AND item_id = "+ DB.sqlInjectionLong(filters.getString("item_id"));
         }
         sql += " ORDER BY moment DESC";
         int pageSize = 10;

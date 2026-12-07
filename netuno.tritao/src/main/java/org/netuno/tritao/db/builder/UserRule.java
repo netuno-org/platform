@@ -100,6 +100,6 @@ public interface UserRule extends BuilderBase {
     }
 
     default void deleteUserRules(String group_id) {
-        getExecutor().execute("delete from netuno_user_rule where user_id = " + DB.sqlInjectionInt(group_id));
+        getExecutor().execute("delete from netuno_user_rule where user_id = " + DB.sqlInjectionLong(group_id));
     }
 }

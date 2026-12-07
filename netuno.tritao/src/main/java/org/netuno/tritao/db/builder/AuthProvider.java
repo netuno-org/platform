@@ -101,7 +101,7 @@ public interface AuthProvider extends BuilderBase {
         }
         String select = " * ";
         String from = " netuno_auth_provider ";
-        String where = "where id = " + DB.sqlInjectionInt(id);
+        String where = "where id = " + DB.sqlInjectionLong(id);
         String order = " order by name ";
         String sql = "select " + select + " from " + from + where + order;
         List<Values> results = getExecutor().query(sql);
@@ -114,7 +114,7 @@ public interface AuthProvider extends BuilderBase {
     default List<Values> allAuthProviderUserByUser(String userId) {
         String select = " netuno_auth_provider_user.*, netuno_auth_provider.code AS \"provider_code\", netuno_auth_provider.name AS \"provider_name\" ";
         String from = " netuno_auth_provider_user INNER JOIN netuno_auth_provider ON netuno_auth_provider_user.provider_id = netuno_auth_provider.id ";
-        String where = " netuno_auth_provider_user.user_id = " + DB.sqlInjectionInt(userId);
+        String where = " netuno_auth_provider_user.user_id = " + DB.sqlInjectionLong(userId);
         String sql = "SELECT " + select + " FROM " + from + " WHERE " + where;
         return getExecutor().query(sql);
     }
@@ -122,8 +122,8 @@ public interface AuthProvider extends BuilderBase {
     default boolean isAuthProviderUserAssociate(Values values) {
         String select = " * ";
         String from = " netuno_auth_provider_user ";
-        String where = "where user_id = '" + DB.sqlInjectionInt(values.getString("user_id")) + "'";
-        where += " AND provider_id = '" + DB.sqlInjectionInt(values.getString("provider_id")) + "'";
+        String where = "where user_id = '" + DB.sqlInjectionLong(values.getString("user_id")) + "'";
+        where += " AND provider_id = '" + DB.sqlInjectionLong(values.getString("provider_id")) + "'";
         where += " AND code = '" + DB.sqlInjection(values.getString("code")) + "'";
 
         String sql = "select " + select + " from " + from + where;
@@ -138,7 +138,7 @@ public interface AuthProvider extends BuilderBase {
         String from = " netuno_auth_provider_user INNER JOIN netuno_auth_provider ON netuno_auth_provider_user.provider_id = netuno_auth_provider.id ";
         String where = "where 1 = 1 ";
         if (!id.isEmpty()) {
-            where += " and netuno_auth_provider_user.id = " + DB.sqlInjectionInt(id);
+            where += " and netuno_auth_provider_user.id = " + DB.sqlInjectionLong(id);
         }
         String sql = "select " + select + " from " + from + where;
         List<Values> rows = getExecutor().query(sql);
@@ -153,7 +153,7 @@ public interface AuthProvider extends BuilderBase {
         String from = " netuno_auth_provider_user INNER JOIN netuno_auth_provider ON netuno_auth_provider_user.provider_id = netuno_auth_provider.id ";
         String where = " 1 = 1 "
                 + " AND netuno_auth_provider_user.provider_id = " + DB.sqlInjection(providerId)
-                + " AND netuno_auth_provider_user.user_id = " + DB.sqlInjectionInt(userId);
+                + " AND netuno_auth_provider_user.user_id = " + DB.sqlInjectionLong(userId);
         String sql = "SELECT " + select + " FROM " + from + " WHERE " + where;
         List<Values> results = getExecutor().query(sql);
         if (results.size() == 1) {

@@ -200,7 +200,7 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
         if (dataItem.isStatusAsError()) {
             if (insert) {
                 getExecutor().execute("delete from ".concat(getBuilder().escape(table.getString("name"))).concat(" where id = ")
-                        .concat(DB.sqlInjectionInt(dataItem.getId())).concat(""));
+                        .concat(DB.sqlInjectionLong(dataItem.getId())).concat(""));
             }
             return;
         }
@@ -303,7 +303,7 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
                 List<Values> rsCheckPrimary = getExecutor().query(
                         "select ".concat(getBuilder().escape(rowTritaoDesignXY.getString("name"))).concat(" from ")
                                 .concat(getBuilder().escape(table.getString("name"))).concat(" where 1 = 1 ")
-                                .concat(where).concat(" and "+ getBuilder().escape("id") +" <> ").concat(DB.sqlInjectionInt(dataItem.getId())));
+                                .concat(where).concat(" and "+ getBuilder().escape("id") +" <> ").concat(DB.sqlInjectionLong(dataItem.getId())));
                 if (rsCheckPrimary.size() > 0) {
                     dataItem.setStatus(DataItem.Status.Exists);
                     dataItem.setFieldName(rowTritaoDesignXY.getString("name"));
@@ -325,11 +325,11 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
                         update = update.concat(" user_id = ").concat(user.getString("id")).concat(",");
                     }
                 } else {
-                    update = update.concat(" user_id = ").concat(DB.sqlInjectionInt(values.getString("user_id")))
+                    update = update.concat(" user_id = ").concat(DB.sqlInjectionLong(values.getString("user_id")))
                             .concat(",");
                 }
             } else if (rule.getUserData() != null && !rule.getUserData().isEmpty()) {
-                update = update.concat(" user_id = ").concat(DB.sqlInjectionInt(rule.getUserData().getString("id")))
+                update = update.concat(" user_id = ").concat(DB.sqlInjectionLong(rule.getUserData().getString("id")))
                         .concat(",");
             }
         }
@@ -342,18 +342,18 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
                         update = update.concat(" group_id = ").concat(group.getString("id")).concat(",");
                     }
                 } else {
-                    update = update.concat(" group_id = ").concat(DB.sqlInjectionInt(values.getString("group_id")))
+                    update = update.concat(" group_id = ").concat(DB.sqlInjectionLong(values.getString("group_id")))
                             .concat(",");
                 }
             } else if (rule.getGroupData() != null && !rule.getGroupData().isEmpty()) {
                 update = update.concat(" group_id = ")
-                        .concat(DB.sqlInjectionInt(Auth.getGroup(getProteu(), getHili()).getString("id"))).concat(",");
+                        .concat(DB.sqlInjectionLong(Auth.getGroup(getProteu(), getHili()).getString("id"))).concat(",");
             }
         }
         update += " lastchange_time = " + getBuilder().getCurrentTimeStampFunction() + ",";
         if (Auth.getUser(getProteu(), getHili()) != null) {
             update += " lastchange_user_id = "
-                    + DB.sqlInjectionInt(Auth.getUser(getProteu(), getHili()).getString("id")) + ",";
+                    + DB.sqlInjectionLong(Auth.getUser(getProteu(), getHili()).getString("id")) + ",";
         }
         if (!controlActive) {
             update = update.concat(" active = " + getBuilder().booleanTrue());
@@ -370,7 +370,7 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
         }
         dataItem.setCounter(getExecutor().execute("update "
                 .concat(getBuilder().escape(table.getString("name")))
-                .concat(" set ").concat(update).concat(" where id = ").concat(DB.sqlInjectionInt(dataItem.getId()))));
+                .concat(" set ").concat(update).concat(" where id = ").concat(DB.sqlInjectionLong(dataItem.getId()))));
 
         if (insert) {
             saveLog(LogAction.Insert, table, dataItem, itemLog);
@@ -522,7 +522,7 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
                             List<Values> rsVerify = getExecutor().query(
                                     "select * from ".concat(getBuilder().escape(rowLinkedTable.getString("name")))
                                             .concat(" where ").concat(getBuilder().escape(data.getName())).concat(" = ")
-                                            .concat(DB.sqlInjectionInt(dataItem.getId())));
+                                            .concat(DB.sqlInjectionLong(dataItem.getId())));
                             if (rsVerify.size() > 0) {
                                 dataItem.setRelationForm(rowLinkedTable);
                                 dataItem.setRelationItem(rsVerify.get(0));
@@ -541,7 +541,7 @@ public interface DataItemOperations extends BuilderBase, DataItemGet, TableOpera
             return;
         }
         dataItem.setCounter(getExecutor().execute("delete from ".concat(getBuilder().escape(tableName))
-                .concat(" where id = ").concat(DB.sqlInjectionInt(dataItem.getId())).concat("")));
+                .concat(" where id = ").concat(DB.sqlInjectionLong(dataItem.getId())).concat("")));
         dataItem.setStatus(DataItem.Status.Deleted);
         saveLog(LogAction.Delete, table, dataItem, itemLog);
         getHili().event().run(EventId.ACTION_REMOVED, Values.newMap().set("dataItem", dataItem));

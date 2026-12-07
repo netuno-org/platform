@@ -99,6 +99,6 @@ public interface GroupRule extends BuilderBase {
     }
 
     default void deleteGroupRules(String group_id) {
-        getExecutor().execute("delete from netuno_group_rule where group_id = " + DB.sqlInjectionInt(group_id));
+        getExecutor().execute("delete from netuno_group_rule where group_id = " + DB.sqlInjectionLong(group_id));
     }
 }

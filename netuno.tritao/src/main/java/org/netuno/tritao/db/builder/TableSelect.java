@@ -153,7 +153,7 @@ public interface TableSelect extends BuilderBase {
     }
 
     default List<Values> selectTableRows(String table, String ids) {
-        ids = DB.sqlInjectionIntSequence(ids);
+        ids = DB.sqlInjectionSequence(ids);
         String select = " * ";
         String from = " " + getBuilder().escape(table) + " ";
         String where = "where 1 = 1 ";
