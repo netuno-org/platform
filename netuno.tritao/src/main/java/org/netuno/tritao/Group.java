@@ -121,7 +121,7 @@ public class Group {
     	Values data = new Values();
     	boolean restore = false;
         if (proteu.getRequestAll().getString("execute").equals("save") && proteu.getRequestAll().getString("uid").isEmpty()) {
-        	int id = Config.getDBBuilder(proteu).insertGroup(
+        	long id = Config.getDBBuilder(proteu).insertGroup(
 					proteu.getRequestAll().getString("name"),
 					proteu.getRequestAll().getString("admin").equals("1") ? "-1" : "0",
 					proteu.getRequestAll().getBoolean("login_allowed") ? "1" : "0",
@@ -130,7 +130,7 @@ public class Group {
 					proteu.getRequestAll().getBoolean("active") ? "1" : "0"
 			);
             if (id > 0) {
-				Values group = Config.getDBBuilder(proteu).getGroupById(Integer.toString(id));
+				Values group = Config.getDBBuilder(proteu).getGroupById(Long.toString(id));
             	proteu.getRequestAll().set("id", id);
 				proteu.getRequestAll().set("uid", group.get("uid"));
             	saveRules(proteu, hili, group);
@@ -233,7 +233,7 @@ public class Group {
     private static void saveRules(Proteu proteu, Hili hili, Values group) {
     	if (proteu.getRequestAll().getString("execute").equals("save")) {
             for (Values tritaoTable : Config.getDBBuilder(proteu).selectTable()) {
-            	if (tritaoTable.getInt("group_id") == -2) {
+            	if (tritaoTable.getLong("group_id") == -2) {
             		continue;
             	}
             	if (proteu.getRequestAll().hasKey("form_rule_read_"+ tritaoTable.getString("id"))
@@ -248,7 +248,7 @@ public class Group {
             }
 			proteu.getRequestAll().set("report", "true");
             for (Values tritaoReport : Config.getDBBuilder(proteu).selectTable()) {
-            	if (tritaoReport.getInt("group_id") == -2) {
+            	if (tritaoReport.getLong("group_id") == -2) {
             		continue;
             	}
             	if (proteu.getRequestAll().hasKey("report_rule_read_"+ tritaoReport.getString("id"))
@@ -277,7 +277,7 @@ public class Group {
         String content = "";
         Values data = new Values();
         for (Values rowTritaoTableByParent : rsTableByParent) {
-        	if (rowTritaoTableByParent.getInt("group_id") == -2) {
+        	if (rowTritaoTableByParent.getLong("group_id") == -2) {
         		continue;
         	}
             String tableId = rowTritaoTableByParent.getString("id");

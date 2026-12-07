@@ -157,7 +157,7 @@ public class Rule {
         if (user != null && group != null && tables.size() > 0) {
             Values table = tables.get(0);
             Values tableGroup = null;
-            if (table.getInt("group_id") > 0) {
+            if (table.getLong("group_id") > 0) {
                 List<Values> rsTableGroup = dbBuilder.selectGroup(table.getString("group_id"));
                 if (rsTableGroup.size() > 0) {
                     tableGroup = rsTableGroup.get(0);
@@ -175,8 +175,8 @@ public class Rule {
                 logger.info("RULE # Administrator");
                 return new Rule(user, group, Rule.ALL, Rule.ALL, Rule.ALL);
             }
-            if (table.getInt("group_id") < 0) {
-                logger.info("RULE # TABLE GROUP "+ table.getInt("group_id"));
+            if (table.getLong("group_id") < 0) {
+                logger.info("RULE # TABLE GROUP "+ table.getLong("group_id"));
                 return new Rule(user, group);
             }
             List<Values> userRules = dbBuilder.selectUserRule(user_id, table_id, "1");
@@ -204,20 +204,20 @@ public class Rule {
     }
 
     public static boolean hasDesignFieldViewAccess(Proteu proteu, Hili hili, Values design) {
-    	if (design.getInt("view_user_id") == 0 && design.getInt("view_group_id") == 0) {
+    	if (design.getLong("view_user_id") == 0 && design.getLong("view_group_id") == 0) {
     		return true;
     	}
-    	if (design.getInt("view_user_id") != 0) {
-    		if (design.getInt("view_user_id") == Auth.getUser(proteu, hili).getInt("id")) {
+    	if (design.getLong("view_user_id") != 0) {
+    		if (design.getLong("view_user_id") == Auth.getUser(proteu, hili).getLong("id")) {
     			return true;
     		}
     		return false;
     	}
-    	if (design.getInt("view_group_id") != 0) {
-    		if (design.getInt("view_group_id") < 0 && Rule.getRule(proteu, hili).isAdmin()) {
+    	if (design.getLong("view_group_id") != 0) {
+    		if (design.getLong("view_group_id") < 0 && Rule.getRule(proteu, hili).isAdmin()) {
     			return true;
     		}
-    		if (design.getInt("view_group_id") == Auth.getGroup(proteu, hili).getInt("id")) {
+    		if (design.getLong("view_group_id") == Auth.getGroup(proteu, hili).getLong("id")) {
     			return true;
     		}
     		return false;
@@ -226,20 +226,20 @@ public class Rule {
     }
 
     public static boolean hasDesignFieldEditAccess(Proteu proteu, Hili hili, Values design) {
-        if (design.getInt("edit_user_id") == 0 && design.getInt("edit_group_id") == 0) {
+        if (design.getLong("edit_user_id") == 0 && design.getLong("edit_group_id") == 0) {
             return true;
         }
-        if (design.getInt("edit_user_id") != 0) {
-            if (design.getInt("edit_user_id") == Auth.getUser(proteu, hili).getInt("id")) {
+        if (design.getLong("edit_user_id") != 0) {
+            if (design.getLong("edit_user_id") == Auth.getUser(proteu, hili).getLong("id")) {
                 return true;
             }
             return false;
         }
-        if (design.getInt("edit_group_id") != 0) {
-            if (design.getInt("edit_group_id") < 0 && Rule.getRule(proteu, hili).isAdmin()) {
+        if (design.getLong("edit_group_id") != 0) {
+            if (design.getLong("edit_group_id") < 0 && Rule.getRule(proteu, hili).isAdmin()) {
                 return true;
             }
-            if (design.getInt("edit_group_id") == Auth.getGroup(proteu, hili).getInt("id")) {
+            if (design.getLong("edit_group_id") == Auth.getGroup(proteu, hili).getLong("id")) {
                 return true;
             }
             return false;

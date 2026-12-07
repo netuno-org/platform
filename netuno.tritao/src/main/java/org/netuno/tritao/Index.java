@@ -98,7 +98,7 @@ public class Index extends Web {
             TemplateBuilder.output(getProteu(), getHili(), "includes/head_login", data);
             String outputUsers = "";
             for (Values rowTritaoUser : Config.getDBBuilder(getProteu()).selectUserSearch("")) {
-                if (rowTritaoUser.getBoolean("active") && rowTritaoUser.getInt("group_id") >= -1) {
+                if (rowTritaoUser.getBoolean("active") && rowTritaoUser.getLong("group_id") >= -1) {
                     List<Values> groups = Config.getDBBuilder(getProteu()).selectGroup(rowTritaoUser.getString("group_id"));
                     if (groups.size() == 1 && groups.getFirst().getBoolean("active")) {
                         outputUsers = outputUsers.concat(template.get("index_user_item", rowTritaoUser));

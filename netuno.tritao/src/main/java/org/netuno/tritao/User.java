@@ -180,7 +180,7 @@ public class User {
 			if (loggedGroup.getInt("netuno_group") >= -1 && group.getInt("netuno_group") <= -2) {
 				return;
 			}
-        	int id = Config.getDBBuilder(proteu).insertUser(
+        	long id = Config.getDBBuilder(proteu).insertUser(
         			proteu.getRequestAll().getString("name"), 
         			proteu.getRequestAll().getString("username"), 
         			proteu.getRequestAll().getString("password").isEmpty() ? "" : Config.getPasswordBuilder(proteu).getCryptPassword(proteu, hili, proteu.getRequestAll().getString("username"), proteu.getRequestAll().getString("password")),
@@ -190,7 +190,7 @@ public class User {
 					group != null ? group.getString("id") : "0",
         			proteu.getRequestAll().getString("active"));
             if (id > 0) {
-				Values user = Config.getDBBuilder(proteu).getUserById(Integer.toString(id));
+				Values user = Config.getDBBuilder(proteu).getUserById(Long.toString(id));
             	proteu.getRequestAll().set("id", id);
 				proteu.getRequestAll().set("uid", user.get("uid"));
             	saveRules(proteu, hili, user);
@@ -353,7 +353,7 @@ public class User {
     private static void saveRules(Proteu proteu, Hili hili, Values user) {
     	if (proteu.getRequestAll().getString("execute").equals("save")) {
             for (Values tritaoTable : Config.getDBBuilder(proteu).selectTable()) {
-            	if (tritaoTable.getInt("group_id") == -2) {
+            	if (tritaoTable.getLong("group_id") == -2) {
             		continue;
             	}
             	List<Values> rulesGroup = Config.getDBBuilder(proteu).selectGroupRule(user.getString("group_id"), tritaoTable.getString("id"));
@@ -374,7 +374,7 @@ public class User {
             }
 			proteu.getRequestAll().set("report", "true");
             for (Values tritaoReport : Config.getDBBuilder(proteu).selectTable()) {
-            	if (tritaoReport.getInt("group_id") == -2) {
+            	if (tritaoReport.getLong("group_id") == -2) {
             		continue;
             	}
             	List<Values> rulesGroup = Config.getDBBuilder(proteu).selectGroupRule(user.getString("group_id"), tritaoReport.getString("id"));
@@ -409,7 +409,7 @@ public class User {
         String content = "";
         Values data = new Values();
         for (Values rowTritaoTableByParent : rsTableByParent) {
-        	if (rowTritaoTableByParent.getInt("group_id") == -2) {
+        	if (rowTritaoTableByParent.getLong("group_id") == -2) {
         		continue;
         	}
             String tableId = rowTritaoTableByParent.getString("id");

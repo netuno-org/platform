@@ -255,16 +255,16 @@ public class Edit {
             boolean canSave = false;
             if (!isLocked && ((itemId.equals("") && rule.getWrite() > Rule.NONE)
                     || rule.getWrite() == Rule.ALL
-                    || rule.getWrite() == Rule.GROUP && proteu.getConfig().getInt("netuno_edit_item_group_id") == Auth.getGroup(proteu, hili, Auth.Type.SESSION).getInt("id")
-                    || rule.getWrite() == Rule.OWN && proteu.getConfig().getInt("netuno_edit_item_user_id") == Auth.getUser(proteu, hili, Auth.Type.SESSION).getInt("id")
+                    || rule.getWrite() == Rule.GROUP && proteu.getConfig().getLong("netuno_edit_item_group_id") == Auth.getGroup(proteu, hili, Auth.Type.SESSION).getLong("id")
+                    || rule.getWrite() == Rule.OWN && proteu.getConfig().getLong("netuno_edit_item_user_id") == Auth.getUser(proteu, hili, Auth.Type.SESSION).getLong("id")
                     )) {
                 canSave = true;
             }
             boolean canDelete = false;
             if (!isLocked && (!itemId.equals("") &&
                     (rule.getDelete() == Rule.ALL
-                    ||rule.getDelete() == Rule.GROUP && proteu.getConfig().getInt("netuno_edit_item_group_id") == Auth.getGroup(proteu, hili, Auth.Type.SESSION).getInt("id")
-                    || rule.getDelete() == Rule.OWN && proteu.getConfig().getInt("netuno_edit_item_user_id") == Auth.getUser(proteu, hili, Auth.Type.SESSION).getInt("id"))
+                    ||rule.getDelete() == Rule.GROUP && proteu.getConfig().getLong("netuno_edit_item_group_id") == Auth.getGroup(proteu, hili, Auth.Type.SESSION).getLong("id")
+                    || rule.getDelete() == Rule.OWN && proteu.getConfig().getLong("netuno_edit_item_user_id") == Auth.getUser(proteu, hili, Auth.Type.SESSION).getLong("id"))
                 )) {
                 canDelete = true;
             }
