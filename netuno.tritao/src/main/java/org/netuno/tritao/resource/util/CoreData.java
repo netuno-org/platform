@@ -33,7 +33,7 @@ public class CoreData {
         return proteu.getConfig().getValues("_setup:cleanup:"+ (isReport ? "reports" : "forms"), Values.newList()).contains(data.getString("name"));
     }
 
-    private static boolean isFieldDropped(Proteu proteu, boolean isReport, int tableId, Values data) {
+    private static boolean isFieldDropped(Proteu proteu, boolean isReport, long tableId, Values data) {
         return proteu.getConfig().getValues("_setup:cleanup:"+ (isReport ? "reports" : "forms") +":fields", Values.newList()).contains(tableId +"~"+ data.getString("name"));
     }
 
@@ -41,7 +41,7 @@ public class CoreData {
         Builder builder = Config.getDBBuilder(proteu);
         Values filter = Values.newMap();
         filter.set("report", isReport);
-        if (data.hasKey("id") && data.getInt("id") > 0) {
+        if (data.hasKey("id") && data.getLong("id") > 0) {
             filter.set("id", data.getString("id"));
         } else if (data.hasKey("uid") && data.getString("uid").contains("-")) {
             filter.set("uid", data.getString("uid"));
@@ -96,8 +96,8 @@ public class CoreData {
         if (result == null) {
             return builder.createTable(_data);
         }
-        _data.set("id", result.getInt("id"));
-        if (_data.hasKey("id") && _data.getInt("id") > 0) {
+        _data.set("id", result.getLong("id"));
+        if (_data.hasKey("id") && _data.getLong("id") > 0) {
             return builder.updateTable(_data);
         }
         return false;
@@ -111,14 +111,14 @@ public class CoreData {
             ).add(result.getString("name"));
             Values _data = new Values();
             _data.set("report", isReport);
-            _data.set("id", result.getInt("id"));
+            _data.set("id", result.getLong("id"));
             Builder builder = Config.getDBBuilder(proteu);
             return builder.deleteTable(_data);
         }
         return false;
     }
 
-    public static List<Values> getAllComponents(Proteu proteu, boolean isReport, int tableId) {
+    public static List<Values> getAllComponents(Proteu proteu, boolean isReport, long tableId) {
         Builder builder = Config.getDBBuilder(proteu);
         List<Values> result = builder.selectTableDesign(
                 new Values()
@@ -128,11 +128,11 @@ public class CoreData {
         return result;
     }
 
-    public static Values getComponent(Proteu proteu, boolean isReport, int tableId, Values data) {
+    public static Values getComponent(Proteu proteu, boolean isReport, long tableId, Values data) {
         return getField(proteu, isReport, tableId, data);
     }
 
-    public static Values getField(Proteu proteu, boolean isReport, int tableId, Values data) {
+    public static Values getField(Proteu proteu, boolean isReport, long tableId, Values data) {
         Values _data = new Values(data);
         Builder builder = Config.getDBBuilder(proteu);
         _data.set("table_id", tableId);
@@ -145,11 +145,11 @@ public class CoreData {
         }
     }
 
-    public static boolean createComponent(Proteu proteu, boolean isReport, int tableId, Values data) {
+    public static boolean createComponent(Proteu proteu, boolean isReport, long tableId, Values data) {
         return createField(proteu, isReport, tableId, data);
     }
 
-    public static boolean createField(Proteu proteu, boolean isReport, int tableId, Values data) {
+    public static boolean createField(Proteu proteu, boolean isReport, long tableId, Values data) {
         if (isFieldDropped(proteu, isReport, tableId, data)) {
             return false;
         }
@@ -160,11 +160,11 @@ public class CoreData {
         return builder.createTableField(_data);
     }
 
-    public static boolean createComponentIfNotExists(Proteu proteu, boolean isReport, int tableId, Values data) {
+    public static boolean createComponentIfNotExists(Proteu proteu, boolean isReport, long tableId, Values data) {
         return createFieldIfNotExists(proteu, isReport, tableId, data);
     }
 
-    public static boolean createFieldIfNotExists(Proteu proteu, boolean isReport, int tableId, Values data) {
+    public static boolean createFieldIfNotExists(Proteu proteu, boolean isReport, long tableId, Values data) {
         if (isFieldDropped(proteu, isReport, tableId, data)) {
             return false;
         }
@@ -173,7 +173,7 @@ public class CoreData {
             return false;
         }
         if (!data.has("table_id")) {
-        	data.set("table_id", tableData.getInt("id"));
+        	data.set("table_id", tableData.getLong("id"));
     	}
         data.set("report", isReport);
         Builder builder = Config.getDBBuilder(proteu);
@@ -184,7 +184,7 @@ public class CoreData {
         return false;
     }
 
-    public static boolean syncField(Proteu proteu, boolean isReport, int tableId, Values data) {
+    public static boolean syncField(Proteu proteu, boolean isReport, long tableId, Values data) {
         if (isFieldDropped(proteu, isReport, tableId, data)) {
             return false;
         }
@@ -202,10 +202,10 @@ public class CoreData {
         return false;
     }
 
-    public static boolean dropField(Proteu proteu, boolean isReport, int tableId, Values data) {
+    public static boolean dropField(Proteu proteu, boolean isReport, long tableId, Values data) {
         proteu.getConfig().getValues(
                 "_setup:cleanup:"+ (isReport ? "reports" : "forms") +":fields", Values.newList()
-        ).add(data.getInt("table_id") +"~"+ data.getString("name"));
+        ).add(data.getLong("table_id") +"~"+ data.getString("name"));
         Values _data = new Values(data);
         Builder builder = Config.getDBBuilder(proteu);
         _data.set("table_id", tableId);

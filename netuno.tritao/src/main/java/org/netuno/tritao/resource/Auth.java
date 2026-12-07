@@ -1336,7 +1336,7 @@ public class Auth extends ResourceBase {
         User user = resource(User.class);
         Values dbUser = user.get(userId);
         Group group = resource(Group.class);
-        Values dbGroup = group.get(dbUser.getInt("group_id"));
+        Values dbGroup = group.get(dbUser.getLong("group_id"));
         return jwtGroups.contains(dbGroup.getString("code"));
     }
 

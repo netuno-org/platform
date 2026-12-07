@@ -331,9 +331,9 @@ public class Group extends ResourceBase {
                 description = "Dados do grupo encontrado."
         )
     })
-    public Values get(int id) {
+    public Values get(long id) {
         List<Values> groups = Config.getDBBuilder(getProteu()).selectGroup(
-                Integer.toString(id)
+                Long.toString(id)
         );
         if (groups.size() == 1) {
             return groups.get(0);
@@ -528,7 +528,7 @@ public class Group extends ResourceBase {
                 description = "ID do grupo que foi criado."
         )
     })
-    public int create(Values groupData) {
+    public long create(Values groupData) {
         return Config.getDBBuilder(getProteu()).insertGroup(
                 groupData
         );

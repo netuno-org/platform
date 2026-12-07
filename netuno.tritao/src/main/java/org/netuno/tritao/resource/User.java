@@ -512,8 +512,8 @@ public class User extends ResourceBase {
                 description = "User data found."
         )
     })
-    public Values get(int user) {
-        return Config.getDBBuilder(getProteu()).getUserById(Integer.toString(user));
+    public Values get(long user) {
+        return Config.getDBBuilder(getProteu()).getUserById(Long.toString(user));
     }
 
     @MethodDoc(translations = {
@@ -891,7 +891,7 @@ public class User extends ResourceBase {
                 description = "User ID that was created."
         )
     })
-    public int create(Values userData) {
+    public long create(Values userData) {
         if (userData.hasKey("user") && userData.hasKey("pass")) {
             userData.set("pass", Config.getPasswordBuilder(getProteu()).getCryptPassword(
                     getProteu(),

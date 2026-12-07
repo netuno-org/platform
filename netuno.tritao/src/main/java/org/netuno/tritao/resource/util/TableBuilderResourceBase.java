@@ -272,7 +272,7 @@ public class TableBuilderResourceBase extends ResourceBase {
 
     public boolean dropFieldIfExists(Values fieldData) {
         if (fieldData != null) {
-            return CoreData.dropField(getProteu(), isReport(), fieldData.getInt("table_id"), fieldData);
+            return CoreData.dropField(getProteu(), isReport(), fieldData.getLong("table_id"), fieldData);
         }
         return false;
     }

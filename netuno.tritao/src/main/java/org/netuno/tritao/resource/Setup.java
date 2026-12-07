@@ -303,7 +303,7 @@ public class Setup extends ResourceBase {
         List<Values> forms = form.all();
         for (Values _fParent : forms) {
             for (Values _f : forms) {
-                if (_f.getInt("parent_id") == _fParent.getInt("id")) {
+                if (_f.getLong("parent_id") == _fParent.getLong("id")) {
                     _f.set("parent_uid", _fParent.getString("uid"));
                 }
             }
@@ -319,11 +319,11 @@ public class Setup extends ResourceBase {
                 formUids.add(_f.getString("uid"));
                 int id = _f.getInt("id");
                 Values f = new Values(_f);
-                Values formUser = user.get(f.getInt("user_id"));
+                Values formUser = user.get(f.getLong("user_id"));
                 if (formUser != null) {
                     f.set("user_uid", formUser.getString("uid"));
                 }
-                Values formGroup = group.get(f.getInt("group_id"));
+                Values formGroup = group.get(f.getLong("group_id"));
                 if (formGroup != null) {
                     f.set("group_uid", formGroup.getString("uid"));
                 }
@@ -343,19 +343,19 @@ public class Setup extends ResourceBase {
                 schemaDBML.append("  id int [pk, increment]\n");
                 for (Values _c : form.getAllComponents(id)) {
                     Values c = new Values(_c);
-                    Values fieldViewUser = user.get(c.getInt("view_user_id"));
+                    Values fieldViewUser = user.get(c.getLong("view_user_id"));
                     if (fieldViewUser != null) {
                         c.set("view_user_uid", fieldViewUser.getString("uid"));
                     }
-                    Values fieldViewGroup = group.get(c.getInt("view_group_id"));
+                    Values fieldViewGroup = group.get(c.getLong("view_group_id"));
                     if (fieldViewGroup != null) {
                         c.set("view_group_uid", fieldViewGroup.getString("uid"));
                     }
-                    Values fieldEditUser = user.get(c.getInt("edit_user_id"));
+                    Values fieldEditUser = user.get(c.getLong("edit_user_id"));
                     if (fieldEditUser != null) {
                         c.set("edit_user_uid", fieldEditUser.getString("uid"));
                     }
-                    Values fieldEditGroup = group.get(c.getInt("edit_group_id"));
+                    Values fieldEditGroup = group.get(c.getLong("edit_group_id"));
                     if (fieldEditGroup != null) {
                         c.set("edit_group_uid", fieldEditGroup.getString("uid"));
                     }
@@ -437,7 +437,7 @@ public class Setup extends ResourceBase {
         List<Values> reports = report.all();
         for (Values _rParent : reports) {
             for (Values _r : reports) {
-                if (_r.getInt("parent_id") == _rParent.getInt("id")) {
+                if (_r.getLong("parent_id") == _rParent.getLong("id")) {
                     _r.set("parent_uid", _rParent.getString("uid"));
                 }
             }
