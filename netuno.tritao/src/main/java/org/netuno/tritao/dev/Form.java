@@ -230,7 +230,7 @@ public class Form {
             }
             data.set("table.item.id", t.getString("id"));
             data.set("table.item.uid", t.getString("uid"));
-            data.set("table.item.selected", (table != null && t.getInt("id") == table.getInt("parent_id") ? " selected" : ""));
+            data.set("table.item.selected", (table != null && t.getLong("id") == table.getLong("parent_id") ? " selected" : ""));
             data.set("table.item.name", t.getString("name"));
             parentItems = parentItems.concat(TemplateBuilder.getOutput(proteu, hili, "dev/form_table_item", data));
         }
@@ -240,20 +240,20 @@ public class Form {
         for (Values user : Config.getDBBuilder(proteu).selectUserSearch("")) {
             data.set("option.value", user.getString("uid"));
             data.set("option.text", user.getString("name"));
-            data.set("option.selected", table != null && table.getInt("user_id") == user.getInt("id") ? " selected" : "");
+            data.set("option.selected", table != null && table.getLong("user_id") == user.getLong("id") ? " selected" : "");
             optionsUser += TemplateBuilder.getOutput(proteu, hili, "dev/includes/option", data);
         }
-        data.set("user.all.selected", table != null && table.getInt("user_id") == 0 ? " selected" : "");
+        data.set("user.all.selected", table != null && table.getLong("user_id") == 0 ? " selected" : "");
         data.set("user.options", optionsUser);
 
         String optionsGroup = "";
         for (Values group : Config.getDBBuilder(proteu).selectGroupSearch("")) {
             data.set("option.value", group.getString("uid"));
             data.set("option.text", group.getString("name"));
-            data.set("option.selected", table != null && table.getInt("group_id") == group.getInt("id") ? " selected" : "");
+            data.set("option.selected", table != null && table.getLong("group_id") == group.getLong("id") ? " selected" : "");
             optionsGroup += TemplateBuilder.getOutput(proteu, hili, "dev/includes/option", data);
         }
-        data.set("group.all.selected", table != null && table.getInt("group_id") == 0 ? " selected" : "");
+        data.set("group.all.selected", table != null && table.getLong("group_id") == 0 ? " selected" : "");
         data.set("group.options", optionsGroup);
 
         data.set("firebase.value", table != null ? table.getString("firebase") : "");

@@ -195,25 +195,25 @@ public class FormDesign extends Web {
         data.set("tdheight", field.getString("tdheight"));
         data.set("colspan", field.getString("colspan"));
         data.set("rowspan", field.getString("rowspan"));
-        if (field.getInt("view_user_id") > 0) {
+        if (field.getLong("view_user_id") > 0) {
             Values viewUser = Config.getDBBuilder(getProteu()).getUserById(field.getString("view_user_id"));
             if (viewUser != null) {
                 data.set("view_user_uid", viewUser.getString("uid"));
             }
         }
-        if (field.getInt("view_group_id") > 0) {
+        if (field.getLong("view_group_id") > 0) {
             Values viewGroup = Config.getDBBuilder(getProteu()).getGroupById(field.getString("view_group_id"));
             if (viewGroup != null) {
                 data.set("view_group_uid", viewGroup.getString("uid"));
             }
         }
-        if (field.getInt("edit_user_id") > 0) {
+        if (field.getLong("edit_user_id") > 0) {
             Values viewUser = Config.getDBBuilder(getProteu()).getUserById(field.getString("edit_user_id"));
             if (viewUser != null) {
                 data.set("edit_user_uid", viewUser.getString("uid"));
             }
         }
-        if (field.getInt("edit_group_id") > 0) {
+        if (field.getLong("edit_group_id") > 0) {
             Values viewGroup = Config.getDBBuilder(getProteu()).getGroupById(field.getString("edit_group_id"));
             if (viewGroup != null) {
                 data.set("edit_group_uid", viewGroup.getString("uid"));

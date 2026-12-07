@@ -247,13 +247,13 @@ public abstract class ComponentBase implements Component {
         return dbBuilder.getItemById(getTableData().getString("name"), "" + getValuesId());
     }
 
-    public final int getValuesId() {
+    public final long getValuesId() {
         if (values.hasKey("netuno_item_id")) {
-            return values.getInt("netuno_item_id");
+            return values.getLong("netuno_item_id");
         } else if (values.hasKey(valuesPrefix.concat("id"))) {
-            return values.getInt(valuesPrefix.concat("id"));
+            return values.getLong(valuesPrefix.concat("id"));
         } else {
-            return values.getInt("id");
+            return values.getLong("id");
         }
     }
 

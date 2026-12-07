@@ -74,7 +74,7 @@ public class MultiView  extends ComponentBase {
                 "select id, ".concat(linkFieldName)
                 .concat(" as \"link_id\" from ").concat(reference.getRootTableName())
                 .concat(" where ").concat(referenceFieldName).concat(" = ")
-                .concat(Integer.toString(getValuesId()))
+                .concat(Long.toString(getValuesId()))
             );
             for (Values rowExists : rsExists) {
                 if (!value.isEmpty()) {

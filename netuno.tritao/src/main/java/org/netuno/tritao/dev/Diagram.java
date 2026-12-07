@@ -138,7 +138,7 @@ public class Diagram {
         List<Values> tables = Config.getDBBuilder(proteu).selectTable();
         String baseTablesItems = "";
         for (Values table : tables) {
-            if (tables.stream().noneMatch((t) -> t.getInt("parent_id") == table.getInt("id"))) {
+            if (tables.stream().noneMatch((t) -> t.getLong("parent_id") == table.getLong("id"))) {
                 continue;
             }
             data.set("table.item.id", table.getString("id"));
@@ -152,7 +152,7 @@ public class Diagram {
 
     public static void loadChildTables(List<Values> tables, List<Values> allTables, Values parent) {
         for (Values t : allTables) {
-            if (t.getInt("parent_id") == parent.getInt("id")) {
+            if (t.getLong("parent_id") == parent.getLong("id")) {
                 tables.add(t);
                 loadChildTables(tables, allTables, t);
             }

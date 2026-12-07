@@ -602,7 +602,7 @@ public class Auth extends Web {
                 user.set("group_id", DBManager.selectGroupOther("", group).getFirst().getInt("id"));
                 user.set("active", true);
 
-                int id = DBManager.insertUser(user);
+                long id = DBManager.insertUser(user);
                 Values values = DBManager.getUserById(id + "");
                 DBManager.clearOldAuthProviderUser(dbProvider.getString("id"), dbProviderUser.getString("code"));
                 SignInState signInState = signIn(proteu, hili, values, Type.JWT_REQUEST, Profile.ALL);

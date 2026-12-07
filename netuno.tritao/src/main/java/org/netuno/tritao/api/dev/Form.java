@@ -169,19 +169,19 @@ public class Form extends Web {
                 .set("uid", table.getBoolean("export_uid"))
                 .set("lastchange", table.getBoolean("export_lastchange"))
         );
-        if (table.getInt("user_id") > 0) {
+        if (table.getLong("user_id") > 0) {
             Values user = Config.getDBBuilder(getProteu()).getUserById(table.getString("user_id"));
             if (user != null) {
                 data.set("user_uid", user.getString("uid"));
             }
         }
-        if (table.getInt("group_id") > 0) {
+        if (table.getLong("group_id") > 0) {
             Values group = Config.getDBBuilder(getProteu()).getGroupById(table.getString("group_id"));
             if (group != null) {
                 data.set("group_uid", group.getString("uid"));
             }
         }
-        if (table.getInt("parent_id") > 0) {
+        if (table.getLong("parent_id") > 0) {
             List<Values> rsParentTable = Config.getDBBuilder(getProteu()).selectTable(table.getString("parent_id"));
             if (rsParentTable != null && rsParentTable.size() == 1) {
                 data.set("parent_uid", rsParentTable.get(0).getString("uid"));
