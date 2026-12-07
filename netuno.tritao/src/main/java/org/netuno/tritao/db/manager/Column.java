@@ -340,17 +340,6 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefault(int _default) {
-        if (getType() == Type.INT) {
-            this._default = Integer.toString(_default);
-        } else if (getType() == Type.DECIMAL) {
-            this._default = Double.toString(_default);
-        } else {
-            throw new DBError("Invalid type.").setLogFatal("Setting column default.");
-        }
-        return this;
-    }
-
     public Column setDefault(long _default) {
         if (getType() == Type.INT) {
             this._default = Integer.toString((int)_default);

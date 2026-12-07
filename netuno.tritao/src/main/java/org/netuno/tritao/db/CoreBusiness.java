@@ -104,8 +104,8 @@ public class CoreBusiness extends ManagerBase {
     	return null;
     }
     
-    public int createApp(Values values) {
-    	if (values.hasKey("id") || values.getInt("id") > 0) {
+    public long createApp(Values values) {
+    	if (values.hasKey("id") || values.getLong("id") > 0) {
             return 0;
         }
         String name = values.getString("name");

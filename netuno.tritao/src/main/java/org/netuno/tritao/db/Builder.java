@@ -68,7 +68,7 @@ public interface Builder extends AuthHistory, AuthProvider,
     
     Values getApp(String user);
     
-    int createApp(Values values);
+    long createApp(Values values);
     
     List<Values> getAppTables(String term);
 

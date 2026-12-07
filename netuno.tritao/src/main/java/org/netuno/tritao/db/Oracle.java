@@ -163,7 +163,7 @@ public class Oracle implements Builder {
     	return coreBusiness.getApp(user);
     }
     
-    public int createApp(Values values) {
+    public long createApp(Values values) {
     	return coreBusiness.createApp(values);
     }
     
