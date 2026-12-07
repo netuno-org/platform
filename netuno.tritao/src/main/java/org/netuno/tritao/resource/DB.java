@@ -593,8 +593,8 @@ public class DB extends ResourceBase {
                 )
             }
     )
-    public String toIntSequence(String text) {
-        return org.netuno.psamata.DB.toIntSequence(text);
+    public String toSequence(String text) {
+        return org.netuno.psamata.DB.toSequence(text);
     }
 
     @MethodDoc(translations = {
@@ -1693,7 +1693,7 @@ public class DB extends ResourceBase {
                 description = "The item data found or null if it does not exist."
         )
     })
-    public Values get(String table, int id) throws ResourceException {
+    public Values get(String table, long id) throws ResourceException {
         try {
             table = org.netuno.psamata.DB.sqlInjectionRawName(table);
         } catch (PsamataException e) {
@@ -1902,19 +1902,19 @@ public class DB extends ResourceBase {
             )
     }
     )
-    public int[] insertMany(String table, List dataItems) throws ResourceException {
+    public long[] insertMany(String table, List dataItems) throws ResourceException {
         return insertMany(table, dataItems.toArray());
     }
 
-    public int[] insertMany(String table, Values dataItems) throws ResourceException {
+    public long[] insertMany(String table, Values dataItems) throws ResourceException {
         return insertMany(table, dataItems.toArray());
     }
 
-    public int[] insertMany(String table, Object... dataItems) throws ResourceException {
+    public long[] insertMany(String table, Object... dataItems) throws ResourceException {
         if (dataItems.length == 1 && Values.isList(dataItems[0])) {  // Jython Compatibility
             dataItems = new Values(dataItems[0]).toArray();
         }
-        int[] ids = new int[dataItems.length];
+        long[] ids = new long[dataItems.length];
         for (int i = 0; i < ids.length; i++) {
             ids[i] = insert(table, new Values(dataItems[i]));
         }
@@ -1987,17 +1987,17 @@ public class DB extends ResourceBase {
         },
         returns = {}
     )
-    public int insert(String table, Map data) throws ResourceException {
+    public long insert(String table, Map data) throws ResourceException {
         return insert(table, new Values(data));
     }
 
-    public int insert(String table, Values data) throws ResourceException {
+    public long insert(String table, Values data) throws ResourceException {
         if (!data.hasKey("active")) {
             data.set("active", true);
         }
         Builder builder = Config.getDBBuilder(getProteu());
         DataItem dataItem = checkErrors("insert", table, null, data, builder.insert(table, data));
-        int id = Integer.valueOf(dataItem.getId()).intValue();
+        long id = Integer.valueOf(dataItem.getId()).longValue();
         dataItem = null;
         return id;
     }
@@ -2063,11 +2063,11 @@ public class DB extends ResourceBase {
             )
     }
     )
-    public int insertIfNotExists(String table, Map data) throws ResourceException {
+    public long insertIfNotExists(String table, Map data) throws ResourceException {
         return insertIfNotExists(table, new Values(data));
     }
 
-    public int insertIfNotExists(String table, Values data) throws ResourceException {
+    public long insertIfNotExists(String table, Values data) throws ResourceException {
         if (!data.hasKey("active")) {
             data.set("active", true);
         }
@@ -2075,12 +2075,12 @@ public class DB extends ResourceBase {
         DataSelected dataSelected = builder.selectSearch(table, data, false);
         if (dataSelected.getTotal() == 0) {
             DataItem dataItem = checkErrors("insert", table, null, data, builder.insert(table, data));
-            int id = Integer.valueOf(dataItem.getId()).intValue();
+            long id = Long.valueOf(dataItem.getId()).longValue();
             dataItem = null;
             return id;
         } else {
             if (dataSelected.getResults().size() == 1) {
-                return dataSelected.getResults().get(0).getInt(table + "_id");
+                return dataSelected.getResults().get(0).getLong(table + "_id");
             }
             throw new ResourceException("db.insertIfNotExists(" + table + ", " + data.toJSON() + "):\nDuplicate records found: " + dataSelected.getResults().size());
         }
@@ -2241,11 +2241,11 @@ public class DB extends ResourceBase {
             )
     }
     )
-    public int store(String table, Map data) throws ResourceException {
+    public long store(String table, Map data) throws ResourceException {
         return store(table, new Values(data));
     }
 
-    public int store(String table, Values data) throws ResourceException {
+    public long store(String table, Values data) throws ResourceException {
         if (!data.hasKey("active")) {
             data.set("active", true);
         }
@@ -2270,12 +2270,12 @@ public class DB extends ResourceBase {
         filters = null;
         if (dataSelected.getTotal() == 0) {
             DataItem dataItem = checkErrors("insert", table, null, data, builder.insert(table, data));
-            int id = Integer.valueOf(dataItem.getId()).intValue();
+            long id = Long.valueOf(dataItem.getId()).longValue();
             dataItem = null;
             return id;
         } else {
             if (dataSelected.getResults().size() == 1) {
-                int id = dataSelected.getResults().get(0).getInt(table + "_id");
+                long id = dataSelected.getResults().get(0).getLong(table + "_id");
                 checkErrors("update", table, "" + id, data, builder.update(table, "" + id, data));
                 return id;
             }
@@ -2358,19 +2358,19 @@ public class DB extends ResourceBase {
             )
     }
     )
-    public int[] updateMany(String table, List dataItems) throws ResourceException {
+    public long[] updateMany(String table, List dataItems) throws ResourceException {
         return updateMany(table, dataItems.toArray());
     }
 
-    public int[] updateMany(String table, Values dataItems) throws ResourceException {
+    public long[] updateMany(String table, Values dataItems) throws ResourceException {
         return updateMany(table, dataItems.toArray());
     }
 
-    public int[] updateMany(String table, Object... dataItems) throws ResourceException {
+    public long[] updateMany(String table, Object... dataItems) throws ResourceException {
         if (dataItems.length == 1 && Values.isList(dataItems[0])) { // Jython Compatibility
             dataItems = new Values(dataItems[0]).toArray();
         }
-        int[] results = new int[dataItems.length];
+        long[] results = new long[dataItems.length];
         for (int i = 0; i < results.length; i++) {
             results[i] = update(table, new Values(dataItems[i]));
         }
@@ -2450,12 +2450,12 @@ public class DB extends ResourceBase {
             )
         }
     )
-    public int update(String table, Map data) throws ResourceException {
+    public long update(String table, Map data) throws ResourceException {
         Values values = new Values(data);
         return update(table, values);
     }
 
-    public int update(String table, Values data) throws ResourceException {
+    public long update(String table, Values data) throws ResourceException {
         int id = data.getInt("id");
         if (id > 0) {
             return update(table, id, data);
@@ -2549,7 +2549,7 @@ public class DB extends ResourceBase {
                         description = "Number of records affected by the update."
                 )
             })
-    public int update(String table, int id, Map data) throws ResourceException {
+    public long update(String table, long id, Map data) throws ResourceException {
         return update(table, id, new Values(data));
     }
 
@@ -2640,15 +2640,15 @@ public class DB extends ResourceBase {
                 )
             }
     )
-    public int update(String table, String uid, Map data) throws ResourceException {
+    public long update(String table, String uid, Map data) throws ResourceException {
         return update(table, uid, new Values(data));
     }
 
-    public int update(String table, int id, Values data) throws ResourceException {
-        return update(table, Integer.toString(id), new Values(data));
+    public long update(String table, long id, Values data) throws ResourceException {
+        return update(table, Long.toString(id), new Values(data));
     }
 
-    public int update(String table, String id, Values data) throws ResourceException {
+    public long update(String table, String id, Values data) throws ResourceException {
         if (!data.hasKey("active")) {
             data.set("active", true);
         }
@@ -2658,7 +2658,7 @@ public class DB extends ResourceBase {
             throw new ResourceException("db.update(" + table + ", " + id + ", " + data.toJSON() + "):\nNot found.");
         }
         DataItem dataItem = checkErrors("update", table, id, data, builder.update(table, id, data));
-        int counter = dataItem.getCounter();
+        long counter = dataItem.getCounter();
         dataItem = null;
         return counter;
     }
@@ -2734,19 +2734,19 @@ public class DB extends ResourceBase {
             )
     }
     )
-    public int[] deleteMany(String table, List dataItems) throws ResourceException {
+    public long[] deleteMany(String table, List dataItems) throws ResourceException {
         return deleteMany(table, dataItems.toArray());
     }
 
-    public int[] deleteMany(String table, Values dataItems) throws ResourceException {
+    public long[] deleteMany(String table, Values dataItems) throws ResourceException {
         return deleteMany(table, dataItems.toArray());
     }
 
-    public int[] deleteMany(String table, Object... dataItems) throws ResourceException {
+    public long[] deleteMany(String table, Object... dataItems) throws ResourceException {
         if (dataItems.length == 1 && Values.isList(dataItems[0])) {  // Jython Compatibility
             dataItems = new Values(dataItems[0]).toArray();
         }
-        int[] results = new int[dataItems.length];
+        long[] results = new long[dataItems.length];
         for (int i = 0; i < results.length; i++) {
             if (dataItems[i] instanceof Integer) {
                 results[i] = delete(table, (Integer) dataItems[i]);
@@ -2828,11 +2828,11 @@ public class DB extends ResourceBase {
                 )
             }
     )
-    public int delete(String table, Map data) throws ResourceException {
+    public long delete(String table, Map data) throws ResourceException {
         return delete(table, new Values(data));
     }
 
-    public int delete(String table, Values data) throws ResourceException {
+    public long delete(String table, Values data) throws ResourceException {
         int id = data.getInt("id");
         if (id > 0) {
             return delete(table, id);
@@ -2918,8 +2918,8 @@ public class DB extends ResourceBase {
                 )
             }
     )
-    public int delete(String table, int id) throws ResourceException {
-        return delete(table, Integer.toString(id));
+    public long delete(String table, long id) throws ResourceException {
+        return delete(table, Long.toString(id));
     }
 
     @MethodDoc(translations = {
@@ -2996,14 +2996,14 @@ public class DB extends ResourceBase {
             )
         }
     )
-    public int delete(String table, String id) throws ResourceException {
+    public long delete(String table, String id) throws ResourceException {
         Builder builder = Config.getDBBuilder(getProteu());
         id = ensureIDFromUID(table, id);
         if (id == null) {
             throw new ResourceException("db.delete(" + table + ", " + id + "):\nNot found.");
         }
         DataItem dataItem = checkErrors("delete", table, id, null, builder.delete(table, id));
-        int counter = dataItem.getCounter();
+        long counter = dataItem.getCounter();
         dataItem = null;
         return counter;
     }
@@ -3099,19 +3099,19 @@ public class DB extends ResourceBase {
                     )
             }
     )
-    public int save(String table, int id, Map data) throws ResourceException {
+    public long save(String table, long id, Map data) throws ResourceException {
         return save(table, id, new Values(data));
     }
 
-    public int save(String table, String id, Map data) throws ResourceException {
+    public long save(String table, String id, Map data) throws ResourceException {
         return save(table, id, new Values(data));
     }
 
-    public int save(String table, int id, Values data) throws ResourceException {
-        return save(table, Integer.toString(id), new Values(data));
+    public long save(String table, long id, Values data) throws ResourceException {
+        return save(table, Long.toString(id), new Values(data));
     }
 
-    public int save(String table, String id, Values data) throws ResourceException {
+    public long save(String table, String id, Values data) throws ResourceException {
         if (!data.hasKey("active")) {
             data.set("active", true);
         }
@@ -3119,7 +3119,7 @@ public class DB extends ResourceBase {
         String existsId = ensureIDFromUID(table, id);
         if (existsId == null) {
             DataItem dataItem = checkErrors("save", table, id, data, builder.insert(table, data));
-            int insertedId = Integer.parseInt(dataItem.getId());
+            long insertedId = Long.parseLong(dataItem.getId());
             dataItem = null;
             if (!id.matches("^\\d+$")) {
                 if (isH2DataBase()) {
@@ -3133,7 +3133,7 @@ public class DB extends ResourceBase {
             return insertedId;
         }
         DataItem dataItem = checkErrors("save", table, id, data, builder.update(table, existsId, data));
-        int finalId = Integer.parseInt(dataItem.getId());
+        long finalId = Integer.parseInt(dataItem.getId());
         dataItem = null;
         return finalId;
     }
@@ -3528,6 +3528,44 @@ public class DB extends ResourceBase {
     public String sanitizeInt(String data) {
         return org.netuno.psamata.DB.sqlInjectionInt(data);
     }
+
+    @MethodDoc(translations = {
+            @MethodTranslationDoc(
+                    language = LanguageDoc.PT,
+                    description = "Certifica que o conteúdo é seguro para injetar como número longo inteiro numa query direto à base de dados, previne ataques de SQL Injection.",
+                    howToUse = {}),
+            @MethodTranslationDoc(
+                    language = LanguageDoc.EN,
+                    description = "It certifies that the content is safe to inject as a big integer in a direct query to the database, prevents SQL Injection attacks.",
+                    howToUse = {})
+    },
+            parameters = {
+                    @ParameterDoc(name = "data", translations = {
+                            @ParameterTranslationDoc(
+                                    language = LanguageDoc.PT,
+                                    name = "dados",
+                                    description = "Informação que precisa ser utilizada como número longo inteiro em base de dados com risco de SQL Injection."
+                            ),
+                            @ParameterTranslationDoc(
+                                    language = LanguageDoc.EN,
+                                    description = "Information that needs to be used as a big integer in a database with risk of SQL Injection."
+                            )
+                    })
+            },
+            returns = {
+                    @ReturnTranslationDoc(
+                            language = LanguageDoc.PT,
+                            description = "Conteúdo como número inteiro longo seguro para utilizar diretamente em queries."
+                    ),
+                    @ReturnTranslationDoc(
+                            language = LanguageDoc.EN,
+                            description = "Content as a safe big integer to use directly in queries."
+                    )
+            }
+    )
+    public String sanitizeLong(String data) {
+        return org.netuno.psamata.DB.sqlInjectionLong(data);
+    }
     
     @MethodDoc(translations = {
         @MethodTranslationDoc(
@@ -3565,6 +3603,44 @@ public class DB extends ResourceBase {
     )
     public String sanitizeFloat(String data) {
         return org.netuno.psamata.DB.sqlInjectionFloat(data);
+    }
+
+    @MethodDoc(translations = {
+            @MethodTranslationDoc(
+                    language = LanguageDoc.PT,
+                    description = "Certifica que o conteúdo é seguro para injetar como número decimal longo numa query direto à base de dados, previne ataques de SQL Injection.",
+                    howToUse = {}),
+            @MethodTranslationDoc(
+                    language = LanguageDoc.EN,
+                    description = "It certifies that the content is safe to inject as a big decimal number in a direct query to the database, prevents SQL Injection attacks.",
+                    howToUse = {})
+    },
+            parameters = {
+                    @ParameterDoc(name = "data", translations = {
+                            @ParameterTranslationDoc(
+                                    language = LanguageDoc.PT,
+                                    name = "dados",
+                                    description = "Informação que precisa ser utilizada como número decimal longo em base de dados com risco de SQL Injection."
+                            ),
+                            @ParameterTranslationDoc(
+                                    language = LanguageDoc.EN,
+                                    description = "Information that needs to be used as a big decimal number in a database with risk of SQL Injection."
+                            )
+                    })
+            },
+            returns = {
+                    @ReturnTranslationDoc(
+                            language = LanguageDoc.PT,
+                            description = "Conteúdo como número decimal longo seguro para utilizar diretamente em queries."
+                    ),
+                    @ReturnTranslationDoc(
+                            language = LanguageDoc.EN,
+                            description = "Content as a safe big decimal number to use directly in queries."
+                    )
+            }
+    )
+    public String sanitizeDouble(String data) {
+        return org.netuno.psamata.DB.sqlInjectionDouble(data);
     }
 
     @MethodDoc(translations = {
@@ -4491,10 +4567,10 @@ public class DB extends ResourceBase {
     public class DBSearchResult {
 
         public List<Values> results = null;
-        public int total = -1;
-        public int offset = -1;
-        public int length = -1;
-        public int fullTotal = -1;
+        public long total = -1;
+        public long offset = -1;
+        public long length = -1;
+        public long fullTotal = -1;
 
         public DBSearchResult() {
 
@@ -4509,38 +4585,38 @@ public class DB extends ResourceBase {
             return this;
         }
 
-        public int getTotal() {
+        public long getTotal() {
             return total;
         }
 
-        public DBSearchResult setTotal(int total) {
+        public DBSearchResult setTotal(long total) {
             this.total = total;
             return this;
         }
 
-        public int getOffset() {
+        public long getOffset() {
             return offset;
         }
 
-        public DBSearchResult setOffset(int offset) {
+        public DBSearchResult setOffset(long offset) {
             this.offset = offset;
             return this;
         }
 
-        public int getLength() {
+        public long getLength() {
             return length;
         }
 
-        public DBSearchResult setLength(int length) {
+        public DBSearchResult setLength(long length) {
             this.length = length;
             return this;
         }
 
-        public int getFullTotal() {
+        public long getFullTotal() {
             return fullTotal;
         }
 
-        public DBSearchResult setFullTotal(int fullTotal) {
+        public DBSearchResult setFullTotal(long fullTotal) {
             this.fullTotal = fullTotal;
             return this;
         }
