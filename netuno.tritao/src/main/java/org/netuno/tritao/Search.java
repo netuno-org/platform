@@ -261,8 +261,8 @@ public class Search {
                 org.netuno.tritao.db.DataSelected dataSelected = Config.getDBBuilder(proteu).selectSearch(proteu.getRequestAll().getInt("start") ,proteu.getRequestAll().getInt("length"), searchOrderBy);
                 Values jsonObject = new Values();
                 jsonObject.set("draw", proteu.getRequestAll().getInt("draw"));
-                jsonObject.set("recordsTotal", Integer.toString(dataSelected.getFullTotal()));
-                jsonObject.set("recordsFiltered", Integer.toString(dataSelected.getTotal()));
+                jsonObject.set("recordsTotal", Long.toString(dataSelected.getFullTotal()));
+                jsonObject.set("recordsFiltered", Long.toString(dataSelected.getTotal()));
                 //jsonObject.set("iTotalDisplayRecords", Integer.toString(dataSelected.getResults().size()));
                 Values jsonArray = new Values();
                 List<Values> rsSearch = dataSelected.getResults();
