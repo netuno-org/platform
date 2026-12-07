@@ -193,7 +193,7 @@ public class DB {
      * @param text Text
      * @return Text ok to use in sql querys
      */
-    public static String sqlInjectionIntSequence(final String text) {
+    public static String sqlInjectionSequence(final String text) {
         try {
         	String[] values = text.split("\\,");
         	String result = "";
@@ -201,7 +201,7 @@ public class DB {
         		if (!result.isEmpty()) {
         			result = result.concat(", ");
         		}
-        		result = result.concat(Integer.toString(Integer.parseInt(value.trim())));
+        		result = result.concat(Long.toString(Long.parseLong(value.trim())));
         	}
         	return result;
         } catch (Exception e) {
@@ -213,8 +213,8 @@ public class DB {
      * @param text Text
      * @return Text ok to use in sql querys
      */
-    public static String toIntSequence(final String text) {
-        return DB.sqlInjectionIntSequence(text);
+    public static String toSequence(final String text) {
+        return DB.sqlInjectionSequence(text);
     }
     
     /**
