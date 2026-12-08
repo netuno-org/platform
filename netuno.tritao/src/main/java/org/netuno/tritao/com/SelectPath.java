@@ -60,7 +60,7 @@ public class SelectPath extends ComponentBase {
     
     public Component setDesignData(Values designData) {
     	super.setDesignData(designData);
-        getDataStructure().add(new ComponentData(designData.getString("name"), ComponentData.Type.Integer, 0));
+        getDataStructure().add(new ComponentData(designData.getString("name"), ComponentData.Type.BigInteger, 0));
         return this;
     }
     

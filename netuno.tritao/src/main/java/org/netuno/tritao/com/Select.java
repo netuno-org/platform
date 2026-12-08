@@ -65,7 +65,7 @@ public class Select extends ComponentBase {
     
     public Component setDesignData(Values designData) {
     	super.setDesignData(designData);
-        ComponentData componentData = new ComponentData(designData.getString("name"), ComponentData.Type.Integer, 0, false, true);
+        ComponentData componentData = new ComponentData(designData.getString("name"), ComponentData.Type.BigInteger, 0, false, true);
         componentData.setLink(getConfiguration().getParameter("LINK").getValue());
         getDataStructure().add(componentData);
         return this;

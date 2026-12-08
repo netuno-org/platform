@@ -43,7 +43,7 @@ public class Id extends ComponentBase {
         if (value.length() == 0) {
         	value = "";
         }
-    	getDataStructure().add(new ComponentData("id", ComponentData.Type.Integer, 0, true));
+    	getDataStructure().add(new ComponentData("id", ComponentData.Type.BigInteger, 0, true));
         return this;
     }
     
