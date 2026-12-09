@@ -56,7 +56,7 @@ public class Stats implements MainArg {
     
     private static Logger logger = LogManager.getLogger(Stats.class);
     
-    private static String hostname = "";
+    private static String hostname = "localhost";
     
     private static final long startTime = System.currentTimeMillis();
 
@@ -72,7 +72,7 @@ public class Stats implements MainArg {
             InetAddress remoteAddress = InetAddress.getLocalHost();
             hostname = remoteAddress.getHostName();
         } catch (UnknownHostException e) {
-            logger.error("Unable to obtain the hostname.", e);
+            logger.debug("Unable to obtain the hostname.", e);
         }
         SystemInfo systemInfo = new SystemInfo();
         HardwareAbstractionLayer hardware = systemInfo.getHardware();
