@@ -504,7 +504,7 @@ class CheckServerStartedRunnable implements Runnable {
                             try {
                                 Desktop.getDesktop().browse(new URI("http://localhost:" + server.getURI().getPort() + "/"));
                             } catch (Exception e) {
-                                logger.error(e);
+                                logger.debug(e);
                             }
                         }
                     }
