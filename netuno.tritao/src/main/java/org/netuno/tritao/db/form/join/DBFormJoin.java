@@ -15,22 +15,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Join - Main object to construct database columns join operations manually
+ * DBFormJoin - Main object to construct database columns join operations manually
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "Join",
+            title = "DBFormJoin",
             introduction = "Definição da configuração do objeto Join para consultas simplificadas.",
             howToUse = {}
     )
 })
-public class Join {
+public class DBFormJoin {
     private String table;
     private String alias;
     private JoinType joinType = JoinType.INNER_JOIN;
-    private Relationship relation;
+    private DBFormRelationship relation;
     private List<DBFormWhere> where = new ArrayList<>();
 
     
@@ -100,7 +100,7 @@ public class Join {
             )
         }
     )
-    public Join setTable(String table) {
+    public DBFormJoin setTable(String table) {
         this.table = table;
         return this;
     }
@@ -109,7 +109,7 @@ public class Join {
         return alias;
     }
 
-    public Join setAlias(String alias) {
+    public DBFormJoin setAlias(String alias) {
         this.alias = alias;
         return this;
     }
@@ -180,7 +180,7 @@ public class Join {
             )
         }
     )
-    public Join setJoinType(JoinType joinType) {
+    public DBFormJoin setJoinType(JoinType joinType) {
         this.joinType = joinType;
         return this;
     }
@@ -210,7 +210,7 @@ public class Join {
             )
         }
     )
-    public Relationship getRelation() {
+    public DBFormRelationship getRelation() {
         return relation;
     }
 
@@ -251,7 +251,7 @@ public class Join {
             )
         }
     )
-    public Join setRelation(Relationship relation) {
+    public DBFormJoin setRelation(DBFormRelationship relation) {
         this.relation = relation;
         return this;
     }
@@ -322,7 +322,7 @@ public class Join {
             )
         }
     )
-    public Join setWhere(List<DBFormWhere> where) {
+    public DBFormJoin setWhere(List<DBFormWhere> where) {
         this.where = where;
         return this;
     }

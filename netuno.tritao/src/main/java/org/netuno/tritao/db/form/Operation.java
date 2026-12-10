@@ -9,9 +9,9 @@ import org.netuno.library.doc.ParameterDoc;
 import org.netuno.library.doc.ParameterTranslationDoc;
 import org.netuno.library.doc.ReturnTranslationDoc;
 import org.netuno.psamata.Values;
-import org.netuno.tritao.db.form.join.Join;
+import org.netuno.tritao.db.form.join.DBFormJoin;
 import org.netuno.tritao.db.form.join.JoinType;
-import org.netuno.tritao.db.form.join.Relationship;
+import org.netuno.tritao.db.form.join.DBFormRelationship;
 import org.netuno.tritao.db.form.link.Link;
 import org.netuno.tritao.db.form.link.LinkEngine;
 import org.netuno.tritao.db.form.link.RelationshipLink;
@@ -39,7 +39,7 @@ public class Operation {
     private List<Field> fieldsToGet = new ArrayList<>();
     private List<Field> fieldsToSet = new ArrayList<>();
     private List<DBFormWhere> where = new ArrayList<>();
-    private Map<String, Join> join = new HashMap<>();
+    private Map<String, DBFormJoin> join = new HashMap<>();
     private Order order;
     private Group group;
     private boolean distinct;
@@ -329,7 +329,7 @@ public class Operation {
             )
         }
     )
-    public Map<String, Join> getJoin() {
+    public Map<String, DBFormJoin> getJoin() {
         return join;
     }
 
@@ -370,7 +370,7 @@ public class Operation {
             )
         }
     )
-    public Operation setJoin(Map<String, Join> join) {
+    public Operation setJoin(Map<String, DBFormJoin> join) {
         this.join = join;
         return this;
     }
@@ -860,8 +860,8 @@ public class Operation {
             )
         }
     )
-    public Operation join(Relationship relation) {
-        Join newJoin = new Join();
+    public Operation join(DBFormRelationship relation) {
+        DBFormJoin newJoin = new DBFormJoin();
         newJoin.setTable(this.formName);
         newJoin.setRelation(relation);
         if (relation.getWhere() != null) {
@@ -908,8 +908,8 @@ public class Operation {
             )
         }
     )
-    public Operation leftJoin(Relationship relation) {
-        Join newJoin = new Join();
+    public Operation leftJoin(DBFormRelationship relation) {
+        DBFormJoin newJoin = new DBFormJoin();
         newJoin.setJoinType(JoinType.LEFT_JOIN);
         newJoin.setTable(this.formName);
         newJoin.setRelation(relation);
@@ -957,8 +957,8 @@ public class Operation {
             )
         }
     )
-    public Operation rightJoin(Relationship relation) {
-        Join newJoin = new Join();
+    public Operation rightJoin(DBFormRelationship relation) {
+        DBFormJoin newJoin = new DBFormJoin();
         newJoin.setJoinType(JoinType.RIGHT_JOIN);
         newJoin.setTable(this.formName);
         newJoin.setRelation(relation);
@@ -1062,7 +1062,7 @@ public class Operation {
     )
     public Operation link(String formLink, DBFormWhere where) {
         Link link = new Link(this.formName, new RelationshipLink(formLink));
-        Join join = linkEngine.buildJoin(link);
+        DBFormJoin join = linkEngine.buildJoin(link);
         join.getWhere().add(where.setTable(formLink));
         this.join.put(formLink, join);
         return this;
@@ -1185,7 +1185,7 @@ public class Operation {
     public Operation link(String formLink, DBFormWhere where, Link relationLink) {
         relationLink.setForm(formLink);
         Link link = new Link(this.formName, new RelationshipLink(formLink, relationLink));
-        Join join = linkEngine.buildJoin(link);
+        DBFormJoin join = linkEngine.buildJoin(link);
         join.getWhere().add(where.setTable(formLink));
         this.join.put(formLink, join);
         return this;

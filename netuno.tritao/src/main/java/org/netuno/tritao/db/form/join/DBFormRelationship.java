@@ -16,28 +16,28 @@ import org.netuno.library.doc.ParameterTranslationDoc;
 import org.netuno.library.doc.ReturnTranslationDoc;
 
 /**
- * Relationship - Auxiliary object of Join object
+ * DBFormRelationship - Auxiliary object of Join object
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "Relationship",
+            title = "DBFormRelationship",
             introduction = "Definição da configuração do objeto Relation para configurar relacionamentos entre tabelas com Join.",
             howToUse = {}
     )
 })
-public class Relationship {
+public class DBFormRelationship {
     private String tableName;
     private String alias;
     private String column;
     private RelationshipType type = RelationshipType.ManyToOne;
-    private Map<String, Join> subRelations = new HashMap<>();
+    private Map<String, DBFormJoin> subRelations = new HashMap<>();
     private DBFormWhere where;
 
-    public Relationship() {}
+    public DBFormRelationship() {}
 
-    public Relationship(String tableName, String column, DBFormWhere where, RelationshipType type) {
+    public DBFormRelationship(String tableName, String column, DBFormWhere where, RelationshipType type) {
         this.tableName = tableName;
         this.column = column;
         this.where = where;
@@ -45,13 +45,13 @@ public class Relationship {
         this.type = type;
     }
 
-    public Relationship(String tableName, String column, RelationshipType type) {
+    public DBFormRelationship(String tableName, String column, RelationshipType type) {
         this.tableName = tableName;
         this.column = column;
         this.type = type;
     }
 
-    public Relationship(String tableName, String alias, String column, RelationshipType type) {
+    public DBFormRelationship(String tableName, String alias, String column, RelationshipType type) {
         this.tableName = tableName;
         this.alias = alias;
         this.column = column;
@@ -124,7 +124,7 @@ public class Relationship {
             )
         }
     )
-    public Relationship setTableName(String tableName) {
+    public DBFormRelationship setTableName(String tableName) {
         this.tableName = tableName;
         return this;
     }
@@ -133,7 +133,7 @@ public class Relationship {
         return alias;
     }
 
-    public Relationship setAlias(String alias) {
+    public DBFormRelationship setAlias(String alias) {
         this.alias = alias;
         return this;
     }
@@ -204,7 +204,7 @@ public class Relationship {
             )
         }
     )
-    public Relationship setColumn(String column) {
+    public DBFormRelationship setColumn(String column) {
         this.column = column;
         return this;
     }
@@ -275,7 +275,7 @@ public class Relationship {
             )
         }
     )
-    public Relationship setType(RelationshipType type) {
+    public DBFormRelationship setType(RelationshipType type) {
         this.type = type;
         return this;
     }
@@ -305,7 +305,7 @@ public class Relationship {
             )
         }
     )
-    public Map<String, Join> getSubRelations() {
+    public Map<String, DBFormJoin> getSubRelations() {
         return subRelations;
     }
 
@@ -346,7 +346,7 @@ public class Relationship {
             )
         }
     )
-    public Relationship setSubRelations(Map<String, Join> subRelations) {
+    public DBFormRelationship setSubRelations(Map<String, DBFormJoin> subRelations) {
         this.subRelations = subRelations;
         return this;
     }
@@ -418,7 +418,7 @@ public class Relationship {
             )
         }
     )
-    public Relationship setWhere(DBFormWhere where) {
+    public DBFormRelationship setWhere(DBFormWhere where) {
         this.where = where;
         return this;
     }
@@ -461,8 +461,8 @@ public class Relationship {
             )
         }
     )
-    public Relationship join(Relationship relation) {
-        Join join  = new Join();
+    public DBFormRelationship join(DBFormRelationship relation) {
+        DBFormJoin join  = new DBFormJoin();
         join.setTable(this.getTableName());
         join.setRelation(relation);
         if (relation.getWhere() != null) {
@@ -509,8 +509,8 @@ public class Relationship {
             )
         }
     )
-    public Relationship leftJoin(Relationship relation) {
-        Join join  = new Join();
+    public DBFormRelationship leftJoin(DBFormRelationship relation) {
+        DBFormJoin join  = new DBFormJoin();
         join.setJoinType(JoinType.LEFT_JOIN);
         join.setTable(this.getTableName());
         join.setRelation(relation);
@@ -558,8 +558,8 @@ public class Relationship {
             )
         }
     )
-    public Relationship rightJoin(Relationship relation) {
-        Join join  = new Join();
+    public DBFormRelationship rightJoin(DBFormRelationship relation) {
+        DBFormJoin join  = new DBFormJoin();
         join.setJoinType(JoinType.RIGHT_JOIN);
         join.setTable(this.getTableName());
         join.setRelation(relation);
@@ -570,7 +570,7 @@ public class Relationship {
         return this;
     }
 
-    public Relationship where(DBFormWhere where) {
+    public DBFormRelationship where(DBFormWhere where) {
         if (where.isValid()) {
             where.setTable(this.getTableName());
             this.setWhere(where);
@@ -578,7 +578,7 @@ public class Relationship {
         return this;
     }
 
-    public Relationship whereIf(boolean condition, DBFormWhere where) {
+    public DBFormRelationship whereIf(boolean condition, DBFormWhere where) {
         if (condition) {
             where.setTable(this.getTableName());
             this.setWhere(where);

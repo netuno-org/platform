@@ -27,7 +27,7 @@ import org.netuno.tritao.config.Config;
 import org.netuno.tritao.db.DBExecutor;
 import org.netuno.tritao.db.form.Operation;
 import org.netuno.tritao.db.form.OperationEngine;
-import org.netuno.tritao.db.form.join.Relationship;
+import org.netuno.tritao.db.form.join.DBFormRelationship;
 import org.netuno.tritao.db.form.join.RelationshipType;
 import org.netuno.tritao.db.form.link.Link;
 import org.netuno.tritao.db.form.link.LinkEngine;
@@ -4846,16 +4846,16 @@ public class DB extends ResourceBase {
             )
         }
     )
-    public Relationship manyToOne(String tableName, String column) {
-        return new Relationship(tableName, column, RelationshipType.ManyToOne);
+    public DBFormRelationship manyToOne(String tableName, String column) {
+        return new DBFormRelationship(tableName, column, RelationshipType.ManyToOne);
     }
 
-    public Relationship manyToOne(String tableName, String alias, String column) {
-        return new Relationship(tableName, alias, column, RelationshipType.ManyToOne);
+    public DBFormRelationship manyToOne(String tableName, String alias, String column) {
+        return new DBFormRelationship(tableName, alias, column, RelationshipType.ManyToOne);
     }
 
-    public Relationship manyToOne(String tableName, String column, DBFormWhere where) {
-        return new Relationship(tableName, column, where, RelationshipType.ManyToOne);
+    public DBFormRelationship manyToOne(String tableName, String column, DBFormWhere where) {
+        return new DBFormRelationship(tableName, column, where, RelationshipType.ManyToOne);
     }
     
     @MethodDoc(
@@ -4906,16 +4906,16 @@ public class DB extends ResourceBase {
             )
         }
     )
-    public Relationship oneToMany(String tableName, String column) {
-        return new Relationship(tableName, column, RelationshipType.OneToMany);
+    public DBFormRelationship oneToMany(String tableName, String column) {
+        return new DBFormRelationship(tableName, column, RelationshipType.OneToMany);
     }
 
-    public Relationship oneToMany(String tableName, String alias, String column) {
-        return new Relationship(tableName, alias, column, RelationshipType.OneToMany);
+    public DBFormRelationship oneToMany(String tableName, String alias, String column) {
+        return new DBFormRelationship(tableName, alias, column, RelationshipType.OneToMany);
     }
 
-    public Relationship oneToMany(String tableName, String column, DBFormWhere where) {
-        return new Relationship(tableName, column, where, RelationshipType.OneToMany);
+    public DBFormRelationship oneToMany(String tableName, String column, DBFormWhere where) {
+        return new DBFormRelationship(tableName, column, where, RelationshipType.OneToMany);
     }
 
     @MethodDoc(

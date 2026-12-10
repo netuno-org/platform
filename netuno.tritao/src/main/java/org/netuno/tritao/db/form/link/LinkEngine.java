@@ -6,8 +6,8 @@ import org.netuno.psamata.Values;
 import org.netuno.psamata.io.File;
 import org.netuno.tritao.db.form.Field;
 import org.netuno.tritao.hili.Hili;
-import org.netuno.tritao.db.form.join.Join;
-import org.netuno.tritao.db.form.join.Relationship;
+import org.netuno.tritao.db.form.join.DBFormJoin;
+import org.netuno.tritao.db.form.join.DBFormRelationship;
 import org.netuno.tritao.db.form.join.RelationshipType;
 import org.netuno.tritao.resource.util.ResourceException;
 import org.netuno.tritao.resource.util.TableBuilderResourceBase;
@@ -34,8 +34,8 @@ public class LinkEngine extends TableBuilderResourceBase {
         super(proteu, hili);
     }
 
-    public Join buildJoin(Link link) {
-        Join join = new Join();
+    public DBFormJoin buildJoin(Link link) {
+        DBFormJoin join = new DBFormJoin();
         join.setRelation(this.buildRelation(link.getForm(), link.getRelationLink()));
         join.setAlias(link.getAlias());
         join.setTable(link.getForm());
@@ -103,11 +103,11 @@ public class LinkEngine extends TableBuilderResourceBase {
                 values -> values.get("type").toString().equalsIgnoreCase("select")).collect(Collectors.toList());
     }
 
-    public Relationship buildRelation(String form, RelationshipLink subLink) {
+    public DBFormRelationship buildRelation(String form, RelationshipLink subLink) {
         Values manyToOneRelationMapping = buildRelationshipMapping(form, subLink.getFormLink(), RelationshipType.ManyToOne);
 
         if (manyToOneRelationMapping != null) { //ManyToOne Relation
-            Relationship relation = new Relationship(
+            DBFormRelationship relation = new DBFormRelationship(
                     manyToOneRelationMapping.getString("formTableLink"),
                     subLink.getAlias(),
                     manyToOneRelationMapping.getString("formColumn"),
@@ -125,7 +125,7 @@ public class LinkEngine extends TableBuilderResourceBase {
 
             if (oneToManyRelationMapping != null) {
 
-                Relationship relation = new Relationship(
+                DBFormRelationship relation = new DBFormRelationship(
                         oneToManyRelationMapping.getString("formTableLink"),
                         subLink.getAlias(),
                         oneToManyRelationMapping.getString("formColumn"),

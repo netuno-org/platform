@@ -5,8 +5,8 @@ import org.netuno.proteu.Proteu;
 import org.netuno.psamata.DB;
 import org.netuno.psamata.Values;
 import org.netuno.tritao.db.DataItem;
-import org.netuno.tritao.db.form.join.Join;
-import org.netuno.tritao.db.form.join.Relationship;
+import org.netuno.tritao.db.form.join.DBFormJoin;
+import org.netuno.tritao.db.form.join.DBFormRelationship;
 import org.netuno.tritao.db.form.join.RelationshipType;
 import org.netuno.tritao.db.form.suboperation.Suboperation;
 import org.netuno.tritao.db.manager.Data;
@@ -53,8 +53,8 @@ public class OperationEngine extends Data {
                 }
             }
         }
-        for(Map.Entry<String, Join> entryJoin : query.getJoin().entrySet()) {
-            final Join join = entryJoin.getValue();
+        for(Map.Entry<String, DBFormJoin> entryJoin : query.getJoin().entrySet()) {
+            final DBFormJoin join = entryJoin.getValue();
             joinSQL.append("\t").append("\t").append(this.buildJoinSQL(join));
             if (!join.getWhere().isEmpty()) {
                 for (DBFormWhere joinWhere : join.getWhere()) {
@@ -65,8 +65,8 @@ public class OperationEngine extends Data {
                     }
                 }
             }
-            for(Map.Entry<String, Join> entrySubJoin : join.getRelation().getSubRelations().entrySet()) {
-                final Join subJoin = entrySubJoin.getValue();
+            for(Map.Entry<String, DBFormJoin> entrySubJoin : join.getRelation().getSubRelations().entrySet()) {
+                final DBFormJoin subJoin = entrySubJoin.getValue();
                 if (!subJoin.getWhere().isEmpty()) {
                     for (DBFormWhere subjoinWhere : subJoin.getWhere()) {
                         if (subjoinWhere != null && subjoinWhere.getConditions() != null && !subjoinWhere.getConditions().isEmpty()) {
@@ -90,13 +90,13 @@ public class OperationEngine extends Data {
         return joinSQL + (finalWhereSQL.trim().isEmpty() ? "" : "\nWHERE" + finalWhereSQL);
     }
 
-    public String buildJoinSQL(Join join) {
+    public String buildJoinSQL(DBFormJoin join) {
         String joinSQL = switch (join.getJoinType()) {
             case INNER_JOIN -> "INNER JOIN";
             case LEFT_JOIN -> "LEFT JOIN";
             case RIGHT_JOIN -> "RIGHT JOIN";
         };
-        final Relationship relation = join.getRelation();
+        final DBFormRelationship relation = join.getRelation();
         joinSQL += this.buildRelation(
                 relation,
                 join.getAlias() != null && !join.getAlias().isEmpty() && !join.getAlias().isBlank()
@@ -106,7 +106,7 @@ public class OperationEngine extends Data {
         return "\n\t" + joinSQL;
     }
 
-    public String buildRelation(Relationship relation, String table) {
+    public String buildRelation(DBFormRelationship relation, String table) {
         String relationSQL = "";
         relationSQL = (relation.getAlias() != null ? this.escape(relation.getTableName()) + " " + this.escape(relation.getAlias()) : this.escape(relation.getTableName())) + " ON ";
         String finalRelationName = relation.getAlias() != null && !relation.getAlias().isEmpty() && !relation.getAlias().isBlank() ? this.escape(relation.getAlias()) : this.escape(relation.getTableName());
@@ -114,8 +114,8 @@ public class OperationEngine extends Data {
             case ManyToOne -> relationSQL += this.escape(table)+"."+this.escape(relation.getColumn()) + " = " + finalRelationName+"."+this.escape("id");
             case OneToMany -> relationSQL += finalRelationName+"."+this.escape(relation.getColumn()) + " = " + this.escape(table)+"."+this.escape("id");
         }
-        for(Map.Entry<String, Join> subRelationEntry : relation.getSubRelations().entrySet()) {
-            Join join = subRelationEntry.getValue();
+        for(Map.Entry<String, DBFormJoin> subRelationEntry : relation.getSubRelations().entrySet()) {
+            DBFormJoin join = subRelationEntry.getValue();
             relationSQL += this.buildJoinSQL(join);
         }
         return " " + relationSQL;
@@ -290,7 +290,7 @@ public class OperationEngine extends Data {
                     case ManyToOne -> {
                         var subOperation = populate.getOperation();
                         subOperation.join(
-                            new Relationship(
+                            new DBFormRelationship(
                                 populate.getForm(),
                                 populate.getRelationship().getColumnLink(),
                                 RelationshipType.OneToMany
@@ -314,7 +314,7 @@ public class OperationEngine extends Data {
                     case OneToMany -> {
                         var subOperation = populate.getOperation();
                         subOperation.join(
-                            new Relationship(
+                            new DBFormRelationship(
                                 populate.getForm(),
                                 populate.getRelationship().getColumnLink(),
                                 RelationshipType.ManyToOne
@@ -339,7 +339,7 @@ public class OperationEngine extends Data {
                     case ManyToMany -> {
                         var subOperation = populate.getOperation();
                         subOperation.join(
-                            new Relationship(
+                            new DBFormRelationship(
                                 populate.getRelationship().getFormLink(),
                                 populate.getRelationship().getColumnLink(),
                                 RelationshipType.OneToMany
