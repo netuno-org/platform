@@ -15,7 +15,7 @@ import org.netuno.tritao.db.form.join.DBFormRelationship;
 import org.netuno.tritao.db.form.link.DBFormLink;
 import org.netuno.tritao.db.form.link.LinkEngine;
 import org.netuno.tritao.db.form.link.DBFormRelationshipLink;
-import org.netuno.tritao.db.form.pagination.Pagination;
+import org.netuno.tritao.db.form.pagination.DBFormPagination;
 import org.netuno.tritao.db.form.suboperation.Suboperation;
 import org.netuno.tritao.db.form.suboperation.SuboperationEngine;
 import org.netuno.tritao.db.form.where.DBFormWhere;
@@ -43,7 +43,7 @@ public class Operation {
     private Order order;
     private Group group;
     private boolean distinct;
-    private Pagination pagination;
+    private DBFormPagination pagination;
     private boolean debug = false;
     private int limit = 1000;
     private List<Suboperation> suboperations = new ArrayList<>();
@@ -613,7 +613,7 @@ public class Operation {
             )
         }
     )
-    public Pagination getPagination() {
+    public DBFormPagination getPagination() {
         return pagination;
     }
 
@@ -654,7 +654,7 @@ public class Operation {
             )
         }
     )
-    public Operation setPagination(Pagination pagination) {
+    public Operation setPagination(DBFormPagination pagination) {
         this.pagination = pagination;
         return this;
     }
@@ -1529,7 +1529,7 @@ public class Operation {
             )
         }
     )
-    public Values page(Pagination pagination) {
+    public Values page(DBFormPagination pagination) {
         return operationalEngine.page(this.setPagination(pagination)).toValues();
     }
 
@@ -1583,7 +1583,7 @@ public class Operation {
     )
     public Values page(int page, int pageSize) {
         return operationalEngine.page(
-            this.setPagination(new Pagination(page, pageSize))
+            this.setPagination(new DBFormPagination(page, pageSize))
         ).toValues();
     }
 

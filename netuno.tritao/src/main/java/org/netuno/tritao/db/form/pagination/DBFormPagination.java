@@ -4,14 +4,14 @@ package org.netuno.tritao.db.form.pagination;
  * Pagination - Object to config preferences of the page
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
-public class Pagination {
+public class DBFormPagination {
     private int page = 1;
     private int pageSize = 10;
     private int offset = 0;
     private String distinct = null;
     private boolean useGroup = false;
 
-    public Pagination(int page, int pageSize) {
+    public DBFormPagination(int page, int pageSize) {
         this.page = page;
         this.pageSize = pageSize;
     }
@@ -24,12 +24,12 @@ public class Pagination {
         return page;
     }
 
-    public Pagination setPage(int page) {
+    public DBFormPagination setPage(int page) {
         this.page = page;
         return this;
     }
 
-    public Pagination page(int page) {
+    public DBFormPagination page(int page) {
         this.page = page;
         return this;
     }
@@ -42,12 +42,12 @@ public class Pagination {
         return pageSize;
     }
 
-    public Pagination setPageSize(int pageSize) {
+    public DBFormPagination setPageSize(int pageSize) {
         this.pageSize = pageSize;
         return this;
     }
 
-    public Pagination size(int pageSize) {
+    public DBFormPagination size(int pageSize) {
         this.pageSize = pageSize;
         return this;
     }
@@ -62,12 +62,12 @@ public class Pagination {
         return offset;
     }
 
-    public Pagination setOffset(int offset) {
+    public DBFormPagination setOffset(int offset) {
         this.offset = offset;
         return this;
     }
 
-    public Pagination offset(int offset) {
+    public DBFormPagination offset(int offset) {
         this.offset = offset;
         return this;
     }
@@ -80,12 +80,12 @@ public class Pagination {
         return getDistinct();
     }
 
-    public Pagination setDistinct(String distinct) {
+    public DBFormPagination setDistinct(String distinct) {
         this.distinct = distinct;
         return this;
     }
 
-    public Pagination distinct(String distinct) {
+    public DBFormPagination distinct(String distinct) {
         return setDistinct(distinct);
     }
 
@@ -97,12 +97,12 @@ public class Pagination {
         return isUseGroup();
     }
 
-    public Pagination setUseGroup(boolean useGroup) {
+    public DBFormPagination setUseGroup(boolean useGroup) {
         this.useGroup = useGroup;
         return this;
     }
 
-    public Pagination useGroup(boolean useGroup) {
+    public DBFormPagination useGroup(boolean useGroup) {
         return setUseGroup(useGroup);
     }
 }

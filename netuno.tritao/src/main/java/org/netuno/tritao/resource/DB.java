@@ -32,7 +32,7 @@ import org.netuno.tritao.db.form.join.RelationshipType;
 import org.netuno.tritao.db.form.link.DBFormLink;
 import org.netuno.tritao.db.form.link.LinkEngine;
 import org.netuno.tritao.db.form.link.DBFormRelationshipLink;
-import org.netuno.tritao.db.form.pagination.Pagination;
+import org.netuno.tritao.db.form.pagination.DBFormPagination;
 import org.netuno.tritao.db.form.suboperation.SuboperationEngine;
 import org.netuno.tritao.db.form.where.DBFormWhere;
 import org.netuno.tritao.hili.Hili;
@@ -4966,8 +4966,8 @@ public class DB extends ResourceBase {
             )
         }
     )
-    public Pagination pagination(int page, int pageSize) {
-        return new Pagination(page, pageSize);
+    public DBFormPagination pagination(int page, int pageSize) {
+        return new DBFormPagination(page, pageSize);
     }
     
         @MethodDoc(
@@ -5018,8 +5018,8 @@ public class DB extends ResourceBase {
             )
         }
     )
-    public Pagination page(int page, int pageSize) {
-        return new Pagination(page, pageSize);
+    public DBFormPagination page(int page, int pageSize) {
+        return new DBFormPagination(page, pageSize);
     }
 
     @MethodDoc(

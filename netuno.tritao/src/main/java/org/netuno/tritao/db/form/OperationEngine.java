@@ -10,7 +10,7 @@ import org.netuno.tritao.db.form.join.DBFormRelationship;
 import org.netuno.tritao.db.form.join.RelationshipType;
 import org.netuno.tritao.db.form.suboperation.Suboperation;
 import org.netuno.tritao.db.manager.Data;
-import org.netuno.tritao.db.form.pagination.Page;
+import org.netuno.tritao.db.form.pagination.DBFormPage;
 import org.netuno.tritao.db.form.where.DBFormConditionalOperator;
 import org.netuno.tritao.db.form.where.DBFormRelationalOperator;
 import org.netuno.tritao.db.form.where.DBFormWhere;
@@ -427,7 +427,7 @@ public class OperationEngine extends Data {
         return !dbTotal.isEmpty() ? dbTotal.getFirst().getLong("total") : 0;
     }
 
-    public Page page(Operation query) {
+    public DBFormPage page(Operation query) {
         String select = this.buildSelectSQL(query);
         String selectCommandSQL = select + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (query.getGroup() != null) {
@@ -443,7 +443,7 @@ public class OperationEngine extends Data {
         List<Values> items = getExecutor().query(selectCommandSQL);
         var finalItems = !query.getSuboperations().isEmpty() ? this.execSuboperations(query, items) : items;
         long total = this.count(query);
-        return new Page(finalItems.isEmpty() ? Collections.EMPTY_LIST : finalItems , total, query.getPagination());
+        return new DBFormPage(finalItems.isEmpty() ? Collections.EMPTY_LIST : finalItems , total, query.getPagination());
     }
 
     public List<Values> getRecordIDs(Operation query) {
