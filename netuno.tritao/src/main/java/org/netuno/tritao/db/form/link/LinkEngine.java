@@ -34,7 +34,7 @@ public class LinkEngine extends TableBuilderResourceBase {
         super(proteu, hili);
     }
 
-    public DBFormJoin buildJoin(Link link) {
+    public DBFormJoin buildJoin(DBFormLink link) {
         DBFormJoin join = new DBFormJoin();
         join.setRelation(this.buildRelation(link.getForm(), link.getRelationLink()));
         join.setAlias(link.getAlias());
@@ -103,7 +103,7 @@ public class LinkEngine extends TableBuilderResourceBase {
                 values -> values.get("type").toString().equalsIgnoreCase("select")).collect(Collectors.toList());
     }
 
-    public DBFormRelationship buildRelation(String form, RelationshipLink subLink) {
+    public DBFormRelationship buildRelation(String form, DBFormRelationshipLink subLink) {
         Values manyToOneRelationMapping = buildRelationshipMapping(form, subLink.getFormLink(), RelationshipType.ManyToOne);
 
         if (manyToOneRelationMapping != null) { //ManyToOne Relation
@@ -113,8 +113,8 @@ public class LinkEngine extends TableBuilderResourceBase {
                     manyToOneRelationMapping.getString("formColumn"),
                     RelationshipType.ManyToOne
             );
-            for (Map.Entry<String, Link> linkEntry : subLink.getSubLinks().entrySet()) {
-                Link link = linkEntry.getValue();
+            for (Map.Entry<String, DBFormLink> linkEntry : subLink.getSubLinks().entrySet()) {
+                DBFormLink link = linkEntry.getValue();
                 link.setAlias(subLink.getAlias());
                 link.setForm(subLink.getFormLink());
                 relation.getSubRelations().put(link.getRelationLink().getFormLink(), this.buildJoin(link));
@@ -131,8 +131,8 @@ public class LinkEngine extends TableBuilderResourceBase {
                         oneToManyRelationMapping.getString("formColumn"),
                         RelationshipType.OneToMany
                 );
-                for (Map.Entry<String, Link> linkEntry : subLink.getSubLinks().entrySet()) {
-                    Link link = linkEntry.getValue();
+                for (Map.Entry<String, DBFormLink> linkEntry : subLink.getSubLinks().entrySet()) {
+                    DBFormLink link = linkEntry.getValue();
                     link.setAlias(subLink.getAlias());
                     link.setForm(subLink.getFormLink());
                     relation.getSubRelations().put(link.getRelationLink().getFormLink(), this.buildJoin(link));

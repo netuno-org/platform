@@ -16,34 +16,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Link - Main object to link different forms via form resource
+ * DBFormLink - Main object to link different forms via form resource
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "Link",
+            title = "DBFormLink",
             introduction = "Definição da configuração do objeto Link para realcionamento entre formularios.",
             howToUse = {}
     )
 })
-public class Link {
+public class DBFormLink {
     private String form;
     private String alias;
-    private RelationshipLink relationLink;
+    private DBFormRelationshipLink relationLink;
     private JoinType joinType = JoinType.INNER_JOIN;
     private List<DBFormWhere> where = new ArrayList<>();
 
-    public Link(String form, RelationshipLink relationLink) {
+    public DBFormLink(String form, DBFormRelationshipLink relationLink) {
         this.form = form;
         this.relationLink = relationLink;
     }
 
-    public Link(RelationshipLink relationLink) {
+    public DBFormLink(DBFormRelationshipLink relationLink) {
         this.relationLink = relationLink;
     }
 
-    public Link(RelationshipLink relationLink, DBFormWhere where) {
+    public DBFormLink(DBFormRelationshipLink relationLink, DBFormWhere where) {
         this.relationLink = relationLink;
         this.where.add(where);
     }
@@ -114,7 +114,7 @@ public class Link {
             )
         }
     )
-    public Link setForm(String form) {
+    public DBFormLink setForm(String form) {
         this.form = form;
         return this;
     }
@@ -123,7 +123,7 @@ public class Link {
         return alias;
     }
 
-    public Link setAlias(String alias) {
+    public DBFormLink setAlias(String alias) {
         this.alias = alias;
         return this;
     }
@@ -153,7 +153,7 @@ public class Link {
             )
         }
     )
-    public RelationshipLink getRelationLink() {
+    public DBFormRelationshipLink getRelationLink() {
         return relationLink;
     }
 
@@ -194,7 +194,7 @@ public class Link {
             )
         }
     )
-    public Link setRelationLink(RelationshipLink relationLink) {
+    public DBFormLink setRelationLink(DBFormRelationshipLink relationLink) {
         this.relationLink = relationLink;
         return this;
     }
@@ -265,7 +265,7 @@ public class Link {
             )
         }
     )
-    public Link setWhere(List<DBFormWhere> where) {
+    public DBFormLink setWhere(List<DBFormWhere> where) {
         this.where = where;
         return this;
     }
@@ -274,7 +274,7 @@ public class Link {
         return joinType;
     }
 
-    public Link setJoinType(JoinType joinType) {
+    public DBFormLink setJoinType(JoinType joinType) {
         this.joinType = joinType;
         return this;
     }
@@ -317,27 +317,27 @@ public class Link {
         }
     )
 
-    public Link link(String formLink) {
-        Link link = new Link(new RelationshipLink(formLink));
+    public DBFormLink link(String formLink) {
+        DBFormLink link = new DBFormLink(new DBFormRelationshipLink(formLink));
         link.setForm(this.form);
         this.relationLink.getSubLinks().put(formLink, link);
         return this;
     }
 
-    public Link link(String formLink, String alias) {
-        Link link = new Link(new RelationshipLink(formLink, alias));
+    public DBFormLink link(String formLink, String alias) {
+        DBFormLink link = new DBFormLink(new DBFormRelationshipLink(formLink, alias));
         link.setForm(this.form);
         this.relationLink.getSubLinks().put(formLink, link);
         return this;
     }
 
-    public Link link(Link link) {
+    public DBFormLink link(DBFormLink link) {
         link.setForm(this.getForm());
         this.relationLink.getSubLinks().put(link.getRelationLink().getFormLink(), link);
         return this;
     }
 
-    public Link where(DBFormWhere where) {
+    public DBFormLink where(DBFormWhere where) {
         if (where.isValid()) {
             where.setTable(
                 this.relationLink.getAlias() != null && !this.relationLink.getAlias().isBlank() && !this.relationLink.getAlias().isEmpty()
@@ -349,7 +349,7 @@ public class Link {
         return this;
     }
 
-    public Link whereIf(boolean condition, DBFormWhere where) {
+    public DBFormLink whereIf(boolean condition, DBFormWhere where) {
         if (condition) {
             where.setTable(
                     this.relationLink.getAlias() != null && !this.relationLink.getAlias().isBlank() && !this.relationLink.getAlias().isEmpty()
@@ -361,15 +361,15 @@ public class Link {
         return this;
     }
 
-    public Link withLeft() {
+    public DBFormLink withLeft() {
         return this.setJoinType(JoinType.LEFT_JOIN);
     }
 
-    public Link withRight() {
+    public DBFormLink withRight() {
         return this.setJoinType(JoinType.RIGHT_JOIN);
     }
 
-    public Link withInner() {
+    public DBFormLink withInner() {
         return this.setJoinType(JoinType.INNER_JOIN);
     }
 }

@@ -12,9 +12,9 @@ import org.netuno.psamata.Values;
 import org.netuno.tritao.db.form.join.DBFormJoin;
 import org.netuno.tritao.db.form.join.JoinType;
 import org.netuno.tritao.db.form.join.DBFormRelationship;
-import org.netuno.tritao.db.form.link.Link;
+import org.netuno.tritao.db.form.link.DBFormLink;
 import org.netuno.tritao.db.form.link.LinkEngine;
-import org.netuno.tritao.db.form.link.RelationshipLink;
+import org.netuno.tritao.db.form.link.DBFormRelationshipLink;
 import org.netuno.tritao.db.form.pagination.Pagination;
 import org.netuno.tritao.db.form.suboperation.Suboperation;
 import org.netuno.tritao.db.form.suboperation.SuboperationEngine;
@@ -1007,7 +1007,7 @@ public class Operation {
         }
     )
     public Operation link(String formLink) {
-        Link link = new Link(this.formName, new RelationshipLink(formLink));
+        DBFormLink link = new DBFormLink(this.formName, new DBFormRelationshipLink(formLink));
         this.join.put(formLink, linkEngine.buildJoin(link));
         return this;
     }
@@ -1061,7 +1061,7 @@ public class Operation {
         }
     )
     public Operation link(String formLink, DBFormWhere where) {
-        Link link = new Link(this.formName, new RelationshipLink(formLink));
+        DBFormLink link = new DBFormLink(this.formName, new DBFormRelationshipLink(formLink));
         DBFormJoin join = linkEngine.buildJoin(link);
         join.getWhere().add(where.setTable(formLink));
         this.join.put(formLink, join);
@@ -1116,9 +1116,9 @@ public class Operation {
             )
         }
     )
-    public Operation link(String formLink, Link relationLink) {
+    public Operation link(String formLink, DBFormLink relationLink) {
         relationLink.setForm(formLink);
-        Link link = new Link(this.formName, new RelationshipLink(formLink, relationLink));
+        DBFormLink link = new DBFormLink(this.formName, new DBFormRelationshipLink(formLink, relationLink));
         this.join.put(formLink, linkEngine.buildJoin(link));
         return this;
     }
@@ -1182,16 +1182,16 @@ public class Operation {
             )
         }
     )
-    public Operation link(String formLink, DBFormWhere where, Link relationLink) {
+    public Operation link(String formLink, DBFormWhere where, DBFormLink relationLink) {
         relationLink.setForm(formLink);
-        Link link = new Link(this.formName, new RelationshipLink(formLink, relationLink));
+        DBFormLink link = new DBFormLink(this.formName, new DBFormRelationshipLink(formLink, relationLink));
         DBFormJoin join = linkEngine.buildJoin(link);
         join.getWhere().add(where.setTable(formLink));
         this.join.put(formLink, join);
         return this;
     }
 
-    public Operation link(Link link) {
+    public Operation link(DBFormLink link) {
         link.setForm(this.formName);
         this.join.put(link.getRelationLink().getFormLink(), linkEngine.buildJoin(link));
         return this;

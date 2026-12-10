@@ -29,9 +29,9 @@ import org.netuno.tritao.db.form.Operation;
 import org.netuno.tritao.db.form.OperationEngine;
 import org.netuno.tritao.db.form.join.DBFormRelationship;
 import org.netuno.tritao.db.form.join.RelationshipType;
-import org.netuno.tritao.db.form.link.Link;
+import org.netuno.tritao.db.form.link.DBFormLink;
 import org.netuno.tritao.db.form.link.LinkEngine;
-import org.netuno.tritao.db.form.link.RelationshipLink;
+import org.netuno.tritao.db.form.link.DBFormRelationshipLink;
 import org.netuno.tritao.db.form.pagination.Pagination;
 import org.netuno.tritao.db.form.suboperation.SuboperationEngine;
 import org.netuno.tritao.db.form.where.DBFormWhere;
@@ -5059,8 +5059,8 @@ public class DB extends ResourceBase {
             )
         }
     )
-    public Link link(String formLink) {
-        return new Link(new RelationshipLink(formLink));
+    public DBFormLink link(String formLink) {
+        return new DBFormLink(new DBFormRelationshipLink(formLink));
     }
 
     @MethodDoc(
@@ -5111,15 +5111,15 @@ public class DB extends ResourceBase {
             )
         }
     )
-    public Link link(String formLink, String alias) {
-        return new Link(new RelationshipLink(formLink, alias));
+    public DBFormLink link(String formLink, String alias) {
+        return new DBFormLink(new DBFormRelationshipLink(formLink, alias));
     }
 
-    public Link link(String formLink, DBFormWhere where) {
-        return new Link(new RelationshipLink(formLink), where);
+    public DBFormLink link(String formLink, DBFormWhere where) {
+        return new DBFormLink(new DBFormRelationshipLink(formLink), where);
     }
 
-    public Link link(String formLink, DBFormWhere where, Link link) {
+    public DBFormLink link(String formLink, DBFormWhere where, DBFormLink link) {
         link.getRelationLink().setFormLink(formLink);
         link.getWhere().add(where);
         return link;
