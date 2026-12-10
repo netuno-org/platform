@@ -18,7 +18,7 @@ import org.netuno.tritao.db.form.link.RelationshipLink;
 import org.netuno.tritao.db.form.pagination.Pagination;
 import org.netuno.tritao.db.form.suboperation.Suboperation;
 import org.netuno.tritao.db.form.suboperation.SuboperationEngine;
-import org.netuno.tritao.db.form.where.Where;
+import org.netuno.tritao.db.form.where.DBFormWhere;
 
 import java.util.*;
 
@@ -38,7 +38,7 @@ public class Operation {
     private String formName;
     private List<Field> fieldsToGet = new ArrayList<>();
     private List<Field> fieldsToSet = new ArrayList<>();
-    private List<Where> where = new ArrayList<>();
+    private List<DBFormWhere> where = new ArrayList<>();
     private Map<String, Join> join = new HashMap<>();
     private Order order;
     private Group group;
@@ -58,7 +58,7 @@ public class Operation {
         this.suboperationEngine = suboperationEngine;
     }
 
-    public Operation(String formName, Where where, OperationEngine operationalEngine, LinkEngine linkEngine, SuboperationEngine suboperationEngine) {
+    public Operation(String formName, DBFormWhere where, OperationEngine operationalEngine, LinkEngine linkEngine, SuboperationEngine suboperationEngine) {
         this.formName = formName;
         where.setTable(formName);
         this.where.add(where);
@@ -258,7 +258,7 @@ public class Operation {
             )
         }
     )
-    public List<Where> getWhere() {
+    public List<DBFormWhere> getWhere() {
         return where;
     }
 
@@ -299,7 +299,7 @@ public class Operation {
             )
         }
     )
-    public Operation setWhere(List<Where> where) {
+    public Operation setWhere(List<DBFormWhere> where) {
         this.where = where;
         return this;
     }
@@ -1060,7 +1060,7 @@ public class Operation {
             )
         }
     )
-    public Operation link(String formLink, Where where) {
+    public Operation link(String formLink, DBFormWhere where) {
         Link link = new Link(this.formName, new RelationshipLink(formLink));
         Join join = linkEngine.buildJoin(link);
         join.getWhere().add(where.setTable(formLink));
@@ -1182,7 +1182,7 @@ public class Operation {
             )
         }
     )
-    public Operation link(String formLink, Where where, Link relationLink) {
+    public Operation link(String formLink, DBFormWhere where, Link relationLink) {
         relationLink.setForm(formLink);
         Link link = new Link(this.formName, new RelationshipLink(formLink, relationLink));
         Join join = linkEngine.buildJoin(link);
@@ -1624,7 +1624,7 @@ public class Operation {
             )
         }
     )
-    public Operation where(Where where) {
+    public Operation where(DBFormWhere where) {
         if (where.isValid()) {
             where.setTable(this.formName);
             this.where.add(where);
@@ -1680,7 +1680,7 @@ public class Operation {
             )
         }
     )
-    public Operation whereIf(boolean condition, Where where) {
+    public Operation whereIf(boolean condition, DBFormWhere where) {
         if (condition) {
             where.setTable(this.formName);
             this.where.add(where);

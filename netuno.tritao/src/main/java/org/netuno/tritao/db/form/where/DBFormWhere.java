@@ -10,7 +10,6 @@ import java.util.*;
 
 
 import org.netuno.library.doc.*;
-import org.netuno.psamata.Values;
 
 /**
  * Where - Object to use in db form operations
@@ -19,22 +18,22 @@ import org.netuno.psamata.Values;
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "Where",
+            title = "DBFormWhere",
             introduction = "Definição da configuração do objeto Where para construção de condições nas consultas com o recurso _db.form()",
             howToUse = {}
     )
 }, hasEquals = true)
-public class Where {
+public class DBFormWhere {
     private String table;
-    private List<ConditionalOperator> conditions = new ArrayList<ConditionalOperator>();
+    private List<DBFormConditionalOperator> conditions = new ArrayList<DBFormConditionalOperator>();
     private boolean isValid = true;
 
-    public Where(String column) {
-        RelationalOperator relationalOperator = new RelationalOperator(null, "");
-        this.conditions.add(new ConditionalOperator(column, relationalOperator));
+    public DBFormWhere(String column) {
+        DBFormRelationalOperator relationalOperator = new DBFormRelationalOperator(null, "");
+        this.conditions.add(new DBFormConditionalOperator(column, relationalOperator));
     }
 
-    public Where(){}
+    public DBFormWhere(){}
 
     @MethodDoc(
         translations = {
@@ -102,7 +101,7 @@ public class Where {
             )
         }
     )
-    public Where setTable(String table) {
+    public DBFormWhere setTable(String table) {
         this.table = table;
         return this;
     }
@@ -132,7 +131,7 @@ public class Where {
             )
         }
     )
-    public List<ConditionalOperator> getConditions() {
+    public List<DBFormConditionalOperator> getConditions() {
         return conditions;
     }
 
@@ -173,7 +172,7 @@ public class Where {
             )
         }
     )
-    public Where setConditions(List<ConditionalOperator> conditions) {
+    public DBFormWhere setConditions(List<DBFormConditionalOperator> conditions) {
         this.conditions = conditions;
         return this;
     }
@@ -182,7 +181,7 @@ public class Where {
         return isValid;
     }
 
-    public Where setValid(boolean valid) {
+    public DBFormWhere setValid(boolean valid) {
         isValid = valid;
         return this;
     }
@@ -224,8 +223,8 @@ public class Where {
             )
         }
     )
-    public Where and(Where where) {
-        conditions.add(new ConditionalOperator(where, ConditionalOperatorType.AND));
+    public DBFormWhere and(DBFormWhere where) {
+        conditions.add(new DBFormConditionalOperator(where, DBFormConditionalOperatorType.AND));
         return this;
     }
 
@@ -266,8 +265,8 @@ public class Where {
             )
         }
     )
-    public Where or(Where where) {
-        conditions.add(new ConditionalOperator(where, ConditionalOperatorType.OR));
+    public DBFormWhere or(DBFormWhere where) {
+        conditions.add(new DBFormConditionalOperator(where, DBFormConditionalOperatorType.OR));
         return this;
     }
 
@@ -319,9 +318,9 @@ public class Where {
             )
         }
     )
-    public Where and(String column) {
-        RelationalOperator relationalOperator = new RelationalOperator(null, "");
-        conditions.add(new ConditionalOperator(column, ConditionalOperatorType.AND, relationalOperator));
+    public DBFormWhere and(String column) {
+        DBFormRelationalOperator relationalOperator = new DBFormRelationalOperator(null, "");
+        conditions.add(new DBFormConditionalOperator(column, DBFormConditionalOperatorType.AND, relationalOperator));
         return this;
     }
 
@@ -374,15 +373,15 @@ public class Where {
             )
         }
     )
-    public Where or(String column) {
-        RelationalOperator relationalOperator = new RelationalOperator(null, "");
-        conditions.add(new ConditionalOperator(column, ConditionalOperatorType.OR, relationalOperator));
+    public DBFormWhere or(String column) {
+        DBFormRelationalOperator relationalOperator = new DBFormRelationalOperator(null, "");
+        conditions.add(new DBFormConditionalOperator(column, DBFormConditionalOperatorType.OR, relationalOperator));
         return this;
     }
 
     @IgnoreDoc
-    private Where addConditionalOperator(Object value, RelationalOperatorType operatorType) {
-        RelationalOperator currentRelationalOperator = this.conditions.getLast().getRelationOperator();
+    private DBFormWhere addConditionalOperator(Object value, DBFormRelationalOperatorType operatorType) {
+        DBFormRelationalOperator currentRelationalOperator = this.conditions.getLast().getRelationOperator();
         if (currentRelationalOperator.getOperatorType() == null) {
             this.conditions.getLast().getRelationOperator().setOperatorType(operatorType);
         }
@@ -427,8 +426,8 @@ public class Where {
             )
         }
     )
-    public Where equal(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.Equals);
+    public DBFormWhere equal(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.Equals);
     }
 
     @MethodDoc(
@@ -468,7 +467,7 @@ public class Where {
             )
         }
     )
-    public Where equals(String value) {
+    public DBFormWhere equals(String value) {
         return this.equal(value);
     }
 
@@ -509,7 +508,7 @@ public class Where {
             )
         }
     )
-    public Where equals(Number value) {
+    public DBFormWhere equals(Number value) {
         return this.equal(value);
     }
 
@@ -550,7 +549,7 @@ public class Where {
             )
         }
     )
-    public Where equals(Boolean value) {
+    public DBFormWhere equals(Boolean value) {
         return this.equal(value);
     }
 
@@ -591,7 +590,7 @@ public class Where {
             )
         }
     )
-    public Where equals(UUID uid) {
+    public DBFormWhere equals(UUID uid) {
         return this.equal(uid);
     }
 
@@ -632,7 +631,7 @@ public class Where {
             )
         }
     )
-    public Where equals(Timestamp timestamp) {
+    public DBFormWhere equals(Timestamp timestamp) {
         return this.equal(timestamp);
     }
 
@@ -673,7 +672,7 @@ public class Where {
             )
         }
     )
-    public Where equals(Time time) {
+    public DBFormWhere equals(Time time) {
         return this.equal(time);
     }
 
@@ -714,7 +713,7 @@ public class Where {
             )
         }
     )
-    public Where equals(Date date) {
+    public DBFormWhere equals(Date date) {
         return this.equal(date);
     }
 
@@ -755,7 +754,7 @@ public class Where {
             )
         }
     )
-    public Where equals(LocalDateTime localDateTime) {
+    public DBFormWhere equals(LocalDateTime localDateTime) {
         return this.equal(localDateTime);
     }
 
@@ -796,7 +795,7 @@ public class Where {
             )
         }
     )
-    public Where equals(LocalDate localDate) {
+    public DBFormWhere equals(LocalDate localDate) {
         return this.equal(localDate);
     }
 
@@ -837,7 +836,7 @@ public class Where {
             )
         }
     )
-    public Where equals(LocalTime localTime) {
+    public DBFormWhere equals(LocalTime localTime) {
         return this.equal(localTime);
     }
 
@@ -878,8 +877,8 @@ public class Where {
             )
         }
     )
-    public Where notEquals(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.NotEquals);
+    public DBFormWhere notEquals(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.NotEquals);
     }
 
     @MethodDoc(
@@ -919,8 +918,8 @@ public class Where {
             )
         }
     )
-    public Where notEqual(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.NotEquals);
+    public DBFormWhere notEqual(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.NotEquals);
     }
 
     @MethodDoc(
@@ -960,8 +959,8 @@ public class Where {
             )
         }
     )
-    public Where startsWith(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.StartsWith);
+    public DBFormWhere startsWith(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.StartsWith);
     }
 
     @MethodDoc(
@@ -1001,8 +1000,8 @@ public class Where {
             )
         }
     )
-    public Where notStartsWith(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.NotStartsWith);
+    public DBFormWhere notStartsWith(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.NotStartsWith);
     }
 
     @MethodDoc(
@@ -1042,8 +1041,8 @@ public class Where {
             )
         }
     )
-    public Where endsWith(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.EndsWith);
+    public DBFormWhere endsWith(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.EndsWith);
     }
 
     @MethodDoc(
@@ -1083,8 +1082,8 @@ public class Where {
             )
         }
     )
-    public Where notEndsWith(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.NotEndsWith);
+    public DBFormWhere notEndsWith(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.NotEndsWith);
     }
 
     @MethodDoc(
@@ -1124,8 +1123,8 @@ public class Where {
             )
         }
     )
-    public Where contains(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.Contains);
+    public DBFormWhere contains(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.Contains);
     }
 
     @MethodDoc(
@@ -1165,8 +1164,8 @@ public class Where {
             )
         }
     )
-    public Where notContains(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.NotContains);
+    public DBFormWhere notContains(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.NotContains);
     }
     
     @MethodDoc(
@@ -1206,12 +1205,12 @@ public class Where {
             )
         }
     )
-    public Where in(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.In);
+    public DBFormWhere in(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.In);
     }
 
-    public Where in(Object ...value) {
-        return this.addConditionalOperator(Arrays.stream(value).toList(), RelationalOperatorType.In);
+    public DBFormWhere in(Object ...value) {
+        return this.addConditionalOperator(Arrays.stream(value).toList(), DBFormRelationalOperatorType.In);
     }
 
     @MethodDoc(
@@ -1251,12 +1250,12 @@ public class Where {
             )
         }
     )
-    public Where notIn(Object ...value) {
-        return this.addConditionalOperator(Arrays.stream(value).toList(), RelationalOperatorType.NotIn);
+    public DBFormWhere notIn(Object ...value) {
+        return this.addConditionalOperator(Arrays.stream(value).toList(), DBFormRelationalOperatorType.NotIn);
     }
 
-    public Where notIn(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.NotIn);
+    public DBFormWhere notIn(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.NotIn);
     }
     
     @MethodDoc(
@@ -1296,8 +1295,8 @@ public class Where {
             )
         }
     )
-    public Where lessThan(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.LessThan);
+    public DBFormWhere lessThan(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.LessThan);
     }
 
      @MethodDoc(
@@ -1337,8 +1336,8 @@ public class Where {
             )
         }
     )
-    public Where greaterThan(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.GreaterThan);
+    public DBFormWhere greaterThan(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.GreaterThan);
     }
 
     @MethodDoc(
@@ -1378,8 +1377,8 @@ public class Where {
             )
         }
     )
-    public Where greaterOrEqualsThan(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.GreaterOrEqualsThan);
+    public DBFormWhere greaterOrEqualsThan(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.GreaterOrEqualsThan);
     }
     
     @MethodDoc(
@@ -1419,8 +1418,8 @@ public class Where {
             )
         }
     )
-    public Where lessOrEqualsThan(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.LessOrEqualsThan);
+    public DBFormWhere lessOrEqualsThan(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.LessOrEqualsThan);
     }
     
     @MethodDoc(
@@ -1460,12 +1459,12 @@ public class Where {
             )
         }
     )
-    public Where different(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.Different);
+    public DBFormWhere different(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.Different);
     }
 
-    public Where inRaw(Object value) {
-        return this.addConditionalOperator(value, RelationalOperatorType.InRaw);
+    public DBFormWhere inRaw(Object value) {
+        return this.addConditionalOperator(value, DBFormRelationalOperatorType.InRaw);
     }
 
 }

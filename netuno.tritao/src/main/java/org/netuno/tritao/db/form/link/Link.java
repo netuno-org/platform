@@ -1,7 +1,7 @@
 package org.netuno.tritao.db.form.link;
 
 import org.netuno.tritao.db.form.join.JoinType;
-import org.netuno.tritao.db.form.where.Where;
+import org.netuno.tritao.db.form.where.DBFormWhere;
 
 import org.netuno.library.doc.LanguageDoc;
 import org.netuno.library.doc.LibraryDoc;
@@ -32,7 +32,7 @@ public class Link {
     private String alias;
     private RelationshipLink relationLink;
     private JoinType joinType = JoinType.INNER_JOIN;
-    private List<Where> where = new ArrayList<>();
+    private List<DBFormWhere> where = new ArrayList<>();
 
     public Link(String form, RelationshipLink relationLink) {
         this.form = form;
@@ -43,7 +43,7 @@ public class Link {
         this.relationLink = relationLink;
     }
 
-    public Link(RelationshipLink relationLink, Where where) {
+    public Link(RelationshipLink relationLink, DBFormWhere where) {
         this.relationLink = relationLink;
         this.where.add(where);
     }
@@ -224,7 +224,7 @@ public class Link {
             )
         }
     )
-    public List<Where> getWhere() {
+    public List<DBFormWhere> getWhere() {
         return where;
     }
 
@@ -265,7 +265,7 @@ public class Link {
             )
         }
     )
-    public Link setWhere(List<Where> where) {
+    public Link setWhere(List<DBFormWhere> where) {
         this.where = where;
         return this;
     }
@@ -337,7 +337,7 @@ public class Link {
         return this;
     }
 
-    public Link where(Where where) {
+    public Link where(DBFormWhere where) {
         if (where.isValid()) {
             where.setTable(
                 this.relationLink.getAlias() != null && !this.relationLink.getAlias().isBlank() && !this.relationLink.getAlias().isEmpty()
@@ -349,7 +349,7 @@ public class Link {
         return this;
     }
 
-    public Link whereIf(boolean condition, Where where) {
+    public Link whereIf(boolean condition, DBFormWhere where) {
         if (condition) {
             where.setTable(
                     this.relationLink.getAlias() != null && !this.relationLink.getAlias().isBlank() && !this.relationLink.getAlias().isEmpty()

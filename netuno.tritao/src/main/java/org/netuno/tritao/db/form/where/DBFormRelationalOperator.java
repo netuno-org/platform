@@ -18,22 +18,22 @@ import org.netuno.library.doc.ReturnTranslationDoc;
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "RelationalOperator",
+            title = "DBFormRelationalOperator",
             introduction = "Definição da configuração da relação do objeto Conditional.",
             howToUse = {}
     )
 })
-public class RelationalOperator {
-    private RelationalOperatorType operatorType;
+public class DBFormRelationalOperator {
+    private DBFormRelationalOperatorType operatorType;
     private Object value;
     private Values inValues;
 
-    public RelationalOperator(RelationalOperatorType operatorType, Object value) {
+    public DBFormRelationalOperator(DBFormRelationalOperatorType operatorType, Object value) {
         this.operatorType = operatorType;
         this.value = value;
     }
 
-    public RelationalOperator(RelationalOperatorType operatorType, Values inValues) {
+    public DBFormRelationalOperator(DBFormRelationalOperatorType operatorType, Values inValues) {
         this.operatorType = operatorType;
         this.inValues = inValues;
     }
@@ -63,7 +63,7 @@ public class RelationalOperator {
             )
         }
     )
-    public RelationalOperatorType getOperatorType() {
+    public DBFormRelationalOperatorType getOperatorType() {
         return operatorType;
     }
 
@@ -104,7 +104,7 @@ public class RelationalOperator {
             )
         }
     )
-    public RelationalOperator setOperatorType(RelationalOperatorType operatorType) {
+    public DBFormRelationalOperator setOperatorType(DBFormRelationalOperatorType operatorType) {
         this.operatorType = operatorType;
         return this;
     }
@@ -176,7 +176,7 @@ public class RelationalOperator {
             )
         }
     )
-    public RelationalOperator setValue(Object value) {
+    public DBFormRelationalOperator setValue(Object value) {
         this.value = value;
         return this;
     }
@@ -247,7 +247,7 @@ public class RelationalOperator {
             )
         }
     )
-    public RelationalOperator setInValues(Values inValues) {
+    public DBFormRelationalOperator setInValues(Values inValues) {
         this.inValues = inValues;
         return this;
     }

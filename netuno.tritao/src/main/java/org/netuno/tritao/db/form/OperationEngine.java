@@ -11,9 +11,9 @@ import org.netuno.tritao.db.form.join.RelationshipType;
 import org.netuno.tritao.db.form.suboperation.Suboperation;
 import org.netuno.tritao.db.manager.Data;
 import org.netuno.tritao.db.form.pagination.Page;
-import org.netuno.tritao.db.form.where.ConditionalOperator;
-import org.netuno.tritao.db.form.where.RelationalOperator;
-import org.netuno.tritao.db.form.where.Where;
+import org.netuno.tritao.db.form.where.DBFormConditionalOperator;
+import org.netuno.tritao.db.form.where.DBFormRelationalOperator;
+import org.netuno.tritao.db.form.where.DBFormWhere;
 import org.netuno.tritao.hili.Hili;
 import org.netuno.tritao.resource.util.ResourceException;
 
@@ -45,9 +45,9 @@ public class OperationEngine extends Data {
         StringBuilder joinSQL = new StringBuilder();
         StringBuilder whereSQL = new StringBuilder();
         if (!query.getWhere().isEmpty()) {
-            for (Where queryWhere : query.getWhere()) {
+            for (DBFormWhere queryWhere : query.getWhere()) {
                 if (queryWhere != null && queryWhere.getConditions() != null && !queryWhere.getConditions().isEmpty()) {
-                    final ConditionalOperator firstConditional = queryWhere.getConditions().getFirst();
+                    final DBFormConditionalOperator firstConditional = queryWhere.getConditions().getFirst();
                     whereSQL.append(firstConditional.getOperator() != null ? "" : " AND")
                             .append(this.buildWhereSQL(queryWhere.setTable(query.getFormName())));
                 }
@@ -57,9 +57,9 @@ public class OperationEngine extends Data {
             final Join join = entryJoin.getValue();
             joinSQL.append("\t").append("\t").append(this.buildJoinSQL(join));
             if (!join.getWhere().isEmpty()) {
-                for (Where joinWhere : join.getWhere()) {
+                for (DBFormWhere joinWhere : join.getWhere()) {
                     if (joinWhere != null && joinWhere.getConditions() != null && !joinWhere.getConditions().isEmpty()) {
-                        final ConditionalOperator firstConditional = joinWhere.getConditions().getFirst();
+                        final DBFormConditionalOperator firstConditional = joinWhere.getConditions().getFirst();
                         whereSQL.append(firstConditional.getOperator() != null ? "" : " AND")
                                 .append(this.buildWhereSQL(joinWhere));
                     }
@@ -68,9 +68,9 @@ public class OperationEngine extends Data {
             for(Map.Entry<String, Join> entrySubJoin : join.getRelation().getSubRelations().entrySet()) {
                 final Join subJoin = entrySubJoin.getValue();
                 if (!subJoin.getWhere().isEmpty()) {
-                    for (Where subjoinWhere : subJoin.getWhere()) {
+                    for (DBFormWhere subjoinWhere : subJoin.getWhere()) {
                         if (subjoinWhere != null && subjoinWhere.getConditions() != null && !subjoinWhere.getConditions().isEmpty()) {
-                            final ConditionalOperator firstConditional = subjoinWhere.getConditions().getFirst();
+                            final DBFormConditionalOperator firstConditional = subjoinWhere.getConditions().getFirst();
                             whereSQL.append(firstConditional.getOperator() != null ? "" : " AND")
                                     .append(this.buildWhereSQL(subjoinWhere.setTable(query.getFormName())));
                         }
@@ -121,16 +121,16 @@ public class OperationEngine extends Data {
         return " " + relationSQL;
     }
 
-    public String buildWhereSQL(Where where) {
+    public String buildWhereSQL(DBFormWhere where) {
         StringBuilder whereSQL = new StringBuilder();
         final String table = where.getTable();
-        for (ConditionalOperator conditionalOperator : where.getConditions()) {
+        for (DBFormConditionalOperator conditionalOperator : where.getConditions()) {
             whereSQL.append(buildCondition(conditionalOperator, table));
         }
         return whereSQL.toString();
     }
 
-    private String buildCondition(ConditionalOperator condition, String table) {
+    private String buildCondition(DBFormConditionalOperator condition, String table) {
         String conditionSQL = "";
         if (condition.hasSubCondition()) {
             conditionSQL += " " + condition.getOperator() + " (";
@@ -167,7 +167,7 @@ public class OperationEngine extends Data {
         };
     }
 
-    public String buildRelationOperatorSQL(RelationalOperator relationOperator, String table, String column) {
+    public String buildRelationOperatorSQL(DBFormRelationalOperator relationOperator, String table, String column) {
         return switch (relationOperator.getOperatorType()) {
             case Equals -> " " + table+"."+column + " = " + this.objectToValue(relationOperator.getValue());
             case NotEquals -> " " + table+"."+column + " != " + this.objectToValue(relationOperator.getValue());
@@ -294,7 +294,7 @@ public class OperationEngine extends Data {
                                 populate.getForm(),
                                 populate.getRelationship().getColumnLink(),
                                 RelationshipType.OneToMany
-                            ).where(new Where("id").equals(recordsId.get(i).getInt("id"))));
+                            ).where(new DBFormWhere("id").equals(recordsId.get(i).getInt("id"))));
                         final String operationPartQuerySQL = this.buildQuerySQL(subOperation).replaceAll("\t", "");
                         populateFromPartQuerySQL
                             .append(populate.getRelationship().getForm())
@@ -318,7 +318,7 @@ public class OperationEngine extends Data {
                                 populate.getForm(),
                                 populate.getRelationship().getColumnLink(),
                                 RelationshipType.ManyToOne
-                            ).where(new Where("id").equals(recordsId.get(i).getInt("id")))
+                            ).where(new DBFormWhere("id").equals(recordsId.get(i).getInt("id")))
                         );
                         final String operationPartQuerySQL = this.buildQuerySQL(subOperation).replaceAll("\t", "");
                         populateFromPartQuerySQL
@@ -343,7 +343,7 @@ public class OperationEngine extends Data {
                                 populate.getRelationship().getFormLink(),
                                 populate.getRelationship().getColumnLink(),
                                 RelationshipType.OneToMany
-                            ).where(new Where(populate.getRelationship().getColumnReference()).equals(recordsId.get(i).getInt("id")))
+                            ).where(new DBFormWhere(populate.getRelationship().getColumnReference()).equals(recordsId.get(i).getInt("id")))
                         );
                         final String operationPartQuerySQL = this.buildQuerySQL(subOperation).replaceAll("\t", "");
                         populateFromPartQuerySQL

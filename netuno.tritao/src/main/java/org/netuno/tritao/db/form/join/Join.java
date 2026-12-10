@@ -1,6 +1,6 @@
 package org.netuno.tritao.db.form.join;
 
-import org.netuno.tritao.db.form.where.Where;
+import org.netuno.tritao.db.form.where.DBFormWhere;
 
 import org.netuno.library.doc.LanguageDoc;
 import org.netuno.library.doc.LibraryDoc;
@@ -31,7 +31,7 @@ public class Join {
     private String alias;
     private JoinType joinType = JoinType.INNER_JOIN;
     private Relationship relation;
-    private List<Where> where = new ArrayList<>();
+    private List<DBFormWhere> where = new ArrayList<>();
 
     
     @MethodDoc(
@@ -281,7 +281,7 @@ public class Join {
             )
         }
     )
-    public List<Where> getWhere() {
+    public List<DBFormWhere> getWhere() {
         return where;
     }
 
@@ -322,7 +322,7 @@ public class Join {
             )
         }
     )
-    public Join setWhere(List<Where> where) {
+    public Join setWhere(List<DBFormWhere> where) {
         this.where = where;
         return this;
     }

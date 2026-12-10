@@ -1,6 +1,6 @@
 package org.netuno.tritao.db.form.join;
 
-import org.netuno.tritao.db.form.where.Where;
+import org.netuno.tritao.db.form.where.DBFormWhere;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -33,11 +33,11 @@ public class Relationship {
     private String column;
     private RelationshipType type = RelationshipType.ManyToOne;
     private Map<String, Join> subRelations = new HashMap<>();
-    private Where where;
+    private DBFormWhere where;
 
     public Relationship() {}
 
-    public Relationship(String tableName, String column, Where where, RelationshipType type) {
+    public Relationship(String tableName, String column, DBFormWhere where, RelationshipType type) {
         this.tableName = tableName;
         this.column = column;
         this.where = where;
@@ -377,7 +377,7 @@ public class Relationship {
             )
         }
     )
-    public Where getWhere() {
+    public DBFormWhere getWhere() {
         return where;
     }
 
@@ -418,7 +418,7 @@ public class Relationship {
             )
         }
     )
-    public Relationship setWhere(Where where) {
+    public Relationship setWhere(DBFormWhere where) {
         this.where = where;
         return this;
     }
@@ -570,7 +570,7 @@ public class Relationship {
         return this;
     }
 
-    public Relationship where(Where where) {
+    public Relationship where(DBFormWhere where) {
         if (where.isValid()) {
             where.setTable(this.getTableName());
             this.setWhere(where);
@@ -578,7 +578,7 @@ public class Relationship {
         return this;
     }
 
-    public Relationship whereIf(boolean condition, Where where) {
+    public Relationship whereIf(boolean condition, DBFormWhere where) {
         if (condition) {
             where.setTable(this.getTableName());
             this.setWhere(where);
