@@ -10,22 +10,22 @@ import org.netuno.library.doc.ParameterTranslationDoc;
 import org.netuno.library.doc.ReturnTranslationDoc;
 
 /**
- * Order - Object to config ordination preferences of the results
+ * DBFormOrder - Object to config ordination preferences of the results
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "Order",
+            title = "DBFormOrder",
             introduction = "Definição do objeto Order para ordenação de resultados usando o Query.",
             howToUse = {}
     )
 })
-public class Order {
+public class DBFormOrder {
     private String column;
     private String order;
 
-    public Order(String column, String order) {
+    public DBFormOrder(String column, String order) {
         this.column = column;
         this.order = order;
     }
@@ -96,7 +96,7 @@ public class Order {
             )
         }
     )
-    public Order setColumn(String column) {
+    public DBFormOrder setColumn(String column) {
         this.column = column;
         return this;
     }
@@ -167,7 +167,7 @@ public class Order {
             )
         }
     )
-    public Order setOrder(String order) {
+    public DBFormOrder setOrder(String order) {
         this.order = order;
         return this;
     }

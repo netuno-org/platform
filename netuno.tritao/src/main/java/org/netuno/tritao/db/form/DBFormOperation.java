@@ -23,25 +23,25 @@ import org.netuno.tritao.db.form.where.DBFormWhere;
 import java.util.*;
 
 /**
- * Operation - Object main for the all db form operations
+ * DBFormOperation - Object main for the all db form operations
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
 @LibraryDoc(translations = {
         @LibraryTranslationDoc(
                 language = LanguageDoc.PT,
-                title = "Operation",
+                title = "DBFormOperation",
                 introduction = "Definição da configuração do objeto Operation para operações em base de dados.",
                 howToUse = {}
         )
 })
-public class Operation {
+public class DBFormOperation {
     private String formName;
-    private List<Field> fieldsToGet = new ArrayList<>();
-    private List<Field> fieldsToSet = new ArrayList<>();
+    private List<DBFormField> fieldsToGet = new ArrayList<>();
+    private List<DBFormField> fieldsToSet = new ArrayList<>();
     private List<DBFormWhere> where = new ArrayList<>();
     private Map<String, DBFormJoin> join = new HashMap<>();
-    private Order order;
-    private Group group;
+    private DBFormOrder order;
+    private DBFormGroup group;
     private boolean distinct;
     private DBFormPagination pagination;
     private boolean debug = false;
@@ -51,14 +51,14 @@ public class Operation {
     private final LinkEngine linkEngine;
     private final SuboperationEngine suboperationEngine;
 
-    public Operation(String formName, OperationEngine operationalEngine, LinkEngine linkEngine, SuboperationEngine suboperationEngine) {
+    public DBFormOperation(String formName, OperationEngine operationalEngine, LinkEngine linkEngine, SuboperationEngine suboperationEngine) {
         this.formName = formName;
         this.operationalEngine = operationalEngine;
         this.linkEngine = linkEngine;
         this.suboperationEngine = suboperationEngine;
     }
 
-    public Operation(String formName, DBFormWhere where, OperationEngine operationalEngine, LinkEngine linkEngine, SuboperationEngine suboperationEngine) {
+    public DBFormOperation(String formName, DBFormWhere where, OperationEngine operationalEngine, LinkEngine linkEngine, SuboperationEngine suboperationEngine) {
         this.formName = formName;
         where.setTable(formName);
         this.where.add(where);
@@ -100,7 +100,7 @@ public class Operation {
         return suboperations;
     }
 
-    public Operation setSuboperations(List<Suboperation> suboperations) {
+    public DBFormOperation setSuboperations(List<Suboperation> suboperations) {
         this.suboperations = suboperations;
         return this;
     }
@@ -142,7 +142,7 @@ public class Operation {
             )
         }
     )
-    public Operation setFormName(String formName) {
+    public DBFormOperation setFormName(String formName) {
         this.formName = formName;
         return this;
     }
@@ -172,7 +172,7 @@ public class Operation {
             )
         }
     )
-    public List<Field> getFieldsToGet() {
+    public List<DBFormField> getFieldsToGet() {
         return fieldsToGet;
     }
 
@@ -214,22 +214,22 @@ public class Operation {
         }
     )
 
-    public Operation setFieldsToGet(List<Field> fieldsToGet) {
+    public DBFormOperation setFieldsToGet(List<DBFormField> fieldsToGet) {
         this.fieldsToGet = fieldsToGet;
         return this;
     }
 
-    public List<Field> getFieldsToSet() {
+    public List<DBFormField> getFieldsToSet() {
         return fieldsToSet;
     }
 
-    public Operation setFieldsToSet(List<Field> fieldsToSet) {
+    public DBFormOperation setFieldsToSet(List<DBFormField> fieldsToSet) {
         this.fieldsToSet = fieldsToSet;
         return this;
     }
 
-    public Operation set(String column, Object value) {
-        this.fieldsToSet.add(new Field(column, value));
+    public DBFormOperation set(String column, Object value) {
+        this.fieldsToSet.add(new DBFormField(column, value));
         return this;
     }
 
@@ -299,7 +299,7 @@ public class Operation {
             )
         }
     )
-    public Operation setWhere(List<DBFormWhere> where) {
+    public DBFormOperation setWhere(List<DBFormWhere> where) {
         this.where = where;
         return this;
     }
@@ -370,7 +370,7 @@ public class Operation {
             )
         }
     )
-    public Operation setJoin(Map<String, DBFormJoin> join) {
+    public DBFormOperation setJoin(Map<String, DBFormJoin> join) {
         this.join = join;
         return this;
     }
@@ -400,7 +400,7 @@ public class Operation {
             )
         }
     )
-    public Order getOrder() {
+    public DBFormOrder getOrder() {
         return order;
     }
 
@@ -441,7 +441,7 @@ public class Operation {
             )
         }
     )
-    public Operation setOrder(Order order) {
+    public DBFormOperation setOrder(DBFormOrder order) {
         this.order = order;
         return this;
     }
@@ -471,7 +471,7 @@ public class Operation {
             )
         }
     )
-    public Group getGroup() {
+    public DBFormGroup getGroup() {
         return group;
     }
 
@@ -512,7 +512,7 @@ public class Operation {
             )
         }
     )
-    public Operation setGroup(Group group) {
+    public DBFormOperation setGroup(DBFormGroup group) {
         this.group = group;
         return this;
     }
@@ -583,7 +583,7 @@ public class Operation {
             )
         }
     )
-    public Operation setDistinct(boolean distinct) {
+    public DBFormOperation setDistinct(boolean distinct) {
         this.distinct = distinct;
         return this;
     }
@@ -654,7 +654,7 @@ public class Operation {
             )
         }
     )
-    public Operation setPagination(DBFormPagination pagination) {
+    public DBFormOperation setPagination(DBFormPagination pagination) {
         this.pagination = pagination;
         return this;
     }
@@ -726,7 +726,7 @@ public class Operation {
             )
         }
     )
-    public Operation setDebug(boolean debug) {
+    public DBFormOperation setDebug(boolean debug) {
         this.debug = debug;
         return this;
     }
@@ -768,7 +768,7 @@ public class Operation {
             )
         }
     )
-    public Operation debug(boolean enabled) {
+    public DBFormOperation debug(boolean enabled) {
         this.debug = enabled;
         return this;
     }
@@ -777,7 +777,7 @@ public class Operation {
         return limit;
     }
 
-    public Operation setLimit(int limit) {
+    public DBFormOperation setLimit(int limit) {
         this.limit = limit > 1000 ? 1000 : limit;
         return this;
     }
@@ -819,7 +819,7 @@ public class Operation {
             )
         }
     )
-    public Operation limit(int limit) {
+    public DBFormOperation limit(int limit) {
         return setLimit(limit);
     }
 
@@ -860,7 +860,7 @@ public class Operation {
             )
         }
     )
-    public Operation join(DBFormRelationship relation) {
+    public DBFormOperation join(DBFormRelationship relation) {
         DBFormJoin newJoin = new DBFormJoin();
         newJoin.setTable(this.formName);
         newJoin.setRelation(relation);
@@ -908,7 +908,7 @@ public class Operation {
             )
         }
     )
-    public Operation leftJoin(DBFormRelationship relation) {
+    public DBFormOperation leftJoin(DBFormRelationship relation) {
         DBFormJoin newJoin = new DBFormJoin();
         newJoin.setJoinType(JoinType.LEFT_JOIN);
         newJoin.setTable(this.formName);
@@ -957,7 +957,7 @@ public class Operation {
             )
         }
     )
-    public Operation rightJoin(DBFormRelationship relation) {
+    public DBFormOperation rightJoin(DBFormRelationship relation) {
         DBFormJoin newJoin = new DBFormJoin();
         newJoin.setJoinType(JoinType.RIGHT_JOIN);
         newJoin.setTable(this.formName);
@@ -1006,7 +1006,7 @@ public class Operation {
             )
         }
     )
-    public Operation link(String formLink) {
+    public DBFormOperation link(String formLink) {
         DBFormLink link = new DBFormLink(this.formName, new DBFormRelationshipLink(formLink));
         this.join.put(formLink, linkEngine.buildJoin(link));
         return this;
@@ -1060,7 +1060,7 @@ public class Operation {
             )
         }
     )
-    public Operation link(String formLink, DBFormWhere where) {
+    public DBFormOperation link(String formLink, DBFormWhere where) {
         DBFormLink link = new DBFormLink(this.formName, new DBFormRelationshipLink(formLink));
         DBFormJoin join = linkEngine.buildJoin(link);
         join.getWhere().add(where.setTable(formLink));
@@ -1116,7 +1116,7 @@ public class Operation {
             )
         }
     )
-    public Operation link(String formLink, DBFormLink relationLink) {
+    public DBFormOperation link(String formLink, DBFormLink relationLink) {
         relationLink.setForm(formLink);
         DBFormLink link = new DBFormLink(this.formName, new DBFormRelationshipLink(formLink, relationLink));
         this.join.put(formLink, linkEngine.buildJoin(link));
@@ -1182,7 +1182,7 @@ public class Operation {
             )
         }
     )
-    public Operation link(String formLink, DBFormWhere where, DBFormLink relationLink) {
+    public DBFormOperation link(String formLink, DBFormWhere where, DBFormLink relationLink) {
         relationLink.setForm(formLink);
         DBFormLink link = new DBFormLink(this.formName, new DBFormRelationshipLink(formLink, relationLink));
         DBFormJoin join = linkEngine.buildJoin(link);
@@ -1191,7 +1191,7 @@ public class Operation {
         return this;
     }
 
-    public Operation link(DBFormLink link) {
+    public DBFormOperation link(DBFormLink link) {
         link.setForm(this.formName);
         this.join.put(link.getRelationLink().getFormLink(), linkEngine.buildJoin(link));
         return this;
@@ -1234,8 +1234,8 @@ public class Operation {
             )
         }
     )
-    public Operation get(String column) {
-        this.fieldsToGet.add(new Field(column));
+    public DBFormOperation get(String column) {
+        this.fieldsToGet.add(new DBFormField(column));
         return this;
     }
 
@@ -1287,8 +1287,8 @@ public class Operation {
             )
         }
     )
-    public Operation get(String column, String alias) {
-        this.fieldsToGet.add(new Field(column, alias));
+    public DBFormOperation get(String column, String alias) {
+        this.fieldsToGet.add(new DBFormField(column, alias));
         return this;
     }
 
@@ -1340,8 +1340,8 @@ public class Operation {
             )
         }
     )
-    public Operation order(String column, String order) {
-        this.order = new Order(column, order);
+    public DBFormOperation order(String column, String order) {
+        this.order = new DBFormOrder(column, order);
         return this;
     }
 
@@ -1382,8 +1382,8 @@ public class Operation {
             )
         }
     )
-    public Operation group(String column) {
-        this.group = new Group(List.of(column));
+    public DBFormOperation group(String column) {
+        this.group = new DBFormGroup(List.of(column));
         return this;
     }
 
@@ -1424,12 +1424,12 @@ public class Operation {
             )
         }
     )
-    public Operation group(String ...columns) {
-        this.group = new Group(Arrays.stream(columns).toList());
+    public DBFormOperation group(String ...columns) {
+        this.group = new DBFormGroup(Arrays.stream(columns).toList());
         return this;
     }
 
-    public Operation distinct(boolean distinct) {
+    public DBFormOperation distinct(boolean distinct) {
         this.distinct = distinct;
         return this;
     }
@@ -1624,7 +1624,7 @@ public class Operation {
             )
         }
     )
-    public Operation where(DBFormWhere where) {
+    public DBFormOperation where(DBFormWhere where) {
         if (where.isValid()) {
             where.setTable(this.formName);
             this.where.add(where);
@@ -1680,7 +1680,7 @@ public class Operation {
             )
         }
     )
-    public Operation whereIf(boolean condition, DBFormWhere where) {
+    public DBFormOperation whereIf(boolean condition, DBFormWhere where) {
         if (condition) {
             where.setTable(this.formName);
             this.where.add(where);
@@ -1688,12 +1688,12 @@ public class Operation {
         return this;
     }
 
-    public Operation form(Operation suboperation) {
+    public DBFormOperation form(DBFormOperation suboperation) {
         this.suboperations.add(this.suboperationEngine.buildSuboperation(this.getFormName(), suboperation));
         return this;
     }
 
-    public Operation form(Operation formToLink, String alias) {
+    public DBFormOperation form(DBFormOperation formToLink, String alias) {
         this.suboperations.add(
                 this.suboperationEngine.buildSuboperation(this.getFormName(), formToLink)
                         .setAlias(alias)

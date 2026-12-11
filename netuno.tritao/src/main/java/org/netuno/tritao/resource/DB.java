@@ -25,7 +25,7 @@ import org.netuno.psamata.PsamataException;
 import org.netuno.psamata.Values;
 import org.netuno.tritao.config.Config;
 import org.netuno.tritao.db.DBExecutor;
-import org.netuno.tritao.db.form.Operation;
+import org.netuno.tritao.db.form.DBFormOperation;
 import org.netuno.tritao.db.form.OperationEngine;
 import org.netuno.tritao.db.form.join.DBFormRelationship;
 import org.netuno.tritao.db.form.join.RelationshipType;
@@ -4790,12 +4790,12 @@ public class DB extends ResourceBase {
             )
         }
     )
-    public Operation form(String formName) {
-        return new Operation(formName, operationEngine, linkEngine, populateEngine);
+    public DBFormOperation form(String formName) {
+        return new DBFormOperation(formName, operationEngine, linkEngine, populateEngine);
     }
 
-    public Operation form(String formName, DBFormWhere where) {
-        return new Operation(formName, where, operationEngine, linkEngine, populateEngine);
+    public DBFormOperation form(String formName, DBFormWhere where) {
+        return new DBFormOperation(formName, where, operationEngine, linkEngine, populateEngine);
     }
 
     @MethodDoc(

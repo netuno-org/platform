@@ -41,7 +41,7 @@ public class OperationEngine extends Data {
 
     private static final DateTimeFormatter MSSQL_DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS");
 
-    public String buildQuerySQL(Operation query) {
+    public String buildQuerySQL(DBFormOperation query) {
         StringBuilder joinSQL = new StringBuilder();
         StringBuilder whereSQL = new StringBuilder();
         if (!query.getWhere().isEmpty()) {
@@ -224,7 +224,7 @@ public class OperationEngine extends Data {
         return "LOWER(" + table + "." + column + ")";
     }
 
-    public String buildSelectSQL(Operation query) {
+    public String buildSelectSQL(DBFormOperation query) {
         String select = "SELECT \n\t" + this.escape(query.getFormName()) +".*" + " \nFROM ";
         List <String> fields = query.getFieldsToGet().stream().map(field ->
                 field.getAlias() != null ? this.escape(field.getColumn()) + " AS " + this.escape(field.getAlias()) : this.escape(field.getColumn())
@@ -241,7 +241,7 @@ public class OperationEngine extends Data {
         return select;
     }
 
-    public String buildBottomSQL(Operation query) {
+    public String buildBottomSQL(DBFormOperation query) {
         StringBuilder bottomSQL = new StringBuilder();
         if (query.getGroup() != null) {
             bottomSQL.append("\nGROUP BY ").append(query.getGroup().getColumns().stream().map(this::escape).collect(Collectors.joining(", ")));
@@ -272,9 +272,9 @@ public class OperationEngine extends Data {
         return "\nLIMIT " + limit + (offset != null ? " OFFSET " + offset : "");
     }
 
-    public List<Values> execSuboperations(Operation query, List<Values> items) {
+    public List<Values> execSuboperations(DBFormOperation query, List<Values> items) {
         StringBuilder mainSQl = new StringBuilder();
-        query.setFieldsToGet(List.of(new Field(query.getFormName() + ".id")));
+        query.setFieldsToGet(List.of(new DBFormField(query.getFormName() + ".id")));
         mainSQl.append(this.buildSelectSQL(query)).append(query.getFormName())
                 .append(this.buildQuerySQL(query))
                 .append(this.buildBottomSQL(query));
@@ -367,7 +367,7 @@ public class OperationEngine extends Data {
         return items;
     }
 
-    public List<Values> all(Operation query) {
+    public List<Values> all(DBFormOperation query) {
         String select = this.buildSelectSQL(query);
         String selectCommandSQL = select + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (query.getGroup() != null) {
@@ -387,7 +387,7 @@ public class OperationEngine extends Data {
         return !query.getSuboperations().isEmpty() ? this.execSuboperations(query, items) : items;
     }
 
-    public Values first(Operation query) {
+    public Values first(DBFormOperation query) {
         String select = this.buildSelectSQL(query);
         String selectCommandSQL = select + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (query.getGroup() != null) {
@@ -407,7 +407,7 @@ public class OperationEngine extends Data {
         return !query.getSuboperations().isEmpty() ? this.execSuboperations(query, items).getFirst() : items.getFirst();
     }
 
-    public long count(Operation query) {
+    public long count(DBFormOperation query) {
         final var pagination = query.getPagination();
         String select = "SELECT COUNT("+this.escape(query.getFormName())+".id"+") AS total \nFROM ";
         if (pagination != null && pagination.getDistinct() != null && !pagination.getDistinct().isBlank()) {
@@ -427,7 +427,7 @@ public class OperationEngine extends Data {
         return !dbTotal.isEmpty() ? dbTotal.getFirst().getLong("total") : 0;
     }
 
-    public DBFormPage page(Operation query) {
+    public DBFormPage page(DBFormOperation query) {
         String select = this.buildSelectSQL(query);
         String selectCommandSQL = select + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (query.getGroup() != null) {
@@ -446,7 +446,7 @@ public class OperationEngine extends Data {
         return new DBFormPage(finalItems.isEmpty() ? Collections.EMPTY_LIST : finalItems , total, query.getPagination());
     }
 
-    public List<Values> getRecordIDs(Operation query) {
+    public List<Values> getRecordIDs(DBFormOperation query) {
         String selectIdsCommandSQL = "SELECT " + this.escape(query.getFormName()) + ".id FROM " + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (query.getOrder() != null) {
             selectIdsCommandSQL += "\nORDER BY " + query.getOrder().getColumn() + " " + query.getOrder().getOrder();
@@ -457,7 +457,7 @@ public class OperationEngine extends Data {
         return recordIDs;
     }
 
-    public Values deleteAll(Operation query) {
+    public Values deleteAll(DBFormOperation query) {
         List<Values> recordIDs = getRecordIDs(query);
         int numberOfAffectedRecords = 0;
         List<String> undeletedRecords = new ArrayList<>();
@@ -479,7 +479,7 @@ public class OperationEngine extends Data {
         return Values.newMap().set(query.getFormName(), numberOfAffectedRecords);
     }
 
-    public Values cascadeDelete(Values deleteLinks, Operation query) {
+    public Values cascadeDelete(Values deleteLinks, DBFormOperation query) {
         List<Values> recordIDs = getRecordIDs(query);
         Values affectedForms = new Values();
         Values undeletedRecords = new Values();
@@ -519,7 +519,7 @@ public class OperationEngine extends Data {
         return affectedForms;
     }
 
-    public int updateFirst(Values data, Operation query) {
+    public int updateFirst(Values data, DBFormOperation query) {
         if (data == null) {
             throw new UnsupportedOperationException("No values in update method");
         }
@@ -535,7 +535,7 @@ public class OperationEngine extends Data {
         }
     }
 
-    public Values updateAll(Values data, Operation query) {
+    public Values updateAll(Values data, DBFormOperation query) {
         if (data == null) {
             throw new UnsupportedOperationException("No values in update method");
         }
@@ -598,7 +598,7 @@ public class OperationEngine extends Data {
         return null;
     }
 
-    public Values updateCascade(Values data, Values updateLinks, Operation query) {
+    public Values updateCascade(Values data, Values updateLinks, DBFormOperation query) {
         Values affectedValues = new Values();
         String recordID = this.getRecordIDs(query.setLimit(1)).getFirst().getString("id");
         DataItem result = getBuilder().update(query.getFormName(), recordID, validDataValues(data));
@@ -641,7 +641,7 @@ public class OperationEngine extends Data {
         return affectedValues;
     }
 
-    public Values insert(Values data, Operation query) {
+    public Values insert(Values data, DBFormOperation query) {
         if (data == null || data.isEmpty()) {
             throw new ResourceException("Data values cannot be null or empty");
         }
@@ -650,7 +650,7 @@ public class OperationEngine extends Data {
         return new Values().set("id", dataItem.getId());
     }
 
-    public Values insertAndReturn(Values data, Operation query) {
+    public Values insertAndReturn(Values data, DBFormOperation query) {
         if (data == null || data.isEmpty()) {
             throw new ResourceException("Data values cannot be null or empty");
         }
@@ -664,7 +664,7 @@ public class OperationEngine extends Data {
         return getExecutor().queryFirst(selectSQL.toString());
     }
 
-    public Values cascadeInsert(Values insertLinks, Values data, Operation query) {
+    public Values cascadeInsert(Values insertLinks, Values data, DBFormOperation query) {
         var newRecords = new Values();
         DataItem formMainDataItem = getBuilder().insert(query.getFormName(), validDataValues(data));
         checkDataItemErrors(formMainDataItem, "insert");

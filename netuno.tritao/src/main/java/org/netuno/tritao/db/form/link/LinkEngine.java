@@ -4,7 +4,7 @@ import org.json.JSONObject;
 import org.netuno.proteu.Proteu;
 import org.netuno.psamata.Values;
 import org.netuno.psamata.io.File;
-import org.netuno.tritao.db.form.Field;
+import org.netuno.tritao.db.form.DBFormField;
 import org.netuno.tritao.hili.Hili;
 import org.netuno.tritao.db.form.join.DBFormJoin;
 import org.netuno.tritao.db.form.join.DBFormRelationship;
@@ -218,9 +218,9 @@ public class LinkEngine extends TableBuilderResourceBase {
         return value.split(":")[0];
     }
 
-    public Values fieldToValues(List<Field> fields) {
+    public Values fieldToValues(List<DBFormField> fields) {
         var values = new Values();
-        for (Field field : fields) {
+        for (DBFormField field : fields) {
             final Object value = field.getValue();
             switch (value) {
                 case String stringValue -> {

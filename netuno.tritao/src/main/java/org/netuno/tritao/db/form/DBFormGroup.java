@@ -12,21 +12,21 @@ import org.netuno.library.doc.ReturnTranslationDoc;
 import java.util.List;
 
 /**
- * Group - Object to config group preferences of the results
+ * DBFormGroup - Object to config group preferences of the results
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "Group",
+            title = "DBFormGroup",
             introduction = "Definição do objeto Group para agrupamento de resultados com Query.",
             howToUse = {}
     )
 })
-public class Group {
+public class DBFormGroup {
     private List<String> columns;
 
-    public Group(List<String> columns) {
+    public DBFormGroup(List<String> columns) {
         this.columns = columns;
     }
 
@@ -96,7 +96,7 @@ public class Group {
             )
         }
     )
-    public Group setColumns(List<String> columns) {
+    public DBFormGroup setColumns(List<String> columns) {
         this.columns = columns;
         return this;
     }
