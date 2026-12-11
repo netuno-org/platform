@@ -77,7 +77,7 @@ public class DBFormOrder {
                 @ParameterTranslationDoc(
                     language = LanguageDoc.PT,
                     description = "Nome da coluna.",
-                    name = "coluna"
+                    name = "column"
                 ),
                 @ParameterTranslationDoc(
                     language = LanguageDoc.EN,
@@ -148,7 +148,7 @@ public class DBFormOrder {
                 @ParameterTranslationDoc(
                     language = LanguageDoc.PT,
                     description = "Direção da ordenação.",
-                    name = "ordenacao"
+                    name = "order"
                 ),
                 @ParameterTranslationDoc(
                     language = LanguageDoc.EN,
