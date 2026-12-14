@@ -16,30 +16,30 @@ import org.netuno.library.doc.ReturnTranslationDoc;
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "ConditionalOperator",
+            title = "DBFormConditionalOperator",
             introduction = "Definição da configuração do objeto Condition para construção de condições com o objeto Where",
             howToUse = {}
     )
 })
-public class ConditionalOperator {
+public class DBFormConditionalOperator {
 
     private String column;
-    private ConditionalOperatorType operator;
-    private RelationalOperator relationOperator;
-    private Where subCondition;
+    private DBFormConditionalOperatorType operator;
+    private DBFormRelationalOperator relationOperator;
+    private DBFormWhere subCondition;
 
-    public ConditionalOperator(String column, ConditionalOperatorType operator, RelationalOperator relationOperator) {
+    public DBFormConditionalOperator(String column, DBFormConditionalOperatorType operator, DBFormRelationalOperator relationOperator) {
         this.column = column;
         this.relationOperator = relationOperator;
         this.operator = operator;
     }
 
-    public ConditionalOperator(String column, RelationalOperator relationOperator) {
+    public DBFormConditionalOperator(String column, DBFormRelationalOperator relationOperator) {
         this.column = column;
         this.relationOperator = relationOperator;
     }
 
-    public ConditionalOperator(Where where, ConditionalOperatorType operator) {
+    public DBFormConditionalOperator(DBFormWhere where, DBFormConditionalOperatorType operator) {
         this.operator = operator;
         this.subCondition = where;
     }
@@ -110,7 +110,7 @@ public class ConditionalOperator {
             )
         }
     )
-    public ConditionalOperator setColumn(String column) {
+    public DBFormConditionalOperator setColumn(String column) {
         this.column = column;
         return this;
     }
@@ -140,7 +140,7 @@ public class ConditionalOperator {
             )
         }
     )
-    public ConditionalOperatorType getOperator() {
+    public DBFormConditionalOperatorType getOperator() {
         return operator;
     }
 
@@ -181,7 +181,7 @@ public class ConditionalOperator {
             )
         }
     )
-    public ConditionalOperator setOperator(ConditionalOperatorType operator) {
+    public DBFormConditionalOperator setOperator(DBFormConditionalOperatorType operator) {
         this.operator = operator;
         return this;
     }
@@ -211,7 +211,7 @@ public class ConditionalOperator {
             )
         }
     )
-    public RelationalOperator getRelationOperator() {
+    public DBFormRelationalOperator getRelationOperator() {
         return relationOperator;
     }
 
@@ -252,7 +252,7 @@ public class ConditionalOperator {
             )
         }
     )
-    public ConditionalOperator setRelationOperator(RelationalOperator relationOperator) {
+    public DBFormConditionalOperator setRelationOperator(DBFormRelationalOperator relationOperator) {
         this.relationOperator = relationOperator;
         return this;
     }
@@ -282,7 +282,7 @@ public class ConditionalOperator {
             )
         }
     )
-    public Where getSubCondition() {
+    public DBFormWhere getSubCondition() {
         return subCondition;
     }
 
@@ -323,7 +323,7 @@ public class ConditionalOperator {
             )
         }
     )
-    public ConditionalOperator setSubCondition(Where subCondition) {
+    public DBFormConditionalOperator setSubCondition(DBFormWhere subCondition) {
         this.subCondition = subCondition;
         return this;
     }

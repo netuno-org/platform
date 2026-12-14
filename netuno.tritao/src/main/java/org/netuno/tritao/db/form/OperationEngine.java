@@ -5,15 +5,15 @@ import org.netuno.proteu.Proteu;
 import org.netuno.psamata.DB;
 import org.netuno.psamata.Values;
 import org.netuno.tritao.db.DataItem;
-import org.netuno.tritao.db.form.join.Join;
-import org.netuno.tritao.db.form.join.Relationship;
+import org.netuno.tritao.db.form.join.DBFormJoin;
+import org.netuno.tritao.db.form.join.DBFormRelationship;
 import org.netuno.tritao.db.form.join.RelationshipType;
 import org.netuno.tritao.db.form.suboperation.Suboperation;
 import org.netuno.tritao.db.manager.Data;
-import org.netuno.tritao.db.form.pagination.Page;
-import org.netuno.tritao.db.form.where.ConditionalOperator;
-import org.netuno.tritao.db.form.where.RelationalOperator;
-import org.netuno.tritao.db.form.where.Where;
+import org.netuno.tritao.db.form.pagination.DBFormPage;
+import org.netuno.tritao.db.form.where.DBFormConditionalOperator;
+import org.netuno.tritao.db.form.where.DBFormRelationalOperator;
+import org.netuno.tritao.db.form.where.DBFormWhere;
 import org.netuno.tritao.hili.Hili;
 import org.netuno.tritao.resource.util.ResourceException;
 
@@ -41,36 +41,36 @@ public class OperationEngine extends Data {
 
     private static final DateTimeFormatter MSSQL_DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS");
 
-    public String buildQuerySQL(Operation query) {
+    public String buildQuerySQL(DBFormOperation query) {
         StringBuilder joinSQL = new StringBuilder();
         StringBuilder whereSQL = new StringBuilder();
         if (!query.getWhere().isEmpty()) {
-            for (Where queryWhere : query.getWhere()) {
+            for (DBFormWhere queryWhere : query.getWhere()) {
                 if (queryWhere != null && queryWhere.getConditions() != null && !queryWhere.getConditions().isEmpty()) {
-                    final ConditionalOperator firstConditional = queryWhere.getConditions().getFirst();
+                    final DBFormConditionalOperator firstConditional = queryWhere.getConditions().getFirst();
                     whereSQL.append(firstConditional.getOperator() != null ? "" : " AND")
                             .append(this.buildWhereSQL(queryWhere.setTable(query.getFormName())));
                 }
             }
         }
-        for(Map.Entry<String, Join> entryJoin : query.getJoin().entrySet()) {
-            final Join join = entryJoin.getValue();
+        for(Map.Entry<String, DBFormJoin> entryJoin : query.getJoin().entrySet()) {
+            final DBFormJoin join = entryJoin.getValue();
             joinSQL.append("\t").append("\t").append(this.buildJoinSQL(join));
             if (!join.getWhere().isEmpty()) {
-                for (Where joinWhere : join.getWhere()) {
+                for (DBFormWhere joinWhere : join.getWhere()) {
                     if (joinWhere != null && joinWhere.getConditions() != null && !joinWhere.getConditions().isEmpty()) {
-                        final ConditionalOperator firstConditional = joinWhere.getConditions().getFirst();
+                        final DBFormConditionalOperator firstConditional = joinWhere.getConditions().getFirst();
                         whereSQL.append(firstConditional.getOperator() != null ? "" : " AND")
                                 .append(this.buildWhereSQL(joinWhere));
                     }
                 }
             }
-            for(Map.Entry<String, Join> entrySubJoin : join.getRelation().getSubRelations().entrySet()) {
-                final Join subJoin = entrySubJoin.getValue();
+            for(Map.Entry<String, DBFormJoin> entrySubJoin : join.getRelation().getSubRelations().entrySet()) {
+                final DBFormJoin subJoin = entrySubJoin.getValue();
                 if (!subJoin.getWhere().isEmpty()) {
-                    for (Where subjoinWhere : subJoin.getWhere()) {
+                    for (DBFormWhere subjoinWhere : subJoin.getWhere()) {
                         if (subjoinWhere != null && subjoinWhere.getConditions() != null && !subjoinWhere.getConditions().isEmpty()) {
-                            final ConditionalOperator firstConditional = subjoinWhere.getConditions().getFirst();
+                            final DBFormConditionalOperator firstConditional = subjoinWhere.getConditions().getFirst();
                             whereSQL.append(firstConditional.getOperator() != null ? "" : " AND")
                                     .append(this.buildWhereSQL(subjoinWhere.setTable(query.getFormName())));
                         }
@@ -90,13 +90,13 @@ public class OperationEngine extends Data {
         return joinSQL + (finalWhereSQL.trim().isEmpty() ? "" : "\nWHERE" + finalWhereSQL);
     }
 
-    public String buildJoinSQL(Join join) {
+    public String buildJoinSQL(DBFormJoin join) {
         String joinSQL = switch (join.getJoinType()) {
             case INNER_JOIN -> "INNER JOIN";
             case LEFT_JOIN -> "LEFT JOIN";
             case RIGHT_JOIN -> "RIGHT JOIN";
         };
-        final Relationship relation = join.getRelation();
+        final DBFormRelationship relation = join.getRelation();
         joinSQL += this.buildRelation(
                 relation,
                 join.getAlias() != null && !join.getAlias().isEmpty() && !join.getAlias().isBlank()
@@ -106,7 +106,7 @@ public class OperationEngine extends Data {
         return "\n\t" + joinSQL;
     }
 
-    public String buildRelation(Relationship relation, String table) {
+    public String buildRelation(DBFormRelationship relation, String table) {
         String relationSQL = "";
         relationSQL = (relation.getAlias() != null ? this.escape(relation.getTableName()) + " " + this.escape(relation.getAlias()) : this.escape(relation.getTableName())) + " ON ";
         String finalRelationName = relation.getAlias() != null && !relation.getAlias().isEmpty() && !relation.getAlias().isBlank() ? this.escape(relation.getAlias()) : this.escape(relation.getTableName());
@@ -114,23 +114,23 @@ public class OperationEngine extends Data {
             case ManyToOne -> relationSQL += this.escape(table)+"."+this.escape(relation.getColumn()) + " = " + finalRelationName+"."+this.escape("id");
             case OneToMany -> relationSQL += finalRelationName+"."+this.escape(relation.getColumn()) + " = " + this.escape(table)+"."+this.escape("id");
         }
-        for(Map.Entry<String, Join> subRelationEntry : relation.getSubRelations().entrySet()) {
-            Join join = subRelationEntry.getValue();
+        for(Map.Entry<String, DBFormJoin> subRelationEntry : relation.getSubRelations().entrySet()) {
+            DBFormJoin join = subRelationEntry.getValue();
             relationSQL += this.buildJoinSQL(join);
         }
         return " " + relationSQL;
     }
 
-    public String buildWhereSQL(Where where) {
+    public String buildWhereSQL(DBFormWhere where) {
         StringBuilder whereSQL = new StringBuilder();
         final String table = where.getTable();
-        for (ConditionalOperator conditionalOperator : where.getConditions()) {
+        for (DBFormConditionalOperator conditionalOperator : where.getConditions()) {
             whereSQL.append(buildCondition(conditionalOperator, table));
         }
         return whereSQL.toString();
     }
 
-    private String buildCondition(ConditionalOperator condition, String table) {
+    private String buildCondition(DBFormConditionalOperator condition, String table) {
         String conditionSQL = "";
         if (condition.hasSubCondition()) {
             conditionSQL += " " + condition.getOperator() + " (";
@@ -167,7 +167,7 @@ public class OperationEngine extends Data {
         };
     }
 
-    public String buildRelationOperatorSQL(RelationalOperator relationOperator, String table, String column) {
+    public String buildRelationOperatorSQL(DBFormRelationalOperator relationOperator, String table, String column) {
         return switch (relationOperator.getOperatorType()) {
             case Equals -> " " + table+"."+column + " = " + this.objectToValue(relationOperator.getValue());
             case NotEquals -> " " + table+"."+column + " != " + this.objectToValue(relationOperator.getValue());
@@ -224,7 +224,7 @@ public class OperationEngine extends Data {
         return "LOWER(" + table + "." + column + ")";
     }
 
-    public String buildSelectSQL(Operation query) {
+    public String buildSelectSQL(DBFormOperation query) {
         String select = "SELECT \n\t" + this.escape(query.getFormName()) +".*" + " \nFROM ";
         List <String> fields = query.getFieldsToGet().stream().map(field ->
                 field.getAlias() != null ? this.escape(field.getColumn()) + " AS " + this.escape(field.getAlias()) : this.escape(field.getColumn())
@@ -241,7 +241,7 @@ public class OperationEngine extends Data {
         return select;
     }
 
-    public String buildBottomSQL(Operation query) {
+    public String buildBottomSQL(DBFormOperation query) {
         StringBuilder bottomSQL = new StringBuilder();
         if (query.getGroup() != null) {
             bottomSQL.append("\nGROUP BY ").append(query.getGroup().getColumns().stream().map(this::escape).collect(Collectors.joining(", ")));
@@ -272,9 +272,9 @@ public class OperationEngine extends Data {
         return "\nLIMIT " + limit + (offset != null ? " OFFSET " + offset : "");
     }
 
-    public List<Values> execSuboperations(Operation query, List<Values> items) {
+    public List<Values> execSuboperations(DBFormOperation query, List<Values> items) {
         StringBuilder mainSQl = new StringBuilder();
-        query.setFieldsToGet(List.of(new Field(query.getFormName() + ".id")));
+        query.setFieldsToGet(List.of(new DBFormField(query.getFormName() + ".id")));
         mainSQl.append(this.buildSelectSQL(query)).append(query.getFormName())
                 .append(this.buildQuerySQL(query))
                 .append(this.buildBottomSQL(query));
@@ -290,11 +290,11 @@ public class OperationEngine extends Data {
                     case ManyToOne -> {
                         var subOperation = populate.getOperation();
                         subOperation.join(
-                            new Relationship(
+                            new DBFormRelationship(
                                 populate.getForm(),
                                 populate.getRelationship().getColumnLink(),
                                 RelationshipType.OneToMany
-                            ).where(new Where("id").equals(recordsId.get(i).getInt("id"))));
+                            ).where(new DBFormWhere("id").equals(recordsId.get(i).getInt("id"))));
                         final String operationPartQuerySQL = this.buildQuerySQL(subOperation).replaceAll("\t", "");
                         populateFromPartQuerySQL
                             .append(populate.getRelationship().getForm())
@@ -314,11 +314,11 @@ public class OperationEngine extends Data {
                     case OneToMany -> {
                         var subOperation = populate.getOperation();
                         subOperation.join(
-                            new Relationship(
+                            new DBFormRelationship(
                                 populate.getForm(),
                                 populate.getRelationship().getColumnLink(),
                                 RelationshipType.ManyToOne
-                            ).where(new Where("id").equals(recordsId.get(i).getInt("id")))
+                            ).where(new DBFormWhere("id").equals(recordsId.get(i).getInt("id")))
                         );
                         final String operationPartQuerySQL = this.buildQuerySQL(subOperation).replaceAll("\t", "");
                         populateFromPartQuerySQL
@@ -339,11 +339,11 @@ public class OperationEngine extends Data {
                     case ManyToMany -> {
                         var subOperation = populate.getOperation();
                         subOperation.join(
-                            new Relationship(
+                            new DBFormRelationship(
                                 populate.getRelationship().getFormLink(),
                                 populate.getRelationship().getColumnLink(),
                                 RelationshipType.OneToMany
-                            ).where(new Where(populate.getRelationship().getColumnReference()).equals(recordsId.get(i).getInt("id")))
+                            ).where(new DBFormWhere(populate.getRelationship().getColumnReference()).equals(recordsId.get(i).getInt("id")))
                         );
                         final String operationPartQuerySQL = this.buildQuerySQL(subOperation).replaceAll("\t", "");
                         populateFromPartQuerySQL
@@ -367,7 +367,7 @@ public class OperationEngine extends Data {
         return items;
     }
 
-    public List<Values> all(Operation query) {
+    public List<Values> all(DBFormOperation query) {
         String select = this.buildSelectSQL(query);
         String selectCommandSQL = select + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (query.getGroup() != null) {
@@ -387,7 +387,7 @@ public class OperationEngine extends Data {
         return !query.getSuboperations().isEmpty() ? this.execSuboperations(query, items) : items;
     }
 
-    public Values first(Operation query) {
+    public Values first(DBFormOperation query) {
         String select = this.buildSelectSQL(query);
         String selectCommandSQL = select + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (query.getGroup() != null) {
@@ -407,7 +407,7 @@ public class OperationEngine extends Data {
         return !query.getSuboperations().isEmpty() ? this.execSuboperations(query, items).getFirst() : items.getFirst();
     }
 
-    public long count(Operation query) {
+    public long count(DBFormOperation query) {
         final var pagination = query.getPagination();
         String select = "SELECT COUNT("+this.escape(query.getFormName())+".id"+") AS total \nFROM ";
         if (pagination != null && pagination.getDistinct() != null && !pagination.getDistinct().isBlank()) {
@@ -427,7 +427,7 @@ public class OperationEngine extends Data {
         return !dbTotal.isEmpty() ? dbTotal.getFirst().getLong("total") : 0;
     }
 
-    public Page page(Operation query) {
+    public DBFormPage page(DBFormOperation query) {
         String select = this.buildSelectSQL(query);
         String selectCommandSQL = select + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (query.getGroup() != null) {
@@ -443,10 +443,10 @@ public class OperationEngine extends Data {
         List<Values> items = getExecutor().query(selectCommandSQL);
         var finalItems = !query.getSuboperations().isEmpty() ? this.execSuboperations(query, items) : items;
         long total = this.count(query);
-        return new Page(finalItems.isEmpty() ? Collections.EMPTY_LIST : finalItems , total, query.getPagination());
+        return new DBFormPage(finalItems.isEmpty() ? Collections.EMPTY_LIST : finalItems , total, query.getPagination());
     }
 
-    public List<Values> getRecordIDs(Operation query) {
+    public List<Values> getRecordIDs(DBFormOperation query) {
         String selectIdsCommandSQL = "SELECT " + this.escape(query.getFormName()) + ".id FROM " + this.escape(query.getFormName()) + this.buildQuerySQL(query);
         if (query.getOrder() != null) {
             selectIdsCommandSQL += "\nORDER BY " + query.getOrder().getColumn() + " " + query.getOrder().getOrder();
@@ -457,7 +457,7 @@ public class OperationEngine extends Data {
         return recordIDs;
     }
 
-    public Values deleteAll(Operation query) {
+    public Values deleteAll(DBFormOperation query) {
         List<Values> recordIDs = getRecordIDs(query);
         int numberOfAffectedRecords = 0;
         List<String> undeletedRecords = new ArrayList<>();
@@ -479,7 +479,7 @@ public class OperationEngine extends Data {
         return Values.newMap().set(query.getFormName(), numberOfAffectedRecords);
     }
 
-    public Values cascadeDelete(Values deleteLinks, Operation query) {
+    public Values cascadeDelete(Values deleteLinks, DBFormOperation query) {
         List<Values> recordIDs = getRecordIDs(query);
         Values affectedForms = new Values();
         Values undeletedRecords = new Values();
@@ -519,7 +519,7 @@ public class OperationEngine extends Data {
         return affectedForms;
     }
 
-    public int updateFirst(Values data, Operation query) {
+    public int updateFirst(Values data, DBFormOperation query) {
         if (data == null) {
             throw new UnsupportedOperationException("No values in update method");
         }
@@ -535,7 +535,7 @@ public class OperationEngine extends Data {
         }
     }
 
-    public Values updateAll(Values data, Operation query) {
+    public Values updateAll(Values data, DBFormOperation query) {
         if (data == null) {
             throw new UnsupportedOperationException("No values in update method");
         }
@@ -598,7 +598,7 @@ public class OperationEngine extends Data {
         return null;
     }
 
-    public Values updateCascade(Values data, Values updateLinks, Operation query) {
+    public Values updateCascade(Values data, Values updateLinks, DBFormOperation query) {
         Values affectedValues = new Values();
         String recordID = this.getRecordIDs(query.setLimit(1)).getFirst().getString("id");
         DataItem result = getBuilder().update(query.getFormName(), recordID, validDataValues(data));
@@ -641,7 +641,7 @@ public class OperationEngine extends Data {
         return affectedValues;
     }
 
-    public Values insert(Values data, Operation query) {
+    public Values insert(Values data, DBFormOperation query) {
         if (data == null || data.isEmpty()) {
             throw new ResourceException("Data values cannot be null or empty");
         }
@@ -650,7 +650,7 @@ public class OperationEngine extends Data {
         return new Values().set("id", dataItem.getId());
     }
 
-    public Values insertAndReturn(Values data, Operation query) {
+    public Values insertAndReturn(Values data, DBFormOperation query) {
         if (data == null || data.isEmpty()) {
             throw new ResourceException("Data values cannot be null or empty");
         }
@@ -664,7 +664,7 @@ public class OperationEngine extends Data {
         return getExecutor().queryFirst(selectSQL.toString());
     }
 
-    public Values cascadeInsert(Values insertLinks, Values data, Operation query) {
+    public Values cascadeInsert(Values insertLinks, Values data, DBFormOperation query) {
         var newRecords = new Values();
         DataItem formMainDataItem = getBuilder().insert(query.getFormName(), validDataValues(data));
         checkDataItemErrors(formMainDataItem, "insert");
