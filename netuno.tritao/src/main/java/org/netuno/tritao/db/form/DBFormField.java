@@ -1,6 +1,4 @@
-package org.netuno.tritao.db.form.where;
-
-import org.netuno.psamata.Values;
+package org.netuno.tritao.db.form;
 
 import org.netuno.library.doc.LanguageDoc;
 import org.netuno.library.doc.LibraryDoc;
@@ -12,42 +10,46 @@ import org.netuno.library.doc.ParameterTranslationDoc;
 import org.netuno.library.doc.ReturnTranslationDoc;
 
 /**
- * Relational Operator - Auxiliary object to Where object
+ * DBFormField - Object to manager fields of the db operations
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "RelationalOperator",
-            introduction = "Definição da configuração da relação do objeto Conditional.",
+            title = "DBFormField",
+            introduction = "Definição do objeto Field para gerir os campos (coluna, alias e valor) usados nas operações de base de dados com o Query.",
             howToUse = {}
     )
 })
-public class RelationalOperator {
-    private RelationalOperatorType operatorType;
+public class DBFormField {
+    private String column;
+    private String alias;
     private Object value;
-    private Values inValues;
 
-    public RelationalOperator(RelationalOperatorType operatorType, Object value) {
-        this.operatorType = operatorType;
+    public DBFormField(String column, String alias) {
+        this.column = column;
+        this.alias = alias;
+    }
+
+    public DBFormField(String column, Object value) {
+        this.column = column;
         this.value = value;
     }
 
-    public RelationalOperator(RelationalOperatorType operatorType, Values inValues) {
-        this.operatorType = operatorType;
-        this.inValues = inValues;
+    public DBFormField(String column) {
+        this.column = column;
     }
 
     @MethodDoc(
         translations = {
             @MethodTranslationDoc(
                 language = LanguageDoc.PT,
-                description = "Retorna o tipo do operador relacional.",
+                description = "Retorna a coluna associada ao campo.",
                 howToUse = {}
             ),
             @MethodTranslationDoc(
                 language = LanguageDoc.EN,
-                description = "Returns the type of the relational operator.",
+                description = "Returns the column associated with the field.",
                 howToUse = {}
             )
         },
@@ -55,57 +57,57 @@ public class RelationalOperator {
         returns = {
             @ReturnTranslationDoc(
                 language = LanguageDoc.PT,
-                description = "Tipo do operador relacional."
+                description = "Nome da coluna."
             ),
             @ReturnTranslationDoc(
                 language = LanguageDoc.EN,
-                description = "the type of the relational operator."
+                description = "The name of the column."
             )
         }
     )
-    public RelationalOperatorType getOperatorType() {
-        return operatorType;
+    public String getColumn() {
+        return column;
     }
 
     @MethodDoc(
         translations = {
             @MethodTranslationDoc(
                 language = LanguageDoc.PT,
-                description = "Define o tipo do operador relacional.",
+                description = "Define a coluna associada ao campo.",
                 howToUse = {}
             ),
             @MethodTranslationDoc(
                 language = LanguageDoc.EN,
-                description = "Defines the type of the relational operator.",
+                description = "Defines the column associated with the field.",
                 howToUse = {}
             )
         },
         parameters = {
-            @ParameterDoc(name = "operatorType", translations = {
+            @ParameterDoc(name = "column", translations = {
                 @ParameterTranslationDoc(
                     language = LanguageDoc.PT,
-                    description = "tipo do operador relacional.",
-                    name = "tipoOperador"
+                    description = "Nome da coluna.",
+                    name = "column"
                 ),
                 @ParameterTranslationDoc(
                     language = LanguageDoc.EN,
-                    description = "The type of the relational operator."
+                    description = "The name of the column."
                 )
             })
         },
         returns = {
             @ReturnTranslationDoc(
                 language = LanguageDoc.PT,
-                description = "Objeto RelationOperator atual."
+                description = "Objeto Field atual."
             ),
             @ReturnTranslationDoc(
                 language = LanguageDoc.EN,
-                description = "Current RelationOperator object."
+                description = "Current Field object."
             )
         }
     )
-    public RelationalOperator setOperatorType(RelationalOperatorType operatorType) {
-        this.operatorType = operatorType;
+    public DBFormField setColumn(String column) {
+        this.column = column;
         return this;
     }
 
@@ -113,12 +115,12 @@ public class RelationalOperator {
         translations = {
             @MethodTranslationDoc(
                 language = LanguageDoc.PT,
-                description = "Retorna o valor usado na relação.",
+                description = "Retorna o alias (nome alternativo) do campo.",
                 howToUse = {}
             ),
             @MethodTranslationDoc(
                 language = LanguageDoc.EN,
-                description = "Returns the value used in the relationship.",
+                description = "Returns the alias (alternative name) of the field.",
                 howToUse = {}
             )
         },
@@ -126,11 +128,82 @@ public class RelationalOperator {
         returns = {
             @ReturnTranslationDoc(
                 language = LanguageDoc.PT,
-                description = "Valor da relação."
+                description = "Alias do campo."
             ),
             @ReturnTranslationDoc(
                 language = LanguageDoc.EN,
-                description = "The relationship value."
+                description = "The alias of the field."
+            )
+        }
+    )
+    public String getAlias() {
+        return alias;
+    }
+
+    @MethodDoc(
+        translations = {
+            @MethodTranslationDoc(
+                language = LanguageDoc.PT,
+                description = "Define o alias (nome alternativo) do campo.",
+                howToUse = {}
+            ),
+            @MethodTranslationDoc(
+                language = LanguageDoc.EN,
+                description = "Defines the alias (alternative name) of the field.",
+                howToUse = {}
+            )
+        },
+        parameters = {
+            @ParameterDoc(name = "alias", translations = {
+                @ParameterTranslationDoc(
+                    language = LanguageDoc.PT,
+                    description = "Alias do campo.",
+                    name = "alias"
+                ),
+                @ParameterTranslationDoc(
+                    language = LanguageDoc.EN,
+                    description = "The alias of the field."
+                )
+            })
+        },
+        returns = {
+            @ReturnTranslationDoc(
+                language = LanguageDoc.PT,
+                description = "Objeto Field atual."
+            ),
+            @ReturnTranslationDoc(
+                language = LanguageDoc.EN,
+                description = "Current Field object."
+            )
+        }
+    )
+    public DBFormField setAlias(String alias) {
+        this.alias = alias;
+        return this;
+    }
+
+    @MethodDoc(
+        translations = {
+            @MethodTranslationDoc(
+                language = LanguageDoc.PT,
+                description = "Retorna o valor associado ao campo.",
+                howToUse = {}
+            ),
+            @MethodTranslationDoc(
+                language = LanguageDoc.EN,
+                description = "Returns the value associated with the field.",
+                howToUse = {}
+            )
+        },
+        parameters = {},
+        returns = {
+            @ReturnTranslationDoc(
+                language = LanguageDoc.PT,
+                description = "Valor do campo."
+            ),
+            @ReturnTranslationDoc(
+                language = LanguageDoc.EN,
+                description = "The value of the field."
             )
         }
     )
@@ -138,17 +211,16 @@ public class RelationalOperator {
         return value;
     }
 
-
     @MethodDoc(
         translations = {
             @MethodTranslationDoc(
                 language = LanguageDoc.PT,
-                description = "Define o valor usado na relação.",
+                description = "Define o valor associado ao campo.",
                 howToUse = {}
             ),
             @MethodTranslationDoc(
                 language = LanguageDoc.EN,
-                description = "Defines The value used in the relationship.",
+                description = "Defines the value associated with the field.",
                 howToUse = {}
             )
         },
@@ -156,99 +228,28 @@ public class RelationalOperator {
             @ParameterDoc(name = "value", translations = {
                 @ParameterTranslationDoc(
                     language = LanguageDoc.PT,
-                    description = "Valor da relação.",
-                    name = "valor"
+                    description = "Valor do campo.",
+                    name = "value"
                 ),
                 @ParameterTranslationDoc(
                     language = LanguageDoc.EN,
-                    description = "The relationship value."
+                    description = "The value of the field."
                 )
             })
         },
         returns = {
             @ReturnTranslationDoc(
                 language = LanguageDoc.PT,
-                description = "Objeto RelationOperator atual."
+                description = "Objeto Field atual."
             ),
             @ReturnTranslationDoc(
                 language = LanguageDoc.EN,
-                description = "Current RelationOperator object."
+                description = "Current Field object."
             )
         }
     )
-    public RelationalOperator setValue(Object value) {
+    public DBFormField setValue(Object value) {
         this.value = value;
-        return this;
-    }
-
-    @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna os valores que serão usados na relação em caso de utilização do operador relacional IN.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the values ​​that will be used in the relationship if the IN relational operator is used.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Valores da relação."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The relationship values."
-            )
-        }
-    )
-    public Values getInValues() {
-        return inValues;
-    }
-
-    @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define os valores que serão usados na relação em caso de utilização do operador relacional IN.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the values ​​that will be used in the relationship if the IN relational operator is used.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "values", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Valores da relação.",
-                    name = "valores"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The relationship values."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto RelationOperator atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current RelationOperator object."
-            )
-        }
-    )
-    public RelationalOperator setInValues(Values inValues) {
-        this.inValues = inValues;
         return this;
     }
 }

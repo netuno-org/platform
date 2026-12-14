@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Page - Base object to manage pagination results
+ * DBFormPage - Base object to manage pagination results
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
-public class Page {
+public class DBFormPage {
     private List<Values> items = new ArrayList<>();
     private long totalElements;
     private int totalPages;
@@ -18,7 +18,7 @@ public class Page {
     private boolean hasNext;
     private boolean hasPrevious;
 
-    public Page(List<Values> items, long totalElements, Pagination pagination) {
+    public DBFormPage(List<Values> items, long totalElements, DBFormPagination pagination) {
         this.items = items;
         this.totalElements = totalElements;
         this.pageNumber = pagination.getPage();
@@ -47,7 +47,7 @@ public class Page {
         return items;
     }
 
-    public Page setItems(List<Values> items) {
+    public DBFormPage setItems(List<Values> items) {
         this.items = items;
         return this;
     }
@@ -56,7 +56,7 @@ public class Page {
         return totalElements;
     }
 
-    public Page setTotalElements(long totalElements) {
+    public DBFormPage setTotalElements(long totalElements) {
         this.totalElements = totalElements;
         return this;
     }
@@ -65,7 +65,7 @@ public class Page {
         return totalPages;
     }
 
-    public Page setTotalPages(int totalPages) {
+    public DBFormPage setTotalPages(int totalPages) {
         this.totalPages = totalPages;
         return this;
     }
@@ -74,7 +74,7 @@ public class Page {
         return pageNumber;
     }
 
-    public Page setPageNumber(int pageNumber) {
+    public DBFormPage setPageNumber(int pageNumber) {
         this.pageNumber = pageNumber;
         return this;
     }
@@ -83,7 +83,7 @@ public class Page {
         return pageSize;
     }
 
-    public Page setPageSize(int pageSize) {
+    public DBFormPage setPageSize(int pageSize) {
         this.pageSize = pageSize;
         return this;
     }
@@ -92,7 +92,7 @@ public class Page {
         return hasNext;
     }
 
-    public Page setHasNext(boolean hasNext) {
+    public DBFormPage setHasNext(boolean hasNext) {
         this.hasNext = hasNext;
         return this;
     }
@@ -101,7 +101,7 @@ public class Page {
         return hasPrevious;
     }
 
-    public Page setHasPrevious(boolean hasPrevious) {
+    public DBFormPage setHasPrevious(boolean hasPrevious) {
         this.hasPrevious = hasPrevious;
         return this;
     }

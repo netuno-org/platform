@@ -13,32 +13,32 @@ import org.netuno.library.doc.ParameterTranslationDoc;
 import org.netuno.library.doc.ReturnTranslationDoc;
 
 /**
- * Relationship Link - Auxiliary object to Link object
+ * DBFormRelationshipLink - Auxiliary object to Link object
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
 @LibraryDoc(translations = {
     @LibraryTranslationDoc(
             language = LanguageDoc.PT,
-            title = "RelationshipLink",
+            title = "DBFormRelationshipLink",
             introduction = "Definição da configuração do objeto RelationLink para configurar realcionamentos entre formularios.",
             howToUse = {}
     )
 })
-public class RelationshipLink {
+public class DBFormRelationshipLink {
     private String formLink;
     private String alias;
-    private Map<String, Link> subLinks = new HashMap<>();
+    private Map<String, DBFormLink> subLinks = new HashMap<>();
 
-    public RelationshipLink(String formLink) {
+    public DBFormRelationshipLink(String formLink) {
         this.formLink = formLink;
     }
 
-    public RelationshipLink(String formLink, String alias) {
+    public DBFormRelationshipLink(String formLink, String alias) {
         this.formLink = formLink;
         this.alias = alias;
     }
 
-    public RelationshipLink(String formLink, Link subLink) {
+    public DBFormRelationshipLink(String formLink, DBFormLink subLink) {
         this.formLink = formLink;
         subLink.setForm(this.formLink);
         this.subLinks.put(subLink.getRelationLink().getFormLink(), subLink);
@@ -110,7 +110,7 @@ public class RelationshipLink {
             )
         }
     )
-    public RelationshipLink setFormLink(String formLink) {
+    public DBFormRelationshipLink setFormLink(String formLink) {
         this.formLink = formLink;
         return this;
     }
@@ -119,7 +119,7 @@ public class RelationshipLink {
         return alias;
     }
 
-    public RelationshipLink setAlias(String alias) {
+    public DBFormRelationshipLink setAlias(String alias) {
         this.alias = alias;
         return this;
     }
@@ -149,7 +149,7 @@ public class RelationshipLink {
             )
         }
     )
-    public Map<String, Link> getSubLinks() {
+    public Map<String, DBFormLink> getSubLinks() {
         return subLinks;
     }
 
@@ -191,7 +191,7 @@ public class RelationshipLink {
             )
         }
     )
-    public RelationshipLink setSubLinks(Map<String, Link> subLinks) {
+    public DBFormRelationshipLink setSubLinks(Map<String, DBFormLink> subLinks) {
         this.subLinks = subLinks;
         return this;
     }
