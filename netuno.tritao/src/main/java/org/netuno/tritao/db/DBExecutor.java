@@ -30,11 +30,8 @@ import org.netuno.tritao.event.EventId;
 import org.netuno.tritao.hili.Hili;
 
 import java.text.DateFormat;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.Set;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Database Executor
@@ -43,7 +40,8 @@ import java.util.Set;
 public class DBExecutor {
 
     private static Logger logger = LogManager.getLogger(DBExecutor.class);
-    private List<DBConnection> dbConnections = new ArrayList<DBConnection>();
+    private static final Map<String, List<DBExecutor>> instances = new ConcurrentHashMap<>();
+    private final List<DBConnection> dbConnections = new ArrayList<>();
     private Proteu proteu = null;
     private Hili hili = null;
     private String key = null;
@@ -52,6 +50,20 @@ public class DBExecutor {
         this.proteu = proteu;
         this.hili = hili;
         this.key = key;
+        String threadName = Thread.currentThread().getName();
+        if (!instances.containsKey(threadName)) {
+            instances.put(threadName, new ArrayList<>());
+        }
+        instances.get(threadName).add(this);
+    }
+
+    public static void closeCurrentThreadInstances() {
+        String threadName = Thread.currentThread().getName();
+        for (DBExecutor dbExecutor : instances.get(threadName)) {
+            dbExecutor.closeConnections();
+        }
+        instances.get(threadName).clear();
+        instances.remove(threadName);
     }
 
     public String getKey() {
