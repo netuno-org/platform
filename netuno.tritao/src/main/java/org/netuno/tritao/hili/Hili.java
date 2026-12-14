@@ -146,7 +146,7 @@ public class Hili implements Faros {
 
         scriptEngineVelocity = null;
 
-        instances.remove(Thread.currentThread().threadId());
+        instances.remove(Thread.currentThread().getName());
     }
 
     public static Hili instance() {
