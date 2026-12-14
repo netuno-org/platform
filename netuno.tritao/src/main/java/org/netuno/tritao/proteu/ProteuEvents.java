@@ -156,8 +156,10 @@ public class ProteuEvents implements Events {
                 if (!app.isEmpty()) {
                     appConfig = org.netuno.cli.Config.getAppConfig(app);
                 }
-                app = org.netuno.cli.Config.getAppDefault();
-                appConfig = org.netuno.cli.Config.getAppConfig(app);
+                if (appConfig == null) {
+                    app = org.netuno.cli.Config.getAppDefault();
+                    appConfig = org.netuno.cli.Config.getAppConfig(app);
+                }
             }
             environment = org.netuno.cli.Config.getEnv();
             List<String> permittedLanguages = org.netuno.cli.Config.getPermittedLanguages();
