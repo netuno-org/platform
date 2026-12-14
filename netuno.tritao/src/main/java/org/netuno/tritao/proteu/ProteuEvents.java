@@ -842,8 +842,10 @@ public class ProteuEvents implements Events {
                 if (o instanceof DBExecutor) {
                     ((DBExecutor)o).closeConnections();
                 }
+                proteu.getConfig().unset(key);
             }
         }
+        DBExecutor.closeCurrentThreadInstances();
         proteu.getConfig().unset("_scripting_resources");
     }
 
