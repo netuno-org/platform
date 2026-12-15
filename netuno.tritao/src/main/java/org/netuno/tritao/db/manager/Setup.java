@@ -84,6 +84,8 @@ public class Setup extends ManagerBase {
             table.drop("tritao_user_tokens");
             sequence.drop("tritao_user_tokens_id");
 
+            table.syncAutoIncrementIds();
+
             new Column(this)
                     .renameIfExists("netuno_group", "tritao_group", "netuno_group");
 
