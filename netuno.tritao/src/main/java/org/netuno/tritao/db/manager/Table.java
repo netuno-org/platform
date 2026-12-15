@@ -183,6 +183,22 @@ public class Table extends ManagerBase {
         return this;
     }
 
+    public Table syncAutoIncrementIds() {
+        if (isClickHouse()) {
+            var coreTableNames = coreNames();
+            var tables = getBuilder().selectTable().stream().map((t) -> t.getString("name")).toList();
+            for (var tableName : ListUtils.union(tables, coreTableNames)) {
+                var serialName = getDatabaseName() + "." + tableName + ".id";
+                var serialExists = getExecutor().queryFirst("SELECT name FROM system.zookeeper WHERE path = '/clickhouse/series' AND name = '" + serialName.replace(".", "%2E") + "'");
+                if (serialExists == null) {
+                    var dbCount = getExecutor().queryFirst("SELECT MAX(id) AS " + getBuilder().escape("total") + " FROM " + tableName);
+                    getExecutor().queryFirst("SELECT generateSerialID('" + serialName + "', " + dbCount.getLong("total") + ");");
+                }
+            }
+        }
+        return this;
+    }
+
     public final List<String> coreNames() {
         return List.of(
                 "netuno_log",
