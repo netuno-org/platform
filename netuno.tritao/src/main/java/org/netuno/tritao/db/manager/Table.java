@@ -192,7 +192,7 @@ public class Table extends ManagerBase {
                 var serialExists = getExecutor().queryFirst("SELECT name FROM system.zookeeper WHERE path = '/clickhouse/series' AND name = '" + serialName.replace(".", "%2E") + "'");
                 if (serialExists == null) {
                     var dbCount = getExecutor().queryFirst("SELECT MAX(id) AS " + getBuilder().escape("total") + " FROM " + tableName);
-                    getExecutor().queryFirst("SELECT generateSerialID('" + serialName + "', " + dbCount.getLong("total") + ");");
+                    getExecutor().queryFirst("SELECT generateSerialID('" + serialName + "', " + (dbCount.getLong("total") + 1) + ");");
                 }
             }
         }

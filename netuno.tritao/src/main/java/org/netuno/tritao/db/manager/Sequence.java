@@ -17,6 +17,7 @@
 
 package org.netuno.tritao.db.manager;
 
+import org.apache.commons.collections4.ListUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.netuno.library.doc.LanguageDoc;
@@ -73,7 +74,7 @@ public class Sequence extends ManagerBase {
         return create(name, 1);
     }
 
-    public Sequence create(String name, int startWith) {
+    public Sequence create(String name, long startWith) {
         try {
             String rawSQLName = DB.sqlInjectionRawName(name);
             if ((isH2() || isPostgreSQL() || isDuckDB() || isOracle())
@@ -155,7 +156,7 @@ public class Sequence extends ManagerBase {
         return "nextval('"+ sequenceName +"')";
     }
 
-    public Sequence restart(String sequenceName, int nextValue) {
+    public Sequence restart(String sequenceName, long nextValue) {
         try {
             if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
                 if (isOracle()) {
@@ -182,6 +183,20 @@ public class Sequence extends ManagerBase {
             }
         } catch (Exception e) {
             throw new DBError(e).setLogFatal("Restart sequence "+ sequenceName +" with "+ tableName +"."+ column +".");
+        }
+        return this;
+    }
+
+    public Sequence syncAll() {
+        var coreTableNames = new Table(this).coreNames();
+        var tables = getBuilder().selectTable().stream().map((t) -> t.getString("name")).toList();
+        for (var tableName : ListUtils.union(tables, coreTableNames)) {
+            var dbCount = getExecutor().queryFirst("SELECT MAX(id) AS "+ getBuilder().escape("total") +" FROM "+ tableName);
+            var sequenceName = tableName + "_id";
+            if (new CheckExists(this).sequence(sequenceName)) {
+                drop(sequenceName);
+            }
+            create(sequenceName, dbCount.getLong("total") + 1);
         }
         return this;
     }
