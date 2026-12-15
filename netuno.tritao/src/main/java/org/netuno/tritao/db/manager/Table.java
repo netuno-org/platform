@@ -17,6 +17,7 @@
 
 package org.netuno.tritao.db.manager;
 
+import org.apache.commons.collections4.ListUtils;
 import org.netuno.library.doc.LanguageDoc;
 import org.netuno.library.doc.LibraryDoc;
 import org.netuno.library.doc.LibraryTranslationDoc;
@@ -27,6 +28,8 @@ import org.netuno.psamata.DB;
 import org.netuno.tritao.db.builder.BuilderBase;
 import org.netuno.tritao.hili.Hili;
 import org.netuno.tritao.db.DBError;
+
+import java.util.List;
 
 /**
  * Database Table Management
@@ -66,9 +69,9 @@ public class Table extends ManagerBase {
             String newRawSQLName = DB.sqlInjectionRawName(newName);
             if (!new CheckExists(this).table(newRawSQLName)) {
                 if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
-                    getExecutor().execute("alter table " + getBuilder().escape(oldRawSQLName) + " rename to " + getBuilder().escape(newRawSQLName) + "");
+                    getExecutor().execute("ALTER TABLE " + getBuilder().escape(oldRawSQLName) + " RENAME TO " + getBuilder().escape(newRawSQLName) + "");
                 } else if (isMariaDB() || isClickHouse()) {
-                    getExecutor().execute("rename table " + getBuilder().escape(oldRawSQLName) + " to " + getBuilder().escape(newRawSQLName) + "");
+                    getExecutor().execute("RENAME TABLE " + getBuilder().escape(oldRawSQLName) + " TO " + getBuilder().escape(newRawSQLName) + "");
                 } else if (isMSSQL()) {
                     getExecutor().execute("EXEC sp_rename 'dbo."+ oldRawSQLName +"', '"+ newRawSQLName +"';");
                 }
@@ -96,7 +99,7 @@ public class Table extends ManagerBase {
         try {
             String rawSQLName = DB.sqlInjectionRawName(name);
             if (new CheckExists(this).table(rawSQLName)) {
-                getExecutor().execute("drop table "+ getBuilder().escape(rawSQLName) + "");
+                getExecutor().execute("DROP TABLE "+ getBuilder().escape(rawSQLName));
             }
         } catch (Exception e) {
             throw new DBError(e).setLogFatal("Dropping table "+ name +".");
@@ -118,6 +121,7 @@ public class Table extends ManagerBase {
                 if (isH2() || isPostgreSQL() || isMariaDB() || isMSSQL() || isDuckDB() || isClickHouse() || isOracle()) {
                     String columnsDefinitions = "";
                     String extraDefinitions = "";
+                    String settings = "";
                     for (Column column : columns) {
                         if (columnsDefinitions.isEmpty()) {
                             columnsDefinitions += column;
@@ -127,24 +131,28 @@ public class Table extends ManagerBase {
                         if (isMariaDB()) {
                             if (column.isPrimaryKey()) {
                                 if (extraDefinitions.isEmpty()) {
-                                    extraDefinitions = "primary key(";
+                                    extraDefinitions = "PRIMARY KEY(";
                                 } else {
                                     extraDefinitions += ", ";
                                 }
                                 extraDefinitions += getBuilder().escape(column.getName());
                             }
                         }
-                        if (isClickHouse() && column.isPrimaryKey() && column.getType() == Column.Type.INT) {
-                            getExecutor().execute("select generateSerialID('"+ getDatabaseName() +"."+ name +"."+ column.getName() +"')");
+                        if (isClickHouse() && column.isPrimaryKey() && (column.getType() == Column.Type.INT || column.getType() == Column.Type.BIGINT)) {
+                            String serialName = getDatabaseName() +"."+ name +"."+ column.getName();
+                            getExecutor().execute("SELECT generateSerialID('"+ serialName +"')");
                         }
                     }
                     if (!extraDefinitions.isEmpty()) {
                         extraDefinitions += ")";
                     }
-                    getExecutor().execute("create table " + getBuilder().appendIfNotExists() + " " + getBuilder().escape(DB.sqlInjectionRawName(name)) + "(" +
+                    if (isClickHouse()) {
+                        settings = " SETTINGS enable_block_number_column = 1, enable_block_offset_column = 1;";
+                    }
+                    getExecutor().execute("CREATE TABLE " + getBuilder().appendIfNotExists() + " " + getBuilder().escape(DB.sqlInjectionRawName(name)) + "(" +
                             columnsDefinitions
                             + (extraDefinitions.isEmpty() ? "" : ", " + extraDefinitions)
-                            + ")");
+                            + ")" + settings);
                 } else {
                     throw new Exception("Not supported!");
                 }
@@ -152,9 +160,9 @@ public class Table extends ManagerBase {
                 String alterTableCommands = "";
                 for (Column column : columns) {
                     if (!checkExists.column(name, column.getName())) {
-                        String command = "alter table "
+                        String command = "ALTER TABLE "
                                 + getBuilder().escape(DB.sqlInjectionRawName(name))
-                                + " add " + (isH2() || isPostgreSQL() || isDuckDB() || isClickHouse() ? "column " : "") +
+                                + " ADD " + (isH2() || isPostgreSQL() || isDuckDB() || isClickHouse() ? "COLUMN " : "") +
                                 column +";";
                         if (isPostgreSQL() || isH2() || isDuckDB() || isClickHouse()) {
                             alterTableCommands += command;
@@ -168,9 +176,6 @@ public class Table extends ManagerBase {
                 if (!alterTableCommands.isEmpty()) {
                     getExecutor().execute(alterTableCommands);
                 }
-            }
-            if (isClickHouse()) {
-                getExecutor().execute("alter table "+ getBuilder().escape(DB.sqlInjectionRawName(name)) +" modify setting enable_block_number_column = 1, enable_block_offset_column = 1;");
             }
         } catch (Exception e) {
             throw new DBError(e).setLogFatal("Creating table "+ name +".");
