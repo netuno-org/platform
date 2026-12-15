@@ -182,4 +182,20 @@ public class Table extends ManagerBase {
         }
         return this;
     }
+
+    public final List<String> coreNames() {
+        return List.of(
+                "netuno_log",
+                "netuno_app", "netuno_app_meta", "netuno_app_table",
+                "netuno_auth_history", "netuno_auth_jwt_token",
+                "netuno_auth_provider", "netuno_auth_provider_user",
+                "netuno_client", "netuno_client_hit",
+                "netuno_table", "netuno_design",
+                "netuno_group", "netuno_group_rule",
+                "netuno_user", "netuno_user_rule",
+                "netuno_query_history", "netuno_query_stored",
+                "netuno_statistic_average", "netuno_statistic_average_type",
+                "netuno_statistic_moment", "netuno_statistic_type"
+        );
+    }
 }
