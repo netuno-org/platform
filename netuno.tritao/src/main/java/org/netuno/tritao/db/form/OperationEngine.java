@@ -72,7 +72,7 @@ public class OperationEngine extends Data {
                         if (subjoinWhere != null && subjoinWhere.getConditions() != null && !subjoinWhere.getConditions().isEmpty()) {
                             final DBFormConditionalOperator firstConditional = subjoinWhere.getConditions().getFirst();
                             whereSQL.append(firstConditional.getOperator() != null ? "" : " AND")
-                                    .append(this.buildWhereSQL(subjoinWhere.setTable(query.getFormName())));
+                                    .append(this.buildWhereSQL(subjoinWhere));
                         }
                     }
                 }
