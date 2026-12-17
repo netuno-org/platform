@@ -464,12 +464,11 @@ public class LibraryContent {
                 }
                 contents.getMarkdown().append("---\n");
                 contents.getMarkdown().append("\n");
-
                 if (methodDoc == null || methodDoc.dependency().isEmpty()) {
                     contents.getMarkdown().append("#### ");
                     if (isResource) {
                         contents.getMarkdown().append(
-                                span(plainMarkdown, "fontWeight: 'normal'", "_"+name)
+                                span(plainMarkdown, "fontWeight: 'normal'", "_"+ name)
                         ).append(".");
                     }
                     contents.getMarkdown().append(
@@ -485,18 +484,23 @@ public class LibraryContent {
                             span(plainMarkdown, "color: '#008000'", method.getName())
                     );
                 }
-                contents.getMarkdown().append("(");
-                contents.getTypeScriptDeclarations().append("\t\t").append("(");
-                boolean firstParameter = true;
+                if (methodDoc != null) {
+                    contents.getTypeScriptDeclarations().append("\t\t").append("/**\n");
+                }
+                if (methodTranslationDoc != null) {
+                    for (String line : methodTranslationDoc.description().split("\n")) {
+                        if (line.isBlank()) {
+                            continue;
+                        }
+                        contents.getTypeScriptDeclarations().append("\t\t").append(" * ").append(line).append("\n");
+                    }
+                    contents.getTypeScriptDeclarations().append("\t\t").append(" *\n");
+                }
                 Values parameters = new Values();
                 String parametersWithoutDoc = "";
                 java.lang.reflect.Type[] parameterTypes = method.getGenericParameterTypes();
                 for (int parameterCounter = 0; parameterCounter < method.getParameterCount(); parameterCounter++) {
                     Parameter parameter = methodParameters[parameterCounter];
-                    if (!firstParameter) {
-                        contents.getMarkdown().append(", ");
-                        contents.getTypeScriptDeclarations().append(", ");
-                    }
                     ParameterDoc parameterDoc = null;
                     if (methodDoc != null) {
                         for (int _parameterCounter = 0; _parameterCounter < methodDoc.parameters().length; _parameterCounter++) {
@@ -527,10 +531,8 @@ public class LibraryContent {
                         if (!parametersWithoutDoc.isEmpty()) {
                             parametersWithoutDoc += ", ";
                         }
-
-                        parametersWithoutDoc += parameter.getName() + ":"+ parameter.getType().getName();
+                        parametersWithoutDoc += parameter.getName() + ":" + parameter.getType().getName();
                     }
-
                     if (parameterTranslationDoc != null) {
                         parameterName = parameterTranslationDoc.name().isEmpty() ? parameterDoc.name() : parameterTranslationDoc.name();
                     }
@@ -540,7 +542,58 @@ public class LibraryContent {
                                     .set("parameterTranslationDoc", parameterTranslationDoc)
                                     .set("parameterName", parameterName)
                     );
-
+                }
+                for (Values _parameter : parameters.list(Values.class)) {
+                    Parameter parameter = _parameter.get("parameter");
+                    String parameterName = _parameter.getString("parameterName", parameter.getName());
+                    ParameterTranslationDoc parameterTranslationDoc = _parameter.get("parameterTranslationDoc");
+                    if (parameterTranslationDoc != null) {
+                        String[] lines = parameterTranslationDoc.description().split("\n");
+                        boolean firstLine = true;
+                        for (String line : lines) {
+                            if (line.isBlank()) {
+                                continue;
+                            }
+                            if (firstLine) {
+                                contents.getTypeScriptDeclarations().append("\t\t").append(" * @param ");
+                                contents.getTypeScriptDeclarations().append(parameterName + " - " + line + "\n");
+                            } else {
+                                contents.getTypeScriptDeclarations().append("\t\t").append(" *   " + line + "\n");
+                            }
+                            firstLine = false;
+                        }
+                    }
+                }
+                if (returnTranslationDoc != null) {
+                    String[] lines = returnTranslationDoc.description().split("\n");
+                    boolean firstLine = true;
+                    for (String line : lines) {
+                        if (line.isBlank()) {
+                            continue;
+                        }
+                        if (firstLine) {
+                            contents.getTypeScriptDeclarations().append("\t\t").append(" * @returns ");
+                            contents.getTypeScriptDeclarations().append(line + "\n");
+                        } else {
+                            contents.getTypeScriptDeclarations().append("\t\t").append(" *   " + line + "\n");
+                        }
+                        firstLine = false;
+                    }
+                }
+                if (methodDoc != null) {
+                    contents.getTypeScriptDeclarations().append("\t\t").append(" */\n");
+                }
+                contents.getMarkdown().append("(");
+                contents.getTypeScriptDeclarations().append("\t\t").append("(");
+                int parameterCounter = -1;
+                for (Values _parameter : parameters.list(Values.class)) {
+                    parameterCounter++;
+                    if (parameterCounter > 0) {
+                        contents.getMarkdown().append(", ");
+                        contents.getTypeScriptDeclarations().append(", ");
+                    }
+                    Parameter parameter = _parameter.get("parameter");
+                    String parameterName = _parameter.getString("parameterName", parameter.getName());
                     contents.getMarkdown().append(
                             span(plainMarkdown, "color: '#FF8000'", parameterName)
                     );
@@ -562,7 +615,6 @@ public class LibraryContent {
                     );
                     contents.getTypeScriptDeclarations().append(": ");
                     contents.getTypeScriptDeclarations().append(type(contents, parameterTypes[parameterCounter], FormatType.TypeScript));
-                    firstParameter = false;
                 }
                 if (!parametersWithoutDoc.isEmpty()) {
                     System.out.println("# " + name + "." + method.getName() + "(" + parametersWithoutDoc + ")");
