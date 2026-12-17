@@ -37,7 +37,7 @@ import org.netuno.tritao.db.DBError;
 @LibraryDoc(translations = {
         @LibraryTranslationDoc(
                 language=LanguageDoc.PT,
-                title = "Column",
+                title = "DBColumn",
                 introduction = "Realiza a manipulação de colunas em base de dados.",
                 howToUse = {
                         @SourceCodeDoc(
@@ -53,7 +53,7 @@ import org.netuno.tritao.db.DBError;
                 }
         )
 })
-public class Column extends ManagerBase {
+public class DBColumn extends ManagerBase {
 
     public enum Type {
         INT,
@@ -192,11 +192,11 @@ public class Column extends ManagerBase {
     protected int scale = 0;
     protected String _default;
 
-    public Column(BuilderBase base) {
+    public DBColumn(BuilderBase base) {
         super(base);
     }
 
-    public Column(Proteu proteu, Hili hili, String key) {
+    public DBColumn(Proteu proteu, Hili hili, String key) {
         super(proteu, hili, key);
     }
 
@@ -204,7 +204,7 @@ public class Column extends ManagerBase {
         return tableName;
     }
 
-    public Column setTableName(String tableName) {
+    public DBColumn setTableName(String tableName) {
         this.tableName = tableName;
         return this;
     }
@@ -213,7 +213,7 @@ public class Column extends ManagerBase {
         return name;
     }
 
-    public Column setName(String name) {
+    public DBColumn setName(String name) {
         try {
             this.name = DB.sqlInjectionRawName(name);
         } catch (Exception e) {
@@ -227,11 +227,11 @@ public class Column extends ManagerBase {
         return type;
     }
     
-    public Column setType(String typeName) {
+    public DBColumn setType(String typeName) {
     	return setType(Type.valueFrom(typeName));
     }
 
-    public Column setType(Type type) {
+    public DBColumn setType(Type type) {
         this.type = type;
         this.type.setBuilder(this.getBuilder());
         this.type.setPrimaryKey(isPrimaryKey());
@@ -264,7 +264,7 @@ public class Column extends ManagerBase {
         return primaryKey;
     }
 
-    public Column setPrimaryKey(boolean primaryKey) {
+    public DBColumn setPrimaryKey(boolean primaryKey) {
         this.primaryKey = primaryKey;
         if (getType() != null) {
             getType().setPrimaryKey(isPrimaryKey());
@@ -276,7 +276,7 @@ public class Column extends ManagerBase {
         return notNull;
     }
 
-    public Column setNotNull(boolean notNull) {
+    public DBColumn setNotNull(boolean notNull) {
         this.notNull = notNull;
         return this;
     }
@@ -285,7 +285,7 @@ public class Column extends ManagerBase {
         return maxLength;
     }
 
-    public Column setMaxLength(int maxLength) {
+    public DBColumn setMaxLength(int maxLength) {
         this.maxLength = maxLength;
         return this;
     }
@@ -294,7 +294,7 @@ public class Column extends ManagerBase {
         return scale;
     }
 
-    public Column setScale(int scale) {
+    public DBColumn setScale(int scale) {
         this.scale = scale;
         return this;
     }
@@ -303,7 +303,7 @@ public class Column extends ManagerBase {
         return precision;
     }
 
-    public Column setPrecision(int precision) {
+    public DBColumn setPrecision(int precision) {
         this.precision = precision;
         return this;
     }
@@ -312,7 +312,7 @@ public class Column extends ManagerBase {
         return _default;
     }
 
-    public Column setDefault() {
+    public DBColumn setDefault() {
         if (getType() == Type.INT) {
             this.setDefault(0);
         } else if (getType() == Type.BIGINT) {
@@ -340,7 +340,7 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefault(long _default) {
+    public DBColumn setDefault(long _default) {
         if (getType() == Type.INT) {
             this._default = Integer.toString((int)_default);
         } else if (getType() == Type.BIGINT) {
@@ -355,7 +355,7 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefault(float _default) {
+    public DBColumn setDefault(float _default) {
         if (getType() == Type.INT) {
             this._default = Integer.toString((int)_default);
         } else if (getType() == Type.BIGINT) {
@@ -370,7 +370,7 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefault(double _default) {
+    public DBColumn setDefault(double _default) {
         if (getType() == Type.INT) {
             this._default = Integer.toString((int)_default);
         } else if (getType() == Type.BIGINT) {
@@ -385,7 +385,7 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefault(String _default) {
+    public DBColumn setDefault(String _default) {
         if (getType() == Type.VARCHAR || getType() == Type.TEXT) {
             if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
                 this._default = "'"+ DB.sqlInjection(_default) +"'";
@@ -396,7 +396,7 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefault(boolean _default) {
+    public DBColumn setDefault(boolean _default) {
         if (getType() == Type.BOOLEAN) {
             this._default = _default ? getBuilder().booleanTrue() : getBuilder().booleanFalse();
         } else if (getType() == Type.TIMESTAMP) {
@@ -407,7 +407,7 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefaultAsNewUUID() {
+    public DBColumn setDefaultAsNewUUID() {
         if (getType() == Type.UUID) {
             if (isMariaDB()) {
                 this._default = "null";
@@ -420,7 +420,7 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefaultAsCurrentTimeStamp() {
+    public DBColumn setDefaultAsCurrentTimeStamp() {
         if (getType() == Type.TIMESTAMP) {
             this._default = getBuilder().getCurrentTimeStampFunction();
         } else {
@@ -429,7 +429,7 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefaultAsCurrentDate() {
+    public DBColumn setDefaultAsCurrentDate() {
         if (getType() == Type.DATE) {
             if (isMariaDB()) {
                 this._default = "";
@@ -442,7 +442,7 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column setDefaultAsCurrentTime() {
+    public DBColumn setDefaultAsCurrentTime() {
         if (getType() == Type.TIME) {
             if (isMariaDB()) {
                 this._default = "";
@@ -487,7 +487,7 @@ public class Column extends ManagerBase {
         return getDefault() != null && !getDefault().isEmpty() ? "default "+ getDefault() : "";
     }
 
-    public Column changeType(String table) {
+    public DBColumn changeType(String table) {
         try {
             if (isMariaDB() || isClickHouse()) {
                 getExecutor().execute("alter table " + getBuilder().escape(DB.sqlInjectionRawName(table)) + " modify column " + getBuilder().escape(DB.sqlInjectionRawName(getName())) + " " + toTypeDefinition() + " " + toDefaultDefinition() + ";");
@@ -513,11 +513,11 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column rename(String table, String oldName, String newName) {
+    public DBColumn rename(String table, String oldName, String newName) {
         try {
             String oldRawSQLName = DB.sqlInjectionRawName(oldName);
             String newRawSQLName = DB.sqlInjectionRawName(newName);
-            if (!new CheckExists(this).column(table, newRawSQLName)) {
+            if (!new DBCheckExists(this).column(table, newRawSQLName)) {
                 DBVersion version = new DBVersion(this);
                 if (isH2()) {
                     getExecutor().execute("alter table " + getBuilder().escape(DB.sqlInjectionRawName(table)) + " alter column " + getBuilder().escape(oldRawSQLName) + " rename to " + getBuilder().escape(newRawSQLName) + "");
@@ -550,9 +550,9 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column renameIfExists(String table, String oldName, String newName) {
+    public DBColumn renameIfExists(String table, String oldName, String newName) {
         try {
-            if (new CheckExists(this).column(table, oldName)) {
+            if (new DBCheckExists(this).column(table, oldName)) {
                 rename(table, oldName, newName);
             }
         } catch (Exception e) {
@@ -561,9 +561,9 @@ public class Column extends ManagerBase {
         return this;
     }
 
-    public Column drop(String table, String column) {
+    public DBColumn drop(String table, String column) {
         try {
-            if (new CheckExists(this).column(table, column)) {
+            if (new DBCheckExists(this).column(table, column)) {
                 getExecutor().execute("alter table "+ getBuilder().escape(DB.sqlInjectionRawName(table)) +" drop column "+ getBuilder().escape(DB.sqlInjectionRawName(column)) + ";");
             }
         } catch (Exception e) {

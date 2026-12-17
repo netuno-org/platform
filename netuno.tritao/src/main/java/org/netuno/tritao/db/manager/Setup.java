@@ -50,10 +50,10 @@ public class Setup extends ManagerBase {
 
     public void run() {
         try {
-            CheckExists checkExists = new CheckExists(this);
-            Index index = new Index(this);
+            DBCheckExists checkExists = new DBCheckExists(this);
+            DBIndex index = new DBIndex(this);
 
-            Sequence sequence = new Sequence(this)
+            DBSequence sequence = new DBSequence(this)
                     .renameIfExists("tritao_table_id", "netuno_table_id")
                     .renameIfExists("tritao_design_id", "netuno_design_id")
                     .renameIfExists("tritao_group_id", "netuno_group_id")
@@ -67,7 +67,7 @@ public class Setup extends ManagerBase {
                     .renameIfExists("tritao_statistic_moment_id", "netuno_statistic_moment_id")
                     .renameIfExists("tritao_statistic_avarage_id", "netuno_statistic_avarage_id");
 
-            Table table = new Table(this)
+            DBTable table = new DBTable(this)
                     .renameIfExists("tritao_table", "netuno_table")
                     .renameIfExists("tritao_design", "netuno_design")
                     .renameIfExists("tritao_group", "netuno_group")
@@ -86,66 +86,66 @@ public class Setup extends ManagerBase {
 
             table.syncAutoIncrementIds();
 
-            new Column(this)
+            new DBColumn(this)
                     .renameIfExists("netuno_group", "tritao_group", "netuno_group");
 
             table.create("netuno_app",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("name").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("config").setType(Column.Type.TEXT).setNotNull(false).setDefault(),
-                    table.newColumn().setName("extra").setType(Column.Type.TEXT).setNotNull(false).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("name").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("config").setType(DBColumn.Type.TEXT).setNotNull(false).setDefault(),
+                    table.newColumn().setName("extra").setType(DBColumn.Type.TEXT).setNotNull(false).setDefault()
             );
             sequence.create("netuno_app_id");
             
             table.create("netuno_app_table",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("app_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("table_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("app_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("table_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault()
             );
             index.create("netuno_app_table", "app_id");
             index.create("netuno_app_table", "table_id");
             sequence.create("netuno_app_table_id");
             
             table.create("netuno_app_meta",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("key").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("value").setType(Column.Type.TEXT).setNotNull(false).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("key").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("value").setType(DBColumn.Type.TEXT).setNotNull(false).setDefault()
             );
             sequence.create("netuno_app_meta_id");
 
             if (checkExists.column("netuno_table", "displayname")) {
-                new Column(this)
+                new DBColumn(this)
                         .renameIfExists("netuno_table", "displayname", "title");
             }
 
             table.create("netuno_table",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("name").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("title").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("description").setType(Column.Type.TEXT),
-                    table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("group_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("js").setType(Column.Type.TEXT),
-                    table.newColumn().setName("report").setType(Column.Type.BOOLEAN).setDefault(),
-                    table.newColumn().setName("show_id").setType(Column.Type.BOOLEAN).setDefault(true),
-                    table.newColumn().setName("control_active").setType(Column.Type.BOOLEAN).setDefault(true),
-                    table.newColumn().setName("control_user").setType(Column.Type.BOOLEAN).setDefault(),
-                    table.newColumn().setName("control_group").setType(Column.Type.BOOLEAN).setDefault(),
-                    table.newColumn().setName("export_xls").setType(Column.Type.BOOLEAN).setDefault(true),
-                    table.newColumn().setName("export_xml").setType(Column.Type.BOOLEAN).setDefault(true),
-                    table.newColumn().setName("export_json").setType(Column.Type.BOOLEAN).setDefault(true),
-                    table.newColumn().setName("export_id").setType(Column.Type.BOOLEAN).setDefault(true),
-                    table.newColumn().setName("export_uid").setType(Column.Type.BOOLEAN).setDefault(true),
-                    table.newColumn().setName("export_lastchange").setType(Column.Type.BOOLEAN).setDefault(true),
-                    table.newColumn().setName("big").setType(Column.Type.BOOLEAN).setDefault(),
-                    table.newColumn().setName("parent_id").setType(Column.Type.BIGINT).setDefault(),
-                    table.newColumn().setName("reorder").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("report_behaviour").setType(Column.Type.INT).setNotNull(false).setDefault(),
-                    table.newColumn().setName("firebase").setType(Column.Type.VARCHAR).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("name").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("title").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("description").setType(DBColumn.Type.TEXT),
+                    table.newColumn().setName("user_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("group_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("js").setType(DBColumn.Type.TEXT),
+                    table.newColumn().setName("report").setType(DBColumn.Type.BOOLEAN).setDefault(),
+                    table.newColumn().setName("show_id").setType(DBColumn.Type.BOOLEAN).setDefault(true),
+                    table.newColumn().setName("control_active").setType(DBColumn.Type.BOOLEAN).setDefault(true),
+                    table.newColumn().setName("control_user").setType(DBColumn.Type.BOOLEAN).setDefault(),
+                    table.newColumn().setName("control_group").setType(DBColumn.Type.BOOLEAN).setDefault(),
+                    table.newColumn().setName("export_xls").setType(DBColumn.Type.BOOLEAN).setDefault(true),
+                    table.newColumn().setName("export_xml").setType(DBColumn.Type.BOOLEAN).setDefault(true),
+                    table.newColumn().setName("export_json").setType(DBColumn.Type.BOOLEAN).setDefault(true),
+                    table.newColumn().setName("export_id").setType(DBColumn.Type.BOOLEAN).setDefault(true),
+                    table.newColumn().setName("export_uid").setType(DBColumn.Type.BOOLEAN).setDefault(true),
+                    table.newColumn().setName("export_lastchange").setType(DBColumn.Type.BOOLEAN).setDefault(true),
+                    table.newColumn().setName("big").setType(DBColumn.Type.BOOLEAN).setDefault(),
+                    table.newColumn().setName("parent_id").setType(DBColumn.Type.BIGINT).setDefault(),
+                    table.newColumn().setName("reorder").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("report_behaviour").setType(DBColumn.Type.INT).setNotNull(false).setDefault(),
+                    table.newColumn().setName("firebase").setType(DBColumn.Type.VARCHAR).setDefault()
             );
             index.create("netuno_table", "group_id");
             index.create("netuno_table", "parent_id");
@@ -157,68 +157,68 @@ public class Setup extends ManagerBase {
 
 
             if (checkExists.column("netuno_design", "displayname")) {
-                new Column(this)
+                new DBColumn(this)
                         .renameIfExists("netuno_design", "displayname", "title");
             }
             if (checkExists.column("netuno_design", "notnull")) {
-                new Column(this)
+                new DBColumn(this)
                         .renameIfExists("netuno_design", "notnull", "mandatory");
             }
             if (checkExists.column("netuno_design", "primarykey")) {
-                new Column(this)
+                new DBColumn(this)
                         .renameIfExists("netuno_design", "primarykey", "unique");
             }
 
             table.create("netuno_design",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("table_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("name").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("title").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("description").setType(Column.Type.TEXT),
-                    table.newColumn().setName("x").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("y").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("type").setType(Column.Type.VARCHAR).setMaxLength(50).setNotNull(true).setDefault(),
-                    table.newColumn().setName("unique").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(false),
-                    table.newColumn().setName("mandatory").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(false),
-                    table.newColumn().setName("width").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("height").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("max").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("min").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("colspan").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("rowspan").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("tdwidth").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("tdheight").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("whenresult").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("whenfilter").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("whenedit").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("whenview").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("whennew").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("whenexport").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("group_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("view_user_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("view_group_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("edit_user_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("edit_group_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("properties").setType(Column.Type.TEXT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("firebase").setType(Column.Type.VARCHAR).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("table_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("name").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("title").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("description").setType(DBColumn.Type.TEXT),
+                    table.newColumn().setName("x").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("y").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("type").setType(DBColumn.Type.VARCHAR).setMaxLength(50).setNotNull(true).setDefault(),
+                    table.newColumn().setName("unique").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(false),
+                    table.newColumn().setName("mandatory").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(false),
+                    table.newColumn().setName("width").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("height").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("max").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("min").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("colspan").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("rowspan").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("tdwidth").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("tdheight").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("whenresult").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("whenfilter").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("whenedit").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("whenview").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("whennew").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("whenexport").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("user_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("group_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("view_user_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("view_group_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("edit_user_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("edit_group_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("properties").setType(DBColumn.Type.TEXT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("firebase").setType(DBColumn.Type.VARCHAR).setDefault()
             );
             index.create("netuno_design", "table_id");
             sequence.create("netuno_design_id");
 
             table.create("netuno_group",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("name").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("netuno_group").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("login_allowed").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("active").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("report").setType(Column.Type.TEXT).setNotNull(false).setDefault(),
-                    table.newColumn().setName("code").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("mail").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("config").setType(Column.Type.TEXT).setNotNull(false).setDefault(),
-                    table.newColumn().setName("extra").setType(Column.Type.TEXT).setNotNull(false).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("name").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("netuno_group").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("login_allowed").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("active").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("report").setType(DBColumn.Type.TEXT).setNotNull(false).setDefault(),
+                    table.newColumn().setName("code").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("mail").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("config").setType(DBColumn.Type.TEXT).setNotNull(false).setDefault(),
+                    table.newColumn().setName("extra").setType(DBColumn.Type.TEXT).setNotNull(false).setDefault()
             );
             sequence.create("netuno_group_id");
 
@@ -228,9 +228,9 @@ public class Setup extends ManagerBase {
             }
 
             table.create("netuno_auth_provider",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("name").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("code").setType(Column.Type.VARCHAR).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("name").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("code").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault()
             );
             sequence.create("netuno_auth_provider_id");
 
@@ -260,34 +260,34 @@ public class Setup extends ManagerBase {
             }
 
             table.create("netuno_user",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("name").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("nonce").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("nonce_generator").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("group_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("user").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("pass").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("active").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("no_pass").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(false),
-                    table.newColumn().setName("report").setType(Column.Type.TEXT).setNotNull(false).setDefault(),
-                    table.newColumn().setName("code").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("mail").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("config").setType(Column.Type.TEXT).setNotNull(false).setDefault(),
-                    table.newColumn().setName("extra").setType(Column.Type.TEXT).setNotNull(false).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("name").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("nonce").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("nonce_generator").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("group_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("user").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("pass").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("active").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("no_pass").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(false),
+                    table.newColumn().setName("report").setType(DBColumn.Type.TEXT).setNotNull(false).setDefault(),
+                    table.newColumn().setName("code").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("mail").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("config").setType(DBColumn.Type.TEXT).setNotNull(false).setDefault(),
+                    table.newColumn().setName("extra").setType(DBColumn.Type.TEXT).setNotNull(false).setDefault()
             );
             index.create("netuno_user", "group_id");
             sequence.create("netuno_user_id");
 
             table.create("netuno_auth_history",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("moment").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(),
-                    table.newColumn().setName("ip").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("success").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(false),
-                    table.newColumn().setName("lock").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(false),
-                    table.newColumn().setName("unlock").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(false)
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("user_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("moment").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(),
+                    table.newColumn().setName("ip").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("success").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(false),
+                    table.newColumn().setName("lock").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(false),
+                    table.newColumn().setName("unlock").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(false)
             );
             sequence.create("netuno_auth_history_id");
             index.create("netuno_auth_history", "user_id");
@@ -295,15 +295,15 @@ public class Setup extends ManagerBase {
             index.create("netuno_auth_history", "ip");
 
             table.create("netuno_auth_provider_user",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("provider_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setNotNull(false).setDefault(),
-                    table.newColumn().setName("code").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("moment").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(),
-                    table.newColumn().setName("email").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("name").setType(Column.Type.VARCHAR).setNotNull(false).setDefault(),
-                    table.newColumn().setName("username").setType(Column.Type.VARCHAR).setNotNull(false).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("provider_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("user_id").setType(DBColumn.Type.BIGINT).setNotNull(false).setDefault(),
+                    table.newColumn().setName("code").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("moment").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(),
+                    table.newColumn().setName("email").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("name").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault(),
+                    table.newColumn().setName("username").setType(DBColumn.Type.VARCHAR).setNotNull(false).setDefault()
             );
             sequence.create("netuno_auth_provider_user_id");
             index.create("netuno_auth_provider_user", "user_id");
@@ -320,64 +320,64 @@ public class Setup extends ManagerBase {
             }
 
             table.create("netuno_group_rule",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("group_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("table_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("active").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("rule_read").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("rule_write").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("rule_delete").setType(Column.Type.INT).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("group_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("table_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("active").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("rule_read").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("rule_write").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("rule_delete").setType(DBColumn.Type.INT).setNotNull(true).setDefault()
             );
             index.create("netuno_group_rule", "group_id");
             index.create("netuno_group_rule", "table_id");
             sequence.create("netuno_group_rule_id");
 
             table.create("netuno_user_rule",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("table_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("active").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("rule_read").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("rule_write").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("rule_delete").setType(Column.Type.INT).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("user_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("table_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("active").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("rule_read").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("rule_write").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("rule_delete").setType(DBColumn.Type.INT).setNotNull(true).setDefault()
             );
             index.create("netuno_user_rule", "user_id");
             index.create("netuno_user_rule", "table_id");
             sequence.create("netuno_user_rule_id");
 
             table.create("netuno_client",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("name").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("token").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("secret").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("active").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true)
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("name").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("token").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("secret").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("active").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true)
             );
             sequence.create("netuno_client_id");
 
             table.create("netuno_client_hit",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("client_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("moment").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("client_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("user_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("moment").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault()
             );
             index.create("netuno_client_hit", "client_id");
             index.create("netuno_client_hit", "user_id");
             sequence.create("netuno_client_hit_id");
 
             table.create("netuno_log",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("group_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("moment").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(),
-                    table.newColumn().setName("action").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("table_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("item_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("data").setType(Column.Type.TEXT).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("user_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("group_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("moment").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(),
+                    table.newColumn().setName("action").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("table_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("item_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("data").setType(DBColumn.Type.TEXT).setNotNull(true).setDefault()
             );
             index.create("netuno_log", "user_id");
             index.create("netuno_log", "group_id");
@@ -421,72 +421,72 @@ public class Setup extends ManagerBase {
             */
 
             table.create("netuno_auth_jwt_token",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
                     //table.newColumn().setName("app_id").setType(Column.Type.INT).setNotNull(true).setDefault(),
                     //table.newColumn().setName("web_origin_id").setType(Column.Type.INT).setDefault(),
-                    table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setDefault(),
-                    table.newColumn().setName("short_token").setType(Column.Type.VARCHAR).setNotNull(true).setMaxLength(250).setDefault(),
-                    table.newColumn().setName("access_token").setType(Column.Type.TEXT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("refresh_token").setType(Column.Type.TEXT).setDefault(),
-                    table.newColumn().setName("created").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("access_expires").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("refresh_expires").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(true),
-                    table.newColumn().setName("active").setType(Column.Type.BOOLEAN).setNotNull(true).setDefault(true)
+                    table.newColumn().setName("user_id").setType(DBColumn.Type.BIGINT).setDefault(),
+                    table.newColumn().setName("short_token").setType(DBColumn.Type.VARCHAR).setNotNull(true).setMaxLength(250).setDefault(),
+                    table.newColumn().setName("access_token").setType(DBColumn.Type.TEXT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("refresh_token").setType(DBColumn.Type.TEXT).setDefault(),
+                    table.newColumn().setName("created").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("access_expires").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("refresh_expires").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(true),
+                    table.newColumn().setName("active").setType(DBColumn.Type.BOOLEAN).setNotNull(true).setDefault(true)
             );
             sequence.create("netuno_auth_jwt_token_id");
 
             table.create("netuno_query_history",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("db").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("moment").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(),
-                    table.newColumn().setName("command").setType(Column.Type.TEXT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("count").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("time").setType(Column.Type.INT).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("db").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("moment").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(),
+                    table.newColumn().setName("command").setType(DBColumn.Type.TEXT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("count").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("time").setType(DBColumn.Type.INT).setNotNull(true).setDefault()
             );
             sequence.create("netuno_query_history_id");
 
             table.create("netuno_query_stored",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("name").setType(Column.Type.VARCHAR).setNotNull(true).setDefault(),
-                    table.newColumn().setName("moment").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(),
-                    table.newColumn().setName("command").setType(Column.Type.TEXT).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("name").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault(),
+                    table.newColumn().setName("moment").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(),
+                    table.newColumn().setName("command").setType(DBColumn.Type.TEXT).setNotNull(true).setDefault()
             );
             sequence.create("netuno_query_stored_id");
 
             table.create("netuno_statistic_type",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("code").setType(Column.Type.VARCHAR).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("code").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault()
             );
             sequence.create("netuno_statistic_type_id");
 
             table.create("netuno_statistic_moment",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("type_id").setType(Column.Type.INT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("moment").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(),
-                    table.newColumn().setName("count").setType(Column.Type.INT).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("type_id").setType(DBColumn.Type.INT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("moment").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(),
+                    table.newColumn().setName("count").setType(DBColumn.Type.INT).setNotNull(true).setDefault()
             );
             index.create("netuno_statistic_moment", "type_id");
             sequence.create("netuno_statistic_moment_id");
 
             table.create("netuno_statistic_average_type",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("code").setType(Column.Type.VARCHAR).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("code").setType(DBColumn.Type.VARCHAR).setNotNull(true).setDefault()
             );
             sequence.create("netuno_statistic_average_type_id");
 
             table.create("netuno_statistic_average",
-                    table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                    table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                    table.newColumn().setName("type_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("average_type_id").setType(Column.Type.BIGINT).setNotNull(true).setDefault(),
-                    table.newColumn().setName("moment").setType(Column.Type.TIMESTAMP).setNotNull(true).setDefault(),
-                    table.newColumn().setName("average").setType(Column.Type.INT).setNotNull(true).setDefault()
+                    table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                    table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                    table.newColumn().setName("type_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("average_type_id").setType(DBColumn.Type.BIGINT).setNotNull(true).setDefault(),
+                    table.newColumn().setName("moment").setType(DBColumn.Type.TIMESTAMP).setNotNull(true).setDefault(),
+                    table.newColumn().setName("average").setType(DBColumn.Type.INT).setNotNull(true).setDefault()
             );
             index.create("netuno_statistic_average", "type_id");
             sequence.create("netuno_statistic_average_id");
@@ -529,31 +529,31 @@ public class Setup extends ManagerBase {
             if (!checkExists.column("netuno_table", "show_id")) {
                 table.create(
                         "netuno_table",
-                        table.newColumn().setName("show_id").setType(Column.Type.BOOLEAN).setDefault(true)
+                        table.newColumn().setName("show_id").setType(DBColumn.Type.BOOLEAN).setDefault(true)
                 );
             }
             if (!checkExists.column("netuno_table", "reorder")) {
                 table.create(
                         "netuno_table",
-                        table.newColumn().setName("reorder").setType(Column.Type.INT).setNotNull(true).setDefault()
+                        table.newColumn().setName("reorder").setType(DBColumn.Type.INT).setNotNull(true).setDefault()
                 );
             }
             if (!checkExists.column("netuno_table", "description")) {
                 table.create(
                         "netuno_table",
-                        table.newColumn().setName("description").setType(Column.Type.TEXT)
+                        table.newColumn().setName("description").setType(DBColumn.Type.TEXT)
                 );
             }
             if (!checkExists.column("netuno_design", "description")) {
                 table.create(
                         "netuno_design",
-                        table.newColumn().setName("description").setType(Column.Type.TEXT)
+                        table.newColumn().setName("description").setType(DBColumn.Type.TEXT)
                 );
             }
             if (!checkExists.column("netuno_group", "login_allowed")) {
                 table.create(
                         "netuno_group",
-                        table.newColumn().setName("login_allowed").setType(Column.Type.BOOLEAN).setDefault(true)
+                        table.newColumn().setName("login_allowed").setType(DBColumn.Type.BOOLEAN).setDefault(true)
                 );
             }
             List<Values> formTables = getExecutor().query("select * from netuno_table where report = "+ getBuilder().booleanFalse());
@@ -561,7 +561,7 @@ public class Setup extends ManagerBase {
                 if (!checkExists.column(formTable.getString("name"), "uid")) {
                     table.create(
                             formTable.getString("name"),
-                            table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault()
+                            table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault()
                     );
                 }
             }

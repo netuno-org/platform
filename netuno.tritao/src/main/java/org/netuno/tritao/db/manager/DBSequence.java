@@ -18,8 +18,6 @@
 package org.netuno.tritao.db.manager;
 
 import org.apache.commons.collections4.ListUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.netuno.library.doc.LanguageDoc;
 import org.netuno.library.doc.LibraryDoc;
 import org.netuno.library.doc.LibraryTranslationDoc;
@@ -41,7 +39,7 @@ import java.util.List;
 @LibraryDoc(translations = {
         @LibraryTranslationDoc(
                 language=LanguageDoc.PT,
-                title = "Sequence",
+                title = "DBSequence",
                 introduction = "Realiza a manipulação de sequências em base de dados.",
                 howToUse = {
                         @SourceCodeDoc(
@@ -56,13 +54,13 @@ import java.util.List;
                 }
         )
 })
-public class Sequence extends ManagerBase {
+public class DBSequence extends ManagerBase {
 
-    public Sequence(BuilderBase base) {
+    public DBSequence(BuilderBase base) {
         super(base);
     }
 
-    public Sequence(Proteu proteu, Hili hili, String key) {
+    public DBSequence(Proteu proteu, Hili hili, String key) {
         super(proteu, hili, key);
     }
 
@@ -70,15 +68,15 @@ public class Sequence extends ManagerBase {
         return isH2() || isPostgreSQL() || isDuckDB() || isOracle();
     }
 
-    public Sequence create(String name) {
+    public DBSequence create(String name) {
         return create(name, 1);
     }
 
-    public Sequence create(String name, long startWith) {
+    public DBSequence create(String name, long startWith) {
         try {
             String rawSQLName = DB.sqlInjectionRawName(name);
             if ((isH2() || isPostgreSQL() || isDuckDB() || isOracle())
-                && !new CheckExists(this).sequence(rawSQLName)
+                && !new DBCheckExists(this).sequence(rawSQLName)
             ) {
                 getExecutor().execute("create sequence "+ getBuilder().appendIfNotExists() +" " + getBuilder().escape(rawSQLName) + " start with " + startWith + ";");
             }
@@ -88,10 +86,10 @@ public class Sequence extends ManagerBase {
         return this;
     }
 
-    public Sequence drop(String name) {
+    public DBSequence drop(String name) {
         try {
             if ((isH2() || isPostgreSQL() || isDuckDB() || isOracle())
-                && new CheckExists(this).sequence(name)
+                && new DBCheckExists(this).sequence(name)
             ) {
                 getExecutor().execute("drop sequence "+ getBuilder().appendIfExists() +" "+ getBuilder().escape(DB.sqlInjectionRawName(name)) + "");
             }
@@ -101,11 +99,11 @@ public class Sequence extends ManagerBase {
         return this;
     }
 
-    public Sequence rename(String oldName, String newName) {
+    public DBSequence rename(String oldName, String newName) {
         try {
             String oldRawSQLName = DB.sqlInjectionRawName(oldName);
             String newRawSQLName = DB.sqlInjectionRawName(newName);
-            if (!new CheckExists(this).sequence(newRawSQLName)) {
+            if (!new DBCheckExists(this).sequence(newRawSQLName)) {
                 if (isH2()) {
                     getExecutor().execute("create sequence "+ getBuilder().appendIfNotExists() +" " + getBuilder().escape(newRawSQLName) + " start with (next value for "+ getBuilder().escape(oldRawSQLName) +");");
                     drop(oldRawSQLName);
@@ -121,10 +119,10 @@ public class Sequence extends ManagerBase {
         return this;
     }
 
-    public Sequence renameIfExists(String oldName, String newName) {
+    public DBSequence renameIfExists(String oldName, String newName) {
         try {
             String oldRawSQLName = DB.sqlInjectionRawName(oldName);
-            if (new CheckExists(this).sequence(oldRawSQLName)) {
+            if (new DBCheckExists(this).sequence(oldRawSQLName)) {
                 rename(oldName, newName);
             }
         } catch (Exception e) {
@@ -156,7 +154,7 @@ public class Sequence extends ManagerBase {
         return "nextval('"+ sequenceName +"')";
     }
 
-    public Sequence restart(String sequenceName, long nextValue) {
+    public DBSequence restart(String sequenceName, long nextValue) {
         try {
             if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
                 if (isOracle()) {
@@ -172,7 +170,7 @@ public class Sequence extends ManagerBase {
         return this;
     }
 
-    public Sequence restart(String sequenceName, String tableName, String column) {
+    public DBSequence restart(String sequenceName, String tableName, String column) {
         try {
             if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
                 List<Values> result = getExecutor().query("select max(" + getBuilder().escape(column) + ") from " + getBuilder().escape(tableName));
@@ -187,13 +185,13 @@ public class Sequence extends ManagerBase {
         return this;
     }
 
-    public Sequence syncAll() {
-        var coreTableNames = new Table(this).coreNames();
+    public DBSequence syncAll() {
+        var coreTableNames = new DBTable(this).coreNames();
         var tables = getBuilder().selectTable().stream().map((t) -> t.getString("name")).toList();
         for (var tableName : ListUtils.union(tables, coreTableNames)) {
             var dbCount = getExecutor().queryFirst("SELECT MAX(id) AS "+ getBuilder().escape("total") +" FROM "+ tableName);
             var sequenceName = tableName + "_id";
-            if (new CheckExists(this).sequence(sequenceName)) {
+            if (new DBCheckExists(this).sequence(sequenceName)) {
                 drop(sequenceName);
             }
             create(sequenceName, dbCount.getLong("total") + 1);

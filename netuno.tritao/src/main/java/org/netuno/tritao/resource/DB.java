@@ -3835,8 +3835,8 @@ public class DB extends ResourceBase {
     }, parameters = {},
             returns = {}
     )
-    public CheckExists checkExists() {
-        return new CheckExists(getProteu(), getHili(), key);
+    public DBCheckExists checkExists() {
+        return new DBCheckExists(getProteu(), getHili(), key);
     }
 
     @MethodDoc(translations = {
@@ -3872,8 +3872,8 @@ public class DB extends ResourceBase {
                     })
     }, parameters = {}, returns = {}
     )
-    public Column column() {
-        return new Column(getProteu(), getHili(), key);
+    public DBColumn column() {
+        return new DBColumn(getProteu(), getHili(), key);
     }
 
     @MethodDoc(translations = {
@@ -3907,8 +3907,8 @@ public class DB extends ResourceBase {
                     })
     }, parameters = {}, returns = {}
     )
-    public Index index() {
-        return new Index(getProteu(), getHili(), key);
+    public DBIndex index() {
+        return new DBIndex(getProteu(), getHili(), key);
     }
 
     @MethodDoc(translations = {
@@ -3942,8 +3942,8 @@ public class DB extends ResourceBase {
                     })
     }, parameters = {}, returns = {}
     )
-    public Sequence sequence() {
-        return new Sequence(getProteu(), getHili(), key);
+    public DBSequence sequence() {
+        return new DBSequence(getProteu(), getHili(), key);
     }
 
     @MethodDoc(translations = {
@@ -3980,8 +3980,8 @@ public class DB extends ResourceBase {
     }, parameters = {},
             returns = {}
     )
-    public Table table() {
-        return new Table(getProteu(), getHili(), key);
+    public DBTable table() {
+        return new DBTable(getProteu(), getHili(), key);
     }
 
     public String param(String type) {

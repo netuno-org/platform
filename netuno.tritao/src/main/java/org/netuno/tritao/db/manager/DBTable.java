@@ -38,7 +38,7 @@ import java.util.List;
 @LibraryDoc(translations = {
         @LibraryTranslationDoc(
                 language=LanguageDoc.PT,
-                title = "Table",
+                title = "DBTable",
                 introduction = "Realiza a manipulação de tabelas em base de dados.",
                 howToUse = {
                         @SourceCodeDoc(
@@ -53,21 +53,21 @@ import java.util.List;
                 }
         )
 })
-public class Table extends ManagerBase {
+public class DBTable extends ManagerBase {
 
-    public Table(BuilderBase base) {
+    public DBTable(BuilderBase base) {
         super(base);
     }
 
-    public Table(Proteu proteu, Hili hili, String key) {
+    public DBTable(Proteu proteu, Hili hili, String key) {
         super(proteu, hili, key);
     }
 
-    public Table rename(String oldName, String newName) {
+    public DBTable rename(String oldName, String newName) {
         try {
             String oldRawSQLName = DB.sqlInjectionRawName(oldName);
             String newRawSQLName = DB.sqlInjectionRawName(newName);
-            if (!new CheckExists(this).table(newRawSQLName)) {
+            if (!new DBCheckExists(this).table(newRawSQLName)) {
                 if (isH2() || isPostgreSQL() || isDuckDB() || isOracle()) {
                     getExecutor().execute("ALTER TABLE " + getBuilder().escape(oldRawSQLName) + " RENAME TO " + getBuilder().escape(newRawSQLName) + "");
                 } else if (isMariaDB() || isClickHouse()) {
@@ -82,11 +82,11 @@ public class Table extends ManagerBase {
         return this;
     }
 
-    public Table renameIfExists(String oldName, String newName) {
+    public DBTable renameIfExists(String oldName, String newName) {
         try {
             String oldRawSQLName = DB.sqlInjectionRawName(oldName);
             String newRawSQLName = DB.sqlInjectionRawName(newName);
-            if (new CheckExists(this).table(oldRawSQLName)) {
+            if (new DBCheckExists(this).table(oldRawSQLName)) {
                 rename(oldRawSQLName, newRawSQLName);
             }
         } catch (Exception e) {
@@ -95,10 +95,10 @@ public class Table extends ManagerBase {
         return this;
     }
 
-    public Table drop(String name) {
+    public DBTable drop(String name) {
         try {
             String rawSQLName = DB.sqlInjectionRawName(name);
-            if (new CheckExists(this).table(rawSQLName)) {
+            if (new DBCheckExists(this).table(rawSQLName)) {
                 getExecutor().execute("DROP TABLE "+ getBuilder().escape(rawSQLName));
             }
         } catch (Exception e) {
@@ -107,22 +107,22 @@ public class Table extends ManagerBase {
         return this;
     }
 
-    public Column newColumn() {
-        return new Column(this);
+    public DBColumn newColumn() {
+        return new DBColumn(this);
     }
 
-    public Table create(String name, Column... columns) {
+    public DBTable create(String name, DBColumn... columns) {
         try {
-            for (Column column : columns) {
+            for (DBColumn column : columns) {
                 column.setTableName(name);
             }
-            CheckExists checkExists = new CheckExists(this);
+            DBCheckExists checkExists = new DBCheckExists(this);
             if (!checkExists.table(name)) {
                 if (isH2() || isPostgreSQL() || isMariaDB() || isMSSQL() || isDuckDB() || isClickHouse() || isOracle()) {
                     String columnsDefinitions = "";
                     String extraDefinitions = "";
                     String settings = "";
-                    for (Column column : columns) {
+                    for (DBColumn column : columns) {
                         if (columnsDefinitions.isEmpty()) {
                             columnsDefinitions += column;
                         } else {
@@ -138,7 +138,7 @@ public class Table extends ManagerBase {
                                 extraDefinitions += getBuilder().escape(column.getName());
                             }
                         }
-                        if (isClickHouse() && column.isPrimaryKey() && (column.getType() == Column.Type.INT || column.getType() == Column.Type.BIGINT)) {
+                        if (isClickHouse() && column.isPrimaryKey() && (column.getType() == DBColumn.Type.INT || column.getType() == DBColumn.Type.BIGINT)) {
                             String serialName = getDatabaseName() +"."+ name +"."+ column.getName();
                             getExecutor().execute("SELECT generateSerialID('"+ serialName +"')");
                         }
@@ -158,7 +158,7 @@ public class Table extends ManagerBase {
                 }
             } else {
                 String alterTableCommands = "";
-                for (Column column : columns) {
+                for (DBColumn column : columns) {
                     if (!checkExists.column(name, column.getName())) {
                         String command = "ALTER TABLE "
                                 + getBuilder().escape(DB.sqlInjectionRawName(name))
@@ -183,7 +183,7 @@ public class Table extends ManagerBase {
         return this;
     }
 
-    public Table syncAutoIncrementIds() {
+    public DBTable syncAutoIncrementIds() {
         if (isClickHouse()) {
             var coreTableNames = coreNames();
             var tables = getBuilder().selectTable().stream().map((t) -> t.getString("name")).toList();

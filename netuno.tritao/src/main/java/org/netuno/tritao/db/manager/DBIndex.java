@@ -38,7 +38,7 @@ import org.netuno.tritao.db.DBError;
 @LibraryDoc(translations = {
         @LibraryTranslationDoc(
                 language=LanguageDoc.PT,
-                title = "Index",
+                title = "DBIndex",
                 introduction = "Realiza a manipulação de indexes em base de dados.",
                 howToUse = {
                         @SourceCodeDoc(
@@ -53,22 +53,22 @@ import org.netuno.tritao.db.DBError;
                 }
         )
 })
-public class Index extends ManagerBase {
-    private static Logger logger = LogManager.getLogger(Index.class);
+public class DBIndex extends ManagerBase {
+    private static Logger logger = LogManager.getLogger(DBIndex.class);
 
-    public Index(BuilderBase base) {
+    public DBIndex(BuilderBase base) {
         super(base);
     }
 
-    public Index(Proteu proteu, Hili hili, String key) {
+    public DBIndex(Proteu proteu, Hili hili, String key) {
         super(proteu, hili, key);
     }
 
-    public Index create(String table, String column) {
+    public DBIndex create(String table, String column) {
         try {
             String indexName = DB.sqlInjectionRawName(table + "_" + column + "_idx");
             if ((isH2() || isPostgreSQL() || isDuckDB() || isOracle())
-                    && !new CheckExists(this).index(indexName)) {
+                    && !new DBCheckExists(this).index(indexName)) {
                 getExecutor().execute("create index "+ getBuilder().appendIfNotExists() +" " + getBuilder().escape(indexName) + " on " + getBuilder().escape(DB.sqlInjectionRawName(table)) + "(" + getBuilder().escape(DB.sqlInjectionRawName(column)) + ")");
             }
         } catch (PsamataException e) {

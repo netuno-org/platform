@@ -298,7 +298,7 @@ public class Data extends ManagerBase {
             if (id == 0) {
                 List<Values> sequence = getExecutor().query(
                         "select "
-                        + new Sequence(this).commandNextValue(tableName + "_id")
+                        + new DBSequence(this).commandNextValue(tableName + "_id")
                         + " as id"
                 );
                 id = sequence.get(0).getInt("id");
@@ -332,7 +332,7 @@ public class Data extends ManagerBase {
             getExecutor().execute(insertCommand);
         }
         if (sequenceRestart) {
-            Sequence sequence = new Sequence(this);
+            DBSequence sequence = new DBSequence(this);
             if (sequence.getCurrentValue(tableName + "_id") <= id) {
                 sequence.restart(tableName + "_id", tableName, "id");
             }

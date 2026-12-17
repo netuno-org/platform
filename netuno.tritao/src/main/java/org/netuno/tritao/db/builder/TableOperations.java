@@ -26,34 +26,34 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
                 data.set("title", data.getString("displayname"));
             }
             if (!data.getBoolean("report")) {
-                CheckExists checkExists = new CheckExists(this);
+                DBCheckExists checkExists = new DBCheckExists(this);
                 if (!checkExists.table(DB.sqlInjectionRawName(name))) {
-                    Table table = new Table(this);
+                    DBTable table = new DBTable(this);
                     table.create(
                             name,
-                            table.newColumn().setName("id").setType(Column.Type.BIGINT).setPrimaryKey(true),
-                            table.newColumn().setName("uid").setType(Column.Type.UUID).setNotNull(true).setDefault(),
-                            table.newColumn().setName("user_id").setType(Column.Type.BIGINT).setNotNull(true)
+                            table.newColumn().setName("id").setType(DBColumn.Type.BIGINT).setPrimaryKey(true),
+                            table.newColumn().setName("uid").setType(DBColumn.Type.UUID).setNotNull(true).setDefault(),
+                            table.newColumn().setName("user_id").setType(DBColumn.Type.BIGINT).setNotNull(true)
                                     .setDefault(0),
-                            table.newColumn().setName("group_id").setType(Column.Type.BIGINT).setNotNull(true)
+                            table.newColumn().setName("group_id").setType(DBColumn.Type.BIGINT).setNotNull(true)
                                     .setDefault(0),
-                            table.newColumn().setName("lastchange_time").setType(Column.Type.TIMESTAMP).setNotNull(true)
+                            table.newColumn().setName("lastchange_time").setType(DBColumn.Type.TIMESTAMP).setNotNull(true)
                                     .setDefault(),
-                            table.newColumn().setName("lastchange_user_id").setType(Column.Type.BIGINT).setNotNull(true)
+                            table.newColumn().setName("lastchange_user_id").setType(DBColumn.Type.BIGINT).setNotNull(true)
                                     .setDefault(0),
-                            table.newColumn().setName("active").setType(Column.Type.BOOLEAN).setNotNull(true)
+                            table.newColumn().setName("active").setType(DBColumn.Type.BOOLEAN).setNotNull(true)
                                     .setDefault(true),
-                            table.newColumn().setName("lock").setType(Column.Type.BOOLEAN).setNotNull(true)
+                            table.newColumn().setName("lock").setType(DBColumn.Type.BOOLEAN).setNotNull(true)
                                     .setDefault(false)
                     );
-                    new Index(this).create(name, "user_id").create(name, "group_id").create(name, "lastchange_user_id");
+                    new DBIndex(this).create(name, "user_id").create(name, "group_id").create(name, "lastchange_user_id");
                 } else if (!checkExists.column(name, "id") || !checkExists.column(name, "user_id")
                         || !checkExists.column(name, "group_id") || !checkExists.column(name, "lastchange_time")
                         || !checkExists.column(name, "lastchange_user_id") || !checkExists.column(name, "active")
                         || !checkExists.column(name, "lock")) {
                     return false;
                 }
-                new Sequence(this).create(name + "_id", 1);
+                new DBSequence(this).create(name + "_id", 1);
             }
             List<Values> rsParentTable = null;
             if (data.getLong("parent_id") > 0) {
@@ -130,8 +130,8 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
             }
             String oldName = tablesOld.get(0).getString("name");
             if (!data.getBoolean("report") && !oldName.equals(newName)) {
-                new Sequence(this).rename(oldName + "_id", newName + "_id");
-                new Table(this).rename(oldName, newName);
+                new DBSequence(this).rename(oldName + "_id", newName + "_id");
+                new DBTable(this).rename(oldName, newName);
                 List<Values> tableDesign = selectTableDesign("");
                 for (Values fieldDesign : tableDesign) {
                     org.netuno.tritao.com.Configuration configuration = new org.netuno.tritao.com.Configuration();
@@ -225,8 +225,8 @@ public interface TableOperations extends BuilderBase, TableSelect, TableDesignSe
                 if (!data.getBoolean("report")) {
                     String trashName = table.getString("name") + "_"
                             + new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-                    new Table(getBuilder()).rename(table.getString("name"), trashName);
-                    new Sequence(getBuilder()).rename(table.getString("name") + "_id", trashName + "_id");
+                    new DBTable(getBuilder()).rename(table.getString("name"), trashName);
+                    new DBSequence(getBuilder()).rename(table.getString("name") + "_id", trashName + "_id");
                 }
                 getExecutor().execute("delete from netuno_table where id = " + table.getString("id") + ";");
                 getExecutor().execute("delete from netuno_design where table_id = " + table.getString("id") + ";");

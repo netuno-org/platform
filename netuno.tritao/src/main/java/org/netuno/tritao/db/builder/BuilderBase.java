@@ -24,9 +24,9 @@ import org.netuno.psamata.Values;
 import org.netuno.tritao.com.ComponentData;
 import org.netuno.tritao.config.Config;
 import org.netuno.tritao.db.*;
-import org.netuno.tritao.db.manager.Column;
+import org.netuno.tritao.db.manager.DBColumn;
 import org.netuno.tritao.db.manager.ManagerBase;
-import org.netuno.tritao.db.manager.Sequence;
+import org.netuno.tritao.db.manager.DBSequence;
 import org.netuno.tritao.hili.Hili;
 
 import java.util.List;
@@ -100,7 +100,7 @@ public interface BuilderBase {
             if (id == 0) {
                 List<Values> sequence = getExecutor().query(
                         "select "
-                                + new Sequence(getManager()).commandNextValue(tableName + "_id")
+                                + new DBSequence(getManager()).commandNextValue(tableName + "_id")
                                 + " as id"
                 );
                 id = sequence.getFirst().getLong("id");
@@ -138,7 +138,7 @@ public interface BuilderBase {
             getExecutor().execute(insertCommand);
         }
         if (sequenceRestart) {
-            Sequence sequence = new Sequence(getManager());
+            DBSequence sequence = new DBSequence(getManager());
             if (sequence.getCurrentValue(tableName + "_id") <= id) {
                 sequence.restart(tableName + "_id", tableName, "id");
             }
@@ -146,35 +146,35 @@ public interface BuilderBase {
         return id;
     }
 
-    default Column columnDataType(ComponentData data) {
-        Column column = new Column(getBuilder());
+    default DBColumn columnDataType(ComponentData data) {
+        DBColumn column = new DBColumn(getBuilder());
         if (data.getName() != null && !data.getName().isEmpty()) {
             column.setName(data.getName());
         }
         switch (data.getType()) {
             case Integer:
-                return column.setType(Column.Type.INT).setDefault();
+                return column.setType(DBColumn.Type.INT).setDefault();
             case BigInteger:
-                return column.setType(Column.Type.BIGINT).setDefault();
+                return column.setType(DBColumn.Type.BIGINT).setDefault();
             case Boolean:
-                return column.setType(Column.Type.BOOLEAN).setDefault();
+                return column.setType(DBColumn.Type.BOOLEAN).setDefault();
             case Float:
-                return column.setType(Column.Type.FLOAT).setDefault();
+                return column.setType(DBColumn.Type.FLOAT).setDefault();
             case Decimal:
-                return column.setType(Column.Type.DECIMAL).setDefault();
+                return column.setType(DBColumn.Type.DECIMAL).setDefault();
             case Text:
-                return column.setType(Column.Type.TEXT).setDefault();
+                return column.setType(DBColumn.Type.TEXT).setDefault();
             case Varchar:
-                return column.setType(Column.Type.VARCHAR)
+                return column.setType(DBColumn.Type.VARCHAR)
                         .setMaxLength(data.getSize() > 0 ? data.getSize() : 250).setDefault();
             case Uid:
-                return column.setType(Column.Type.UUID).setDefault();
+                return column.setType(DBColumn.Type.UUID).setDefault();
             case Date:
-                return column.setType(Column.Type.DATE).setDefault();
+                return column.setType(DBColumn.Type.DATE).setDefault();
             case DateTime:
-                return column.setType(Column.Type.TIMESTAMP).setDefault();
+                return column.setType(DBColumn.Type.TIMESTAMP).setDefault();
             case Time:
-                return column.setType(Column.Type.TIME).setDefault();
+                return column.setType(DBColumn.Type.TIME).setDefault();
             default:
                 break;
         }

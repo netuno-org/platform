@@ -119,11 +119,11 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
                     com.setDesignData(data);
                     com.setTableData(table);
                     for (ComponentData componentData : com.getDataStructure()) {
-                        if (!new CheckExists(this).column(table.getString("name"), data.getString("name"))) {
-                            new Table(this).create(table.getString("name"),
+                        if (!new DBCheckExists(this).column(table.getString("name"), data.getString("name"))) {
+                            new DBTable(this).create(table.getString("name"),
                                     columnDataType(componentData).setName(data.getString("name")));
                             if (componentData.isIndex()) {
-                                new Index(this).create(table.getString("name"), data.getString("name"));
+                                new DBIndex(this).create(table.getString("name"), data.getString("name"));
                             }
                         }
                     }
@@ -195,26 +195,26 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
                         if (!nameReuse.isEmpty()) {
                             oldReuses.add(nameReuse);
                             if (!dataNew.getName().equals(nameReuse)) {
-                                new Column(this).rename(table.getString("name"), nameReuse, dataNew.getName());
+                                new DBColumn(this).rename(table.getString("name"), nameReuse, dataNew.getName());
                             }
                             if (!sameType) {
-                                Column column = columnDataType(dataNew);
+                                DBColumn column = columnDataType(dataNew);
                                 try {
                                     column.changeType(table.getString("name"));
                                 } catch (Exception e) {
                                     logger.fatal("Can not change the column type: " + dataNew.toString(), e);
-                                    new Column(this).rename(table.getString("name"), dataNew.getName(),
+                                    new DBColumn(this).rename(table.getString("name"), dataNew.getName(),
                                             dataNew.getName().concat(trashColumnDate));
-                                    new Table(this).create(table.getString("name"), columnDataType(dataNew));
+                                    new DBTable(this).create(table.getString("name"), columnDataType(dataNew));
                                 }
                             }
                         } else {
-                            new Table(this).create(table.getString("name"), columnDataType(dataNew));
+                            new DBTable(this).create(table.getString("name"), columnDataType(dataNew));
                         }
                     }
                     for (ComponentData dataOld : comOld.getDataStructure()) {
                         if (!oldReuses.contains(dataOld.getName())) {
-                            new Column(this).rename(table.getString("name"), dataOld.getName(),
+                            new DBColumn(this).rename(table.getString("name"), dataOld.getName(),
                                     dataOld.getName().concat(trashColumnDate));
                             // db.execute("alter table "+ table.getString("name") +" drop column "+
                             // DB.sqlInjectionSyntax(dataOld.getName()) +";");
@@ -224,7 +224,7 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
                     boolean changeMax = field.getInt("max") != data.getInt("max");
                     if (changeMax) {
                         for (ComponentData dataNew : comNew.getDataStructure()) {
-                            Column column = columnDataType(dataNew);
+                            DBColumn column = columnDataType(dataNew);
                             try {
                                 column.changeType(table.getString("name"));
                             } catch (Exception e) {
@@ -342,7 +342,7 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
                                 || comData.getName().equals("lock")) {
                             continue;
                         }
-                        new Column(this).drop(table.getString("name"), comData.getName());
+                        new DBColumn(this).drop(table.getString("name"), comData.getName());
                     }
                 }
                 getExecutor().execute("delete from netuno_design where id = " + field.getString("id") + ";");
@@ -374,7 +374,7 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
 
                     Values values = new Values();
                     if (sequence()) {
-                        values.set("id", new Sequence(this).commandNextValue("netuno_design_id"));
+                        values.set("id", new DBSequence(this).commandNextValue("netuno_design_id"));
                     }
                     values.set("uid", "'" + UUID.randomUUID() + "'");
                     values.set("table_id", DB.sqlInjectionLong(table.getString("id")));
@@ -410,11 +410,11 @@ public interface TableDesignOperations extends BuilderBase, TableDesignSelect, T
                         com.setDesignData(getProteu().getRequestAll());
                         com.setTableData(table);
                         for (ComponentData data : com.getDataStructure()) {
-                            if (!new CheckExists(this).column(table.getString("name"), field.getString("name"))) {
-                                new Table(this).create(table.getString("name"),
+                            if (!new DBCheckExists(this).column(table.getString("name"), field.getString("name"))) {
+                                new DBTable(this).create(table.getString("name"),
                                         columnDataType(data).setName(field.getString("name")));
                                 if (data.isIndex()) {
-                                    new Index(this).create(table.getString("name"), field.getString("name"));
+                                    new DBIndex(this).create(table.getString("name"), field.getString("name"));
                                 }
                             }
                         }

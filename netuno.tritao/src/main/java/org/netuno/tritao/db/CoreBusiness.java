@@ -17,34 +17,18 @@
 
 package org.netuno.tritao.db;
 
-import java.text.SimpleDateFormat;
 import java.util.*;
 
-import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.netuno.proteu.Proteu;
 import org.netuno.psamata.DB;
-import org.netuno.psamata.PsamataException;
 import org.netuno.psamata.Values;
-import org.netuno.tritao.auth.Auth;
-import org.netuno.tritao.com.Component;
-import org.netuno.tritao.com.ComponentData;
-import org.netuno.tritao.com.ComponentData.Type;
-import org.netuno.tritao.com.ParameterType;
-import org.netuno.tritao.config.Config;
 import org.netuno.tritao.hili.Hili;
 import org.netuno.tritao.db.manager.ManagerBase;
-import org.netuno.tritao.db.manager.CheckExists;
-import org.netuno.tritao.db.manager.Column;
-import org.netuno.tritao.db.manager.Index;
-import org.netuno.tritao.db.manager.Sequence;
+import org.netuno.tritao.db.manager.DBCheckExists;
+import org.netuno.tritao.db.manager.DBIndex;
 import org.netuno.tritao.db.manager.Setup;
-import org.netuno.tritao.db.manager.Table;
-import org.netuno.tritao.resource.Firebase;
-import org.netuno.tritao.util.Link;
-import org.netuno.tritao.util.Rule;
-import org.netuno.tritao.util.Translation;
 
 /**
  * Database Core Business Operations
@@ -78,7 +62,7 @@ public class CoreBusiness extends ManagerBase {
     }
 
     public void createIndex(String table, String column) {
-        new Index(this).create(table, column);
+        new DBIndex(this).create(table, column);
     }
     
     public List<Values> listApps() {
@@ -172,11 +156,11 @@ public class CoreBusiness extends ManagerBase {
     }
 
     public boolean tableExists(String table) {
-        return new CheckExists(this).table(table);
+        return new DBCheckExists(this).table(table);
     }
 
     public boolean columnExists(String table, String column) {
-        return new CheckExists(this).column(table, column);
+        return new DBCheckExists(this).column(table, column);
     }
 
 

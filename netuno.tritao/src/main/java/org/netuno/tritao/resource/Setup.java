@@ -31,7 +31,7 @@ import org.netuno.psamata.io.OutputStream;
 import org.netuno.tritao.com.Component;
 import org.netuno.tritao.com.ComponentData;
 import org.netuno.tritao.config.Config;
-import org.netuno.tritao.db.manager.Column;
+import org.netuno.tritao.db.manager.DBColumn;
 import org.netuno.tritao.event.EventId;
 import org.netuno.tritao.hili.Hili;
 
@@ -47,7 +47,6 @@ import java.util.stream.Stream;
 import org.netuno.tritao.resource.event.ResourceEvent;
 import org.netuno.tritao.resource.event.ResourceEventType;
 import org.netuno.tritao.sandbox.ScriptResult;
-import org.netuno.tritao.util.Link;
 
 /**
  * Setup - Resource
@@ -382,7 +381,7 @@ public class Setup extends ResourceBase {
                     com.setDesignData(_c);
                     com.setTableData(_f);
                     for (ComponentData componentData : com.getDataStructure()) {
-                        Column column = Config.getDBBuilder(getProteu()).columnDataType(componentData);
+                        DBColumn column = Config.getDBBuilder(getProteu()).columnDataType(componentData);
                         schemaDBML.append("  ");
                         schemaDBML.append(column.getName());
                         schemaDBML.append(" ");

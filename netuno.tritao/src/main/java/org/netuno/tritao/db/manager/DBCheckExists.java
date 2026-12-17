@@ -34,7 +34,7 @@ import org.netuno.tritao.hili.Hili;
 @LibraryDoc(translations = {
         @LibraryTranslationDoc(
                 language=LanguageDoc.PT,
-                title = "CheckExists",
+                title = "DBCheckExists",
                 introduction = "Verifica se sequências, tabelas, colunas e indexes existem na base de dados.",
                 howToUse = {
                         @SourceCodeDoc(
@@ -50,13 +50,13 @@ import org.netuno.tritao.hili.Hili;
                 }
         )
 })
-public class CheckExists extends ManagerBase {
+public class DBCheckExists extends ManagerBase {
 
-    public CheckExists(BuilderBase base) {
+    public DBCheckExists(BuilderBase base) {
         super(base);
     }
 
-    public CheckExists(Proteu proteu, Hili hili, String key) {
+    public DBCheckExists(Proteu proteu, Hili hili, String key) {
         super(proteu, hili, key);
     }
     
