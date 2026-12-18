@@ -40,7 +40,7 @@
         <jruby.version>10.1.1.0</jruby.version>
         <kotlin.version>2.4.21</kotlin.version>
         <javet.swc4j.version>2.3.0</javet.swc4j.version>
-        <arrow.version>2.2.3</arrow.version>
+        <arrow.version>2.3.0.1</arrow.version>
         <jjwt.version>0.13.0</jjwt.version>
         <apache.poi.version>6.0.0</apache.poi.version>
         <apache.tika.version>4.2.0</apache.tika.version>
