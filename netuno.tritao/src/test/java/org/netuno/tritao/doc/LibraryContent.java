@@ -202,7 +202,9 @@ public class LibraryContent {
                 fail(name + " | Class > More than 1 translations to language " + lang.name());
             }
         }
+        contents.getTypeScriptDeclarations().append("/**\n");
         contents.setTitle(translationDoc.title());
+        contents.getTypeScriptDeclarations().append(" * ").append(translationDoc.title()).append("\n");
         contents.getMarkdown().append("---\n"
                 + "id: " + name + "\n"
                 + "title: " + translationDoc.title() + "\n"
@@ -210,12 +212,25 @@ public class LibraryContent {
                 + "---\n");
         contents.getMarkdown().append("\n");
         contents.getMarkdown().append(translationDoc.introduction());
-        contents.getMarkdown().append("\n");
-        if (translationDoc.howToUse().length > 0) {
-            contents.getMarkdown().append("\n");
-            contents.getMarkdown().append(sourceCodes(translationDoc.howToUse()));
+        contents.getTypeScriptDeclarations().append(" * ").append("\n");
+        for (String line : translationDoc.introduction().split("\n")) {
+            contents.getTypeScriptDeclarations().append(" * ").append(line).append("\n");
         }
         contents.getMarkdown().append("\n");
+        if (translationDoc.howToUse().length > 0) {
+            String sourceCode = sourceCodes(translationDoc.howToUse());
+            if (!sourceCode.isBlank()) {
+                contents.getMarkdown().append("\n");
+                contents.getMarkdown().append(sourceCode);
+                contents.getTypeScriptDeclarations().append(" * ").append("\n");
+                contents.getTypeScriptDeclarations().append(" * ").append("@example").append("\n");
+                for (String line : sourceCode.split("\n")) {
+                    contents.getTypeScriptDeclarations().append(" * ").append(line).append("\n");
+                }
+            }
+        }
+        contents.getMarkdown().append("\n");
+        contents.getTypeScriptDeclarations().append("*/\n");
         contents.getTypeScriptDeclarations().append("interface "+ _class.getSimpleName() +" {\n");
         for (Field field : _class.getFields()) {
             //System.out.println("_"+ resource.name() +"."+ field.getName());
@@ -495,6 +510,16 @@ public class LibraryContent {
                         contents.getTypeScriptDeclarations().append("\t\t").append(" * ").append(line).append("\n");
                     }
                     contents.getTypeScriptDeclarations().append("\t\t").append(" *\n");
+                    if (methodTranslationDoc.howToUse().length > 0) {
+                        String howToUse = sourceCodes(methodTranslationDoc.howToUse());
+                        if (!howToUse.isBlank()) {
+                            contents.getTypeScriptDeclarations().append("\t\t").append(" * ").append("@example").append("\n");
+                            for (String line : howToUse.split("\n")) {
+                                contents.getTypeScriptDeclarations().append("\t\t").append(" * ").append(line).append("\n");
+                            }
+                            contents.getTypeScriptDeclarations().append("\t\t").append(" *\n");
+                        }
+                    }
                 }
                 Values parameters = new Values();
                 String parametersWithoutDoc = "";
