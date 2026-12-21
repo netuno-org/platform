@@ -44,7 +44,7 @@
         <jjwt.version>0.13.0</jjwt.version>
         <apache.poi.version>6.0.0</apache.poi.version>
         <apache.tika.version>4.2.0</apache.tika.version>
-        <apache.velocity.version>2.4.1</apache.velocity.version>
+        <apache.velocity.version>2.5</apache.velocity.version>
         <classgraph.version>4.8.184</classgraph.version>
         <json.version>20260814</json.version>
         <itext.version>9.8.1</itext.version>
