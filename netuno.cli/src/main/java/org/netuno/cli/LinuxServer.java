@@ -49,7 +49,7 @@ public class LinuxServer implements MainArg {
             + "User=netuno\n"
             + "Group=netuno\n"
             + "WorkingDirectory=%s\n"
-            + "ExecStart=%s/core/graalvm/bin/java -jar netuno.jar server\n"
+            + "ExecStart=%s/core/graalvm/bin/java --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -Djdk.graal.LogFile=logs/graal.log -Dfile.encoding=UTF-8 -jar netuno.jar server\n"
             + "ExecStop=kill -TERM $MAINPID\n"
             + "ExecStop=timeout 15 tail --pid=${MAINPID} -f /dev/null\n"
             + "SuccessExitStatus=143\n"
