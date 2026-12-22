@@ -8,7 +8,7 @@ if [ -f "./netuno.jar" ]; then
 fi
 
 versions=(
-    'stable::graal-25.2.4/graalvm-community-jdk-25i2-25.0.4'
+    'stable::graal-25.6.5.1/graalvm-community-jdk-25i6-25.0.5.1'
     'testing::graal-25.6.5.1/graalvm-community-jdk-25i6-25.0.5.1'
     '2026.06::jdk-25.0.2/graalvm-community-jdk-25.0.2'
     '2026.02::jdk-25.0.2/graalvm-community-jdk-25.0.2'
