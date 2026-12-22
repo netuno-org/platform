@@ -112,7 +112,7 @@ public class LinuxServer implements MainArg {
         processLauncher.readErrorOutput(true);
         var result = processLauncher.execute("id -u netuno");
         if (result.exitCode != 0) {
-            if (execute(processLauncher, "useradd -r -M -s /bin/false netuno")) {
+            if (execute(processLauncher, "useradd -r -M -d /tmp -s /bin/false netuno")) {
                 System.out.println(Terminal.render("@|green Netuno's system user was created. |@ "));
                 System.out.println();
             }
