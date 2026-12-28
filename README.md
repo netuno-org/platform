@@ -53,7 +53,7 @@ Netuno is written in Java and runs in GraalVM to facilitate web application deve
 ## Build Requirements
 
 - Linux, macOS, and Windows;
-- Maven
+- Maven 3.9.0 or newer
 - NodeJS
 - Java 25
 

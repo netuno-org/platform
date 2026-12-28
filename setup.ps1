@@ -102,8 +102,8 @@ if (!$javaOk -or !$mvnInstalled -or !$nodejsInstalled -or !$sevenZipCmd) {
         Start-Sleep -Seconds 2
     }
     if (!$mvnInstalled) {
-        Write-Host -ForegroundColor Yellow "Installing Maven 3.8.1..."
-        choco install maven --version=3.8.1 --force -y --no-progress
+        Write-Host -ForegroundColor Yellow "Installing Maven 3.9.16..."
+        choco install maven --version=3.9.16 --force -y --no-progress
         Write-Host -ForegroundColor Green "Maven installed."
         Start-Sleep -Seconds 2
     }
