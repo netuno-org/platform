@@ -53,20 +53,10 @@ import org.netuno.tritao.sandbox.ScriptResult;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "setup")
-@LibraryDoc(translations = {
-    @LibraryTranslationDoc(
-            language = LanguageDoc.PT,
-            title = "Setup",
-            introduction = "Gestão da configuração e definição da estrutura de base de dados.",
-            howToUse = {}
-    ),
-    @LibraryTranslationDoc(
-            language = LanguageDoc.EN,
-            title = "Setup",
-            introduction = "Configuration management and definition of the database structure.",
-            howToUse = {}
-    )
-})
+@LibraryDoc(
+        title = "Setup",
+        introduction = "Configuration management and definition of the database structure."
+)
 public class Setup extends ResourceBase {
 
     private static org.apache.logging.log4j.Logger logger = LogManager.getLogger(Setup.class);

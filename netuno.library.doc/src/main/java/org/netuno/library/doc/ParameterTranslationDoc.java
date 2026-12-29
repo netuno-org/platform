@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 @Target({ElementType.PARAMETER})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ParameterTranslationDoc {
-    LanguageDoc language();
+    LanguageDoc language() default LanguageDoc.EN;
     String name() default "";
     String description();
 }

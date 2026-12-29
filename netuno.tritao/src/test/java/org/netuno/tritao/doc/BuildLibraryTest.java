@@ -48,7 +48,7 @@ public class BuildLibraryTest {
         Values menuResources = new Values();
         Values menuObjects = new Values();
         Values linksResources = new Values();
-        for (LanguageDoc lang : LanguageDoc.values()) {
+        for (LanguageDoc lang : new LanguageDoc[] { LanguageDoc.EN }) {
             var langFolder = new org.netuno.psamata.io.File("docs/"+ lang.name());
             if (langFolder.exists()) {
                 langFolder.deleteAll();
@@ -184,10 +184,6 @@ public class BuildLibraryTest {
         System.out.println("Library > Introduction: Links:");
         System.out.println();
         System.out.println("EN:");
-        linksResources.typedForEach((Values resource) -> {
-            System.out.println("* ["+ resource.getString("title") +"]("+ resource.getString("path") +")");
-        });
-        System.out.println("PT:");
         linksResources.typedForEach((Values resource) -> {
             System.out.println("* ["+ resource.getString("title") +"]("+ resource.getString("path") +")");
         });

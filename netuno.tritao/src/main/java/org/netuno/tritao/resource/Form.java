@@ -36,20 +36,10 @@ import org.netuno.tritao.resource.util.TableBuilderResourceBase;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "form")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Form",
-                introduction = "Responsável por realizar a gestão dos formulários da aplicação programaticamente.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Form",
-                introduction = "Responsible for managing application forms programmatically.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Form",
+        introduction = "Responsible for managing application forms programmatically."
+)
 public class Form extends TableBuilderResourceBase {
     private static org.apache.logging.log4j.Logger logger = LogManager.getLogger(Form.class);
     private OperationEngine queryEngine = new OperationEngine(getProteu(), getHili());

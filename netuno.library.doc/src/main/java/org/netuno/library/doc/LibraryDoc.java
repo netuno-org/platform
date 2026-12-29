@@ -8,6 +8,9 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface LibraryDoc {
-    LibraryTranslationDoc[] translations();
+    String title() default "";
+    String introduction() default "";
+    SourceCodeDoc[] howToUse() default {};
+    LibraryTranslationDoc[] translations() default {};
     boolean hasEquals() default false;
 }

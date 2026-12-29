@@ -9,7 +9,10 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface MethodDoc {
     String dependency() default "";
-    MethodTranslationDoc[] translations();
-    ParameterDoc[] parameters();
-    ReturnTranslationDoc[] returns();
+    String description() default "";
+    SourceCodeDoc[] howToUse() default {};
+    String returnDescription() default "";
+    MethodTranslationDoc[] translations() default {};
+    ParameterDoc[] parameters() default {};
+    ReturnTranslationDoc[] returns() default {};
 }

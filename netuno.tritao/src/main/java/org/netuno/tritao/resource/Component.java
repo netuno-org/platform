@@ -35,20 +35,10 @@ import org.netuno.library.doc.LibraryTranslationDoc;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "component", autoLoad = false)
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Component",
-                introduction = "Gere a execução dos componentes (representam 1 ou mais campos) que são integrados nos formulários gerados automaticamente.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Component",
-                introduction = "Manage the execution of the components (represent 1 or more fields) that are integrated into the automatically generated forms.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Component",
+        introduction = "Manage the execution of the components (represent 1 or more fields) that are integrated into the automatically generated forms."
+)
 public class Component extends ResourceBase {
     protected static char[] KJUI;
 

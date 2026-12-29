@@ -35,24 +35,18 @@ import java.util.List;
  * Database Table Management
  * @author Eduardo Fonseca Velasques - @eduveks
  */
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language=LanguageDoc.PT,
-                title = "DBTable",
-                introduction = "Realiza a manipulação de tabelas em base de dados.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "if (_db.checkExists().table(\"clients\")) {\n"
-                                + "    _db.table().rename(\n"
-                                + "        \"clients\", // Nome Antigo\n"
-                                + "        \"client\" // Novo Nome\n"
-                                + "    );\n"
-                                + "}"
-                        )
-                }
+@LibraryDoc(
+        title = "DBTable",
+        introduction = "Performs the manipulation of tables in the database.",
+        howToUse = @SourceCodeDoc(
+                code = "if (_db.checkExists().table(\"clients\")) {\n"
+                        + "    _db.table().rename(\n"
+                        + "        \"clients\", // Old Name\n"
+                        + "        \"client\" // New Name\n"
+                        + "    );\n"
+                        + "}"
         )
-})
+)
 public class DBTable extends ManagerBase {
 
     public DBTable(BuilderBase base) {

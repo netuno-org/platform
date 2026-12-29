@@ -38,20 +38,10 @@ import java.io.OutputStream;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "jasper")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Jasper",
-                introduction = "Integração com relatórios do [Jasper](https://www.jaspersoft.com/).",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Jasper",
-                introduction = "Integration with [Jasper](https://www.jaspersoft.com/) reports.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Jasper",
+        introduction = "Integration with [Jasper](https://www.jaspersoft.com/) reports."
+)
 public class Jasper extends ResourceBase {
     public JasperReport report = null;
     public JasperPrint print = null;

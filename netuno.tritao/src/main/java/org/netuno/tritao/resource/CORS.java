@@ -41,22 +41,11 @@ import java.io.IOException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "cors")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "CORS",
-                introduction = "Controla o Cross-Origin Resource Sharing (CORS).\n\n" +
-                        "Permite gerir as múltiplas origens e os respectivos cabeçalhos.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "CORS",
-                introduction = "Controls the Cross-Origin Resource Sharing (CORS).\n\n" +
-                        "Allows you to manage multiple origins and their headers.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "CORS",
+        introduction = "Controls the Cross-Origin Resource Sharing (CORS).\n\n" +
+                "Allows you to manage multiple origins and their headers."
+)
 public class CORS extends ResourceBase {
     private static org.apache.logging.log4j.Logger logger = LogManager.getLogger(CORS.class);
 
@@ -114,27 +103,8 @@ public class CORS extends ResourceBase {
     }
 
     @MethodDoc(
-        translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Obtém todas as configurações de CORS.",
-                            howToUse = {  }),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Gets all CORS settings.",
-                            howToUse = {  })
-            },
-        parameters = { },
-        returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Todas as definições de CORS configuradas."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "All CORS settings configured."
-                )
-        }
+            description = "Gets all CORS settings.",
+            returnDescription = "All CORS settings configured."
     )
     public Values all() {
         return getAll();
@@ -145,39 +115,9 @@ public class CORS extends ResourceBase {
     }
 
     @MethodDoc(
-        translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Remove a origem em todas as configuração que ela existir.",
-                            howToUse = {  }),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Removes the origin in every configuration it exists.",
-                            howToUse = {  })
-            },
-        parameters = {
-            @ParameterDoc(name = "origin", translations = {
-                @ParameterTranslationDoc(
-                        language = LanguageDoc.PT,
-                        name = "origem",
-                        description = "Origem que vem no cabeçalho HTTP."
-                ),
-                @ParameterTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Origin that comes in the HTTP header."
-                )
-            })
-        },
-        returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Se a origem foi desativada com sucesso."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "If the origin was successfully disabled."
-                )
-        }
+            description = "Removes the origin in every configuration it exists.",
+            parameters = @ParameterDoc(name = "origin", description = "Origin that comes in the HTTP header."),
+            returnDescription = "If the origin was successfully disabled."
     )
     public CORS removeOrigin(String origin) {
         Values cors = getProteu().getConfig().getValues("_cors");
@@ -190,39 +130,9 @@ public class CORS extends ResourceBase {
     }
     
     @MethodDoc(
-        translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Verifica se uma origem já foi definida e se está ativa.",
-                            howToUse = {  }),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Checks if a origin has already been defined and is active.d.",
-                            howToUse = {  })
-            },
-        parameters = {
-            @ParameterDoc(name = "origin", translations = {
-                @ParameterTranslationDoc(
-                        language = LanguageDoc.PT,
-                        name = "origem",
-                        description = "Origem que vem no cabeçalho HTTP."
-                ),
-                @ParameterTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Origin that comes in the HTTP header."
-                )
-            })
-        },
-        returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Se a origem está ativada."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "If the origin is enabled."
-                )
-        }
+            description = "Checks if an origin has already been defined and is active.",
+            parameters = @ParameterDoc(name = "origin", description = "Origin that comes in the HTTP header."),
+            returnDescription = "If the origin is enabled."
     )
     public boolean isOriginEnabled(String origin) {
         Values cors = getProteu().getConfig().getValues("_cors");
@@ -237,39 +147,9 @@ public class CORS extends ResourceBase {
     }
     
     @MethodDoc(
-        translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Adiciona as configurações para uma definição de CORS.",
-                            howToUse = {  }),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Adds the settings for a new CORS definition.",
-                            howToUse = {  })
-            },
-        parameters = {
-            @ParameterDoc(name = "config", translations = {
-                @ParameterTranslationDoc(
-                        language = LanguageDoc.PT,
-                        name = "config",
-                        description = "A nova configuração de CORS."
-                ),
-                @ParameterTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "The new CORS configuration"
-                )
-            })
-        },
-        returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Atual instância do CORS."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Current CORS instance."
-                )
-        }
+            description = "Adds the settings for a new CORS definition.",
+            parameters = @ParameterDoc(name = "config", description = "The new CORS configuration."),
+            returnDescription = "Current CORS instance."
     )
     public CORS add(Values config) {
         Values cors = getProteu().getConfig().getValues("_cors", new Values());
@@ -278,27 +158,8 @@ public class CORS extends ResourceBase {
     }
     
     @MethodDoc(
-        translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Executa a verificação da origem e realiza as definições de cabeçalho na resposta do pedido HTTP.",
-                            howToUse = {  }),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Performs source verification and makes header definitions in the HTTP request response.",
-                            howToUse = {  })
-            },
-        parameters = {},
-        returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Atual instância do CORS."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Current CORS instance."
-                )
-        }
+            description = "Performs origin verification and sets the header definitions in the HTTP request response.",
+            returnDescription = "Current CORS instance."
     )
     public CORS load() {
         Values cors = getProteu().getConfig().getValues("_cors");

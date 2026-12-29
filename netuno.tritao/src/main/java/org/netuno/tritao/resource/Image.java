@@ -34,20 +34,10 @@ import javax.imageio.stream.ImageOutputStream;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "image")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Image",
-                introduction = "Recurso para a manipulação de imagens programaticamente.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Image",
-                introduction = "Resource for manipulating images programmatically.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Image",
+        introduction = "Resource for manipulating images programmatically."
+)
 // https://www.baeldung.com/java-add-text-to-image
 public class Image extends ResourceBase implements AutoCloseable {
     public ImageTools imageTools = null;

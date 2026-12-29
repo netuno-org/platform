@@ -36,24 +36,18 @@ import java.util.List;
  * Database Sequence Management
  * @author Eduardo Fonseca Velasques - @eduveks
  */
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language=LanguageDoc.PT,
-                title = "DBSequence",
-                introduction = "Realiza a manipulação de sequências em base de dados.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "if (!_db.checkExists().sequence(\"client\", \"name\")) {\n"
-                                + "    _db.index().create(\n"
-                                + "        \"client\", // Nome da Tabela\n"
-                                + "        \"name\" // Nome da Coluna\n"
-                                + "    ); // O index client_name_idx será criado criado.\n"
-                                + "}"
-                        )
-                }
+@LibraryDoc(
+        title = "DBSequence",
+        introduction = "Performs manipulation of sequences in the database.",
+        howToUse = @SourceCodeDoc(
+                code = "if (!_db.checkExists().sequence(\"client\", \"name\")) {\n"
+                        + "    _db.index().create(\n"
+                        + "        \"client\", // Table Name\n"
+                        + "        \"name\" // Column Name\n"
+                        + "    ); // The client_name_idx index will be created.\n"
+                        + "}"
         )
-})
+)
 public class DBSequence extends ManagerBase {
 
     public DBSequence(BuilderBase base) {

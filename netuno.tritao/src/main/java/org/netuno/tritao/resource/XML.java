@@ -57,52 +57,24 @@ import org.netuno.tritao.resource.util.ResourceException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "xml")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language= LanguageDoc.PT,
-                title = "XML",
-                introduction = "Este recurso utiliza o mecanismo nativo do Java para criar e interpretar _XML_, baseado no `javax.xml` e no `org.w3c.dom`.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "// Criar ficheiro XML\n"
-                                        + "const xml = _xml.create();\n"+
-                                        "const document = xml.builder().newDocument();\n"+
-                                        "const root = document.createElement(\"root\");\n"+
-                                        "const item = document.createElement(\"item\");\n"+
-                                        "const attItemId = document.createAttribute(\"id\");\n"+
-                                        "attItemId.setValue(\"1\");\n"+
-                                        "item.setAttributeNode(attItemId);\n"+
-                                        "item.appendChild(document.createTextNode(\"Texto...\"))\n"+
-                                        "root.appendChild(item);\n"+
-                                        "document.appendChild(root);\n"+
-                                        "xml.output(document);"
-                        )
-                }
-        ),
-        @LibraryTranslationDoc(
-                language= LanguageDoc.EN,
-                title = "XML",
-                introduction = "This feature uses Java's native engine for creating and interpreting _XML_, based on `javax.xml` and `org.w3c.dom`.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "// Create XML file\n"
-                                        + "const xml = _xml.create();\n"+
-                                        "const document = xml.builder().newDocument();\n"+
-                                        "const root = document.createElement(\"root\");\n"+
-                                        "const item = document.createElement(\"item\");\n"+
-                                        "const attItemId = document.createAttribute(\"id\");\n"+
-                                        "attItemId.setValue(\"1\");\n"+
-                                        "item.setAttributeNode(attItemId);\n"+
-                                        "item.appendChild(document.createTextNode(\"Text...\"))\n"+
-                                        "root.appendChild(item);\n"+
-                                        "document.appendChild(root);\n"+
-                                        "xml.output(document);"
-                        )
-                }
-        ),
-})
+@LibraryDoc(
+        title = "XML",
+        introduction = "This feature uses Java's native engine for creating and interpreting _XML_, based on `javax.xml` and `org.w3c.dom`.",
+        howToUse = @SourceCodeDoc(
+                code = "// Create XML file\n"
+                        + "const xml = _xml.create();\n"+
+                        "const document = xml.builder().newDocument();\n"+
+                        "const root = document.createElement(\"root\");\n"+
+                        "const item = document.createElement(\"item\");\n"+
+                        "const attItemId = document.createAttribute(\"id\");\n"+
+                        "attItemId.setValue(\"1\");\n"+
+                        "item.setAttributeNode(attItemId);\n"+
+                        "item.appendChild(document.createTextNode(\"Text...\"))\n"+
+                        "root.appendChild(item);\n"+
+                        "document.appendChild(root);\n"+
+                        "xml.output(document);"
+        )
+)
 public class XML extends ResourceBase {
 	
     DocumentBuilderFactory factory = null;
@@ -112,22 +84,11 @@ public class XML extends ResourceBase {
         super(proteu, hili);
     }
     
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma nova instância para manipular XML.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const xml = _xml.create();"
-                            )
-                    })
-    }, parameters = {}, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Nova instância do recurso XML."
-        )
-    })
+    @MethodDoc(
+            description = "Creates a new instance for manipulating XML.",
+            howToUse = @SourceCodeDoc(code = "const xml = _xml.create();"),
+            returnDescription = "New instance of the XML resource."
+    )
     public XML create() {
         XML xml = new XML(getProteu(), getHili());
         xml.factory = DocumentBuilderFactory.newInstance();
@@ -139,55 +100,30 @@ public class XML extends ResourceBase {
         return xml;
     }
 
-    @MethodDoc(dependency = "create", translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Permite aceder a API da fábrica que gera os objetos de construção ou interpretação de documentos XML.",
-            howToUse = { })
-    }, parameters = {}, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "API da fábrica que gera os objetos de manipulação de documentos XML."
-            )
-    })
+    @MethodDoc(
+            dependency = "create",
+            description = "Provides access to the factory API that creates objects for building or parsing XML documents.",
+            returnDescription = "API of the factory that creates objects for manipulating XML documents."
+    )
     public DocumentBuilderFactory factory() {
         return factory;
     }
     
-    @MethodDoc(dependency = "create", translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Permite aceder o objecto que gere a construção ou interpretação de documentos XML.",
-            howToUse = { })
-    }, parameters = {}, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Objeto que gere a manipulação de documentos XML."
-            )
-    })
+    @MethodDoc(
+            dependency = "create",
+            description = "Provides access to the object that manages the construction or interpretation of XML documents.",
+            returnDescription = "Object that manages the manipulation of XML documents."
+    )
     public DocumentBuilder builder() {
         return builder;
     }
 
-    @MethodDoc(dependency = "create", translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Através de um texto XML em string obtém o objeto de representação do documento XML para ser interpretado e processado.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "content", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "conteudo",
-                description = "Conteúdo XML para ser interpretado e processado."
-            )
-        })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Objeto de representação do documento XML obtido."
-            )
-    })
+    @MethodDoc(
+            dependency = "create",
+            description = "Obtains the XML document representation object from an XML string so it can be interpreted and processed.",
+            parameters = @ParameterDoc(name = "content", description = "XML content to be interpreted and processed."),
+            returnDescription = "Obtained XML document representation object."
+    )
     public Document parse(String content) {
         try {
             return builder.parse(new ByteArrayInputStream(content.getBytes()));
@@ -197,40 +133,29 @@ public class XML extends ResourceBase {
         }
     }
     
-    @MethodDoc(dependency = "create", translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Através de um texto XML em string obtém o objeto de representação do documento XML para ser interpretado e processado.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "content", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "conteudo",
-                description = "Conteúdo XML para ser interpretado e processado."
-            )
-        }),
-        @ParameterDoc(name = "charset", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "charset",
-                description = "Código do tipo de codificação de caracteres como:<br/>"
-                            + "<ul>"
-                            + "<li>US-ASCII</li>"
-                            + "<li>ISO-8859-1</li>"
-                            + "<li>UTF-8</li>"
-                            + "<li>UTF-16BE</li>"
-                            + "<li>UTF-16LE</li>"
-                            + "<li>UTF-16</li>"
-                            + "</ul>"
-            )
-        })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Objeto de representação do documento XML obtido."
-            )
-    })
+    @MethodDoc(
+            dependency = "create",
+            description = "Obtains the XML document representation object from an XML string so it can be interpreted and processed.",
+            parameters = {
+                    @ParameterDoc(
+                            name = "content",
+                            description = "XML content to be interpreted and processed."
+                    ),
+                    @ParameterDoc(
+                            name = "charset",
+                            description = "Character encoding type code such as:<br/>"
+                                    + "<ul>"
+                                    + "<li>US-ASCII</li>"
+                                    + "<li>ISO-8859-1</li>"
+                                    + "<li>UTF-8</li>"
+                                    + "<li>UTF-16BE</li>"
+                                    + "<li>UTF-16LE</li>"
+                                    + "<li>UTF-16</li>"
+                                    + "</ul>"
+                    )
+            },
+            returnDescription = "Obtained XML document representation object."
+    )
     public Document parse(String content, String charset) {
         try {
             return builder.parse(IOUtils.toInputStream(content, charset));
@@ -240,25 +165,12 @@ public class XML extends ResourceBase {
         }
     }
 
-    @MethodDoc(dependency = "create", translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Através de um ficheiro XML obtém o objeto de representação do documento XML para ser interpretado e processado.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "file", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "ficheiro",
-                description = "Ficheiro XML para ser interpretado e processado."
-            )
-        })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Objeto de representação do documento XML obtido."
-            )
-    })
+    @MethodDoc(
+            dependency = "create",
+            description = "Obtains the XML document representation object from an XML file so it can be interpreted and processed.",
+            parameters = @ParameterDoc(name = "file", description = "XML file to be interpreted and processed."),
+            returnDescription = "Obtained XML document representation object."
+    )
     public Document parse(File file) {
         try {
             return builder.parse(file.getInputStream());
@@ -269,25 +181,12 @@ public class XML extends ResourceBase {
         }
     }
 
-    @MethodDoc(dependency = "create", translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Através de um fluxo de entrada de dados de XML obtém o objeto de representação do documento para ser interpretado e processado.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "input", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "fluxoEntrada",
-                description = "Fluxo de entrada de dados em XML."
-            )
-        })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Objeto de representação do documento XML obtido."
-            )
-    })
+    @MethodDoc(
+            dependency = "create",
+            description = "Obtains the XML document representation object from an XML input data stream so it can be interpreted and processed.",
+            parameters = @ParameterDoc(name = "input", description = "XML input data stream."),
+            returnDescription = "Obtained XML document representation object."
+    )
     public Document parse(InputStream input) {
         try {
             return builder.parse(input);
@@ -296,39 +195,28 @@ public class XML extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Obtém o identificador para um tipo nó da estrutura do XML.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "type", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "tipo",
-                description = "Identificador do tipo de nó da estrutura do XML através do nome, suporta:<br/>"+
-                                    "<ul>"+
-                                    "<li>element</li>"+
-                                    "<li>attribute</li>"+
-                                    "<li>text</li>"+
-                                    "<li>cdata-section</li>"+
-                                    "<li>entity-reference</li>"+
-                                    "<li>entity</li>"+
-                                    "<li>processing-instruction</li>"+
-                                    "<li>comment</li>"+
-                                    "<li>document</li>"+
-                                    "<li>document-type</li>"+
-                                    "<li>document-fragment</li>"+
-                                    "<li>notation</li>"+
-                                    "</ul>"
-            )
-        })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Identificador do tipo de nó no XML."
-            )
-    })
+    @MethodDoc(
+            description = "Gets the identifier for a node type in the XML structure.",
+            parameters = @ParameterDoc(
+                    name = "type",
+                    description = "Identifier of the XML structure node type by name, supports:<br/>"+
+                            "<ul>"+
+                            "<li>element</li>"+
+                            "<li>attribute</li>"+
+                            "<li>text</li>"+
+                            "<li>cdata-section</li>"+
+                            "<li>entity-reference</li>"+
+                            "<li>entity</li>"+
+                            "<li>processing-instruction</li>"+
+                            "<li>comment</li>"+
+                            "<li>document</li>"+
+                            "<li>document-type</li>"+
+                            "<li>document-fragment</li>"+
+                            "<li>notation</li>"+
+                            "</ul>"
+            ),
+            returnDescription = "Identifier of the node type in XML."
+    )
     public short nodeType(String type) {
         try {
             String field = enumValueOf(type);
@@ -352,25 +240,14 @@ public class XML extends ResourceBase {
         transformer.transform(domSource, streamResult);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "A partir da definição do documento obtém uma string com o resultado final em XML.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "document", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "documento",
-                description = "Objeto que contém a estrutura e dados do documento de XML."
-            )
-        })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Todo contéudo XML final em texto."
-            )
-    })
+    @MethodDoc(
+            description = "Obtains a string with the final XML result from the document definition.",
+            parameters = @ParameterDoc(
+                    name = "document",
+                    description = "Object containing the structure and data of the XML document."
+            ),
+            returnDescription = "All final XML content as text."
+    )
     public String toString(Document document) {
         try {
             StringWriter writer = new StringWriter();
@@ -382,27 +259,19 @@ public class XML extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Guarda o documento em um fluxo de dados de saída.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "document", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "documento",
-                description = "Objeto que contém a estrutura e dados do documento de XML."
-            )
-        }),
-        @ParameterDoc(name = "out", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "fluxoSaida",
-                description = "Fluxo de dados de saída onde o documento deve ser guardado."
-            )
-        })
-    }, returns = { })
+    @MethodDoc(
+            description = "Saves the document to an output data stream.",
+            parameters = {
+                    @ParameterDoc(
+                            name = "document",
+                            description = "Object containing the structure and data of the XML document."
+                    ),
+                    @ParameterDoc(
+                            name = "out",
+                            description = "Output data stream where the document should be saved."
+                    )
+            }
+    )
     public void save(Document document, OutputStream out) {
         try {
             StreamResult streamResult = new StreamResult(out);
@@ -412,27 +281,19 @@ public class XML extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Guarda o documento no storage da aplicação.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "document", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "documento",
-                description = "Objeto que contém a estrutura e dados do documento de XML."
-            )
-        }),
-        @ParameterDoc(name = "storage", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "storage",
-                description = "Destino no storage da aplicação onde o documento deve ser guardado."
-            )
-        })
-    }, returns = { })
+    @MethodDoc(
+            description = "Saves the document to the application's storage.",
+            parameters = {
+                    @ParameterDoc(
+                            name = "document",
+                            description = "Object containing the structure and data of the XML document."
+                    ),
+                    @ParameterDoc(
+                            name = "storage",
+                            description = "Destination in the application's storage where the document should be saved."
+                    )
+            }
+    )
     public void save(Document document, Storage storage) {
         try {
             StreamResult streamResult = new StreamResult(new java.io.File(FileSystemPath.absoluteFromStorage(getProteu(), storage)));
@@ -442,27 +303,19 @@ public class XML extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Guarda o documento em um ficheiro.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "document", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "documento",
-                description = "Objeto que contém a estrutura e dados do documento de XML."
-            )
-        }),
-        @ParameterDoc(name = "file", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "ficheiro",
-                description = "Ficheiro de destino onde o documento deve ser guardado."
-            )
-        })
-    }, returns = { })
+    @MethodDoc(
+            description = "Saves the document to a file.",
+            parameters = {
+                    @ParameterDoc(
+                            name = "document",
+                            description = "Object containing the structure and data of the XML document."
+                    ),
+                    @ParameterDoc(
+                            name = "file",
+                            description = "Destination file where the document should be saved."
+                    )
+            }
+    )
     public void save(Document document, File file) {
         try {
             StreamResult streamResult = new StreamResult(new java.io.File(file.fullPath()));
@@ -472,47 +325,32 @@ public class XML extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Realiza o output do ficheiro XML final para o cliente realizar o download final diretamente para o cliente e também evita o cache do browser.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "document", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "documento",
-                description = "Objeto que contém a estrutura e dados do documento de XML."
-            )
-        }),
-        @ParameterDoc(name = "fileName", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "ficheiroNome",
-                description = "Nome do ficheiro que será indicado para o cliente efetuar o download."
-            )
-        })
-    }, returns = { })
+    @MethodDoc(
+            description = "Outputs the final XML file so the client can download it directly, and also prevents browser caching.",
+            parameters = {
+                    @ParameterDoc(
+                            name = "document",
+                            description = "Object containing the structure and data of the XML document."
+                    ),
+                    @ParameterDoc(
+                            name = "fileName",
+                            description = "Name of the file that will be indicated to the client for download."
+                    )
+            }
+    )
     public void output(Document document, String fileName) throws IOException {
         getProteu().setResponseHeaderNoCache();
         getProteu().setResponseHeaderDownloadFile(fileName);
         save(document, getProteu().getOutput());
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-            language = LanguageDoc.PT,
-            description = "Realiza o output do XML final diretamente para o cliente e também evita o cache do browser.",
-            howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "document", translations = {
-            @ParameterTranslationDoc(
-                language=LanguageDoc.PT,
-                name = "documento",
-                description = "Objeto que contém a estrutura e dados do documento de XML."
+    @MethodDoc(
+            description = "Outputs the final XML directly to the client and also prevents browser caching.",
+            parameters = @ParameterDoc(
+                    name = "document",
+                    description = "Object containing the structure and data of the XML document."
             )
-        })
-    }, returns = { })
+    )
     public void output(Document document) throws IOException {
         getProteu().setResponseHeaderNoCache();
         getProteu().setResponseHeader(Proteu.ContentType.XML);

@@ -35,24 +35,18 @@ import org.netuno.tritao.db.DBError;
  * Database Index Management
  * @author Eduardo Fonseca Velasques - @eduveks
  */
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language=LanguageDoc.PT,
-                title = "DBIndex",
-                introduction = "Realiza a manipulação de indexes em base de dados.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "if (!_db.checkExists().index(\"client\", \"name\")) {\n"
-                                + "    _db.index().create(\n"
-                                + "        \"client\", // Nome da Tabela\n"
-                                + "        \"name\" // Nome da Coluna\n"
-                                + "    ); // O index client_name_idx será criado criado.\n"
-                                + "}"
-                        )
-                }
+@LibraryDoc(
+        title = "DBIndex",
+        introduction = "Performs index manipulation in the database.",
+        howToUse = @SourceCodeDoc(
+                code = "if (!_db.checkExists().index(\"client\", \"name\")) {\n"
+                        + "    _db.index().create(\n"
+                        + "        \"client\", // Table Name\n"
+                        + "        \"name\" // Column Name\n"
+                        + "    ); // The client_name_idx index will be created.\n"
+                        + "}"
         )
-})
+)
 public class DBIndex extends ManagerBase {
     private static Logger logger = LogManager.getLogger(DBIndex.class);
 

@@ -27,20 +27,10 @@ import org.netuno.tritao.hili.Hili;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "random")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Random",
-                introduction = "Geração de dados aleatórios, como chaves, identificadores, passwords, etc.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Random",
-                introduction = "Generation of random data, such as keys, identifiers, passwords, etc.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Random",
+        introduction = "Generation of random data, such as keys, identifiers, passwords, etc."
+)
 public class Random extends ResourceBase {
     
     public final String UPPERCASE = RandomString.UPPERCASE;
@@ -58,53 +48,19 @@ public class Random extends ResourceBase {
     }
 
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Gera toda a classe Random.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Generates the all Random class.",
-                    howToUse = {})
-    }, parameters = {
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma classe."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a class."
-            )
-    })
+    @MethodDoc(
+            description = "Generates the entire Random class.",
+            returnDescription = "Returns a class."
+    )
 
 
     public java.util.Random init() {
         return new java.util.Random();
     }
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Gera aleatoriamente uma seed.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Generates a random seed.",
-                    howToUse = {})
-    }, parameters = {
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma seed."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a seed."
-            )
-    })
+    @MethodDoc(
+            description = "Generates a random seed.",
+            returnDescription = "Returns a seed."
+    )
 
     public java.util.Random init(long seed) {
         return new java.util.Random(seed);
@@ -117,27 +73,10 @@ public class Random extends ResourceBase {
     public java.security.SecureRandom initSecure() {
         return new java.security.SecureRandom();
     }
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Gera aleatoriamente um texto de 24 caracteres.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Generates a random text of 24 caracteres.",
-                    howToUse = {})
-    }, parameters = {
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um texto de 24 caracteres aleatórios."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 24 characters random string."
-            )
-    })
+    @MethodDoc(
+            description = "Generates a random text of 24 characters.",
+            returnDescription = "Returns a random 24-character string."
+    )
 
     public RandomString initString() {
         return new RandomString();

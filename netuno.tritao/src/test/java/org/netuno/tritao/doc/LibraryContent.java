@@ -190,9 +190,6 @@ public class LibraryContent {
         LibraryTranslationDoc translationDoc = null;
         int sameLanguageTranslationsCounter = 0;
         for (LibraryTranslationDoc _translationDoc : libraryDoc.translations()) {
-            if (_translationDoc.language() == LanguageDoc.PT) {
-                translationDoc = _translationDoc;
-            }
             if (_translationDoc.language() != lang) {
                 continue;
             }
@@ -202,23 +199,53 @@ public class LibraryContent {
                 fail(name + " | Class > More than 1 translations to language " + lang.name());
             }
         }
+        if (translationDoc == null) {
+            for (LibraryTranslationDoc _translationDoc : libraryDoc.translations()) {
+                if (_translationDoc.language() == LanguageDoc.EN) {
+                    translationDoc = _translationDoc;
+                    break;
+                }
+            }
+        }
+        if (translationDoc == null) {
+            for (LibraryTranslationDoc _translationDoc : libraryDoc.translations()) {
+                if (_translationDoc.language() == LanguageDoc.PT) {
+                    translationDoc = _translationDoc;
+                    break;
+                }
+            }
+        }
+        String title = libraryDoc.title();
+        String introduction = libraryDoc.introduction();
+        SourceCodeDoc[] libraryHowToUse = libraryDoc.howToUse();
+        if (translationDoc != null) {
+            title = translationDoc.title();
+            introduction = translationDoc.introduction();
+            libraryHowToUse = translationDoc.howToUse();
+        }
+        if (title == null || title.isEmpty()) {
+            title = _class.getSimpleName();
+        }
+        if (introduction == null) {
+            introduction = "";
+        }
         contents.getTypeScriptDeclarations().append("/**\n");
-        contents.setTitle(translationDoc.title());
-        contents.getTypeScriptDeclarations().append(" * ").append(translationDoc.title()).append("\n");
+        contents.setTitle(title);
+        contents.getTypeScriptDeclarations().append(" * ").append(title).append("\n");
         contents.getMarkdown().append("---\n"
                 + "id: " + name + "\n"
-                + "title: " + translationDoc.title() + "\n"
-                + "sidebar_label: " + translationDoc.title() + "\n"
+                + "title: " + title + "\n"
+                + "sidebar_label: " + title + "\n"
                 + "---\n");
         contents.getMarkdown().append("\n");
-        contents.getMarkdown().append(translationDoc.introduction());
+        contents.getMarkdown().append(introduction);
         contents.getTypeScriptDeclarations().append(" * ").append("\n");
-        for (String line : translationDoc.introduction().split("\n")) {
+        for (String line : introduction.split("\n")) {
             contents.getTypeScriptDeclarations().append(" * ").append(line).append("\n");
         }
         contents.getMarkdown().append("\n");
-        if (translationDoc.howToUse().length > 0) {
-            String sourceCode = sourceCodes(translationDoc.howToUse());
+        if (libraryHowToUse.length > 0) {
+            String sourceCode = sourceCodes(libraryHowToUse);
             if (!sourceCode.isBlank()) {
                 contents.getMarkdown().append("\n");
                 contents.getMarkdown().append(sourceCode);
@@ -247,9 +274,6 @@ public class LibraryContent {
             sameLanguageTranslationsCounter = 0;
             FieldTranslationDoc fieldTranslationDoc = null;
             for (FieldTranslationDoc _fieldTranslationDoc : fieldDoc.translations()) {
-                if (_fieldTranslationDoc.language() == LanguageDoc.PT) {
-                    fieldTranslationDoc = _fieldTranslationDoc;
-                }
                 if (_fieldTranslationDoc.language() != lang) {
                     continue;
                 }
@@ -257,6 +281,14 @@ public class LibraryContent {
                 sameLanguageTranslationsCounter++;
                 if (sameLanguageTranslationsCounter > 1) {
                     fail(name + "." + field.getName() + " | Field > More than 1 translations to language " + lang.name());
+                }
+            }
+            if (fieldTranslationDoc == null) {
+                for (FieldTranslationDoc _fieldTranslationDoc : fieldDoc.translations()) {
+                    if (_fieldTranslationDoc.language() == LanguageDoc.EN) {
+                        fieldTranslationDoc = _fieldTranslationDoc;
+                        break;
+                    }
                 }
             }
             /*System.out.println();
@@ -441,14 +473,12 @@ public class LibraryContent {
                         System.out.println("# " + name + "." + method.getName());
                     }
                 }
-                ReturnTranslationDoc returnTranslationDoc = null;
+                String returnDescription = null;
                 if (methodDoc != null) {
                     if (methodDoc.returns().length > 0) {
                         sameLanguageTranslationsCounter = 0;
+                        ReturnTranslationDoc returnTranslationDoc = null;
                         for (ReturnTranslationDoc _returnTranslationDoc : methodDoc.returns()) {
-                            if (_returnTranslationDoc.language() == LanguageDoc.PT) {
-                                returnTranslationDoc = _returnTranslationDoc;
-                            }
                             if (_returnTranslationDoc.language() != lang) {
                                 continue;
                             }
@@ -458,15 +488,34 @@ public class LibraryContent {
                                 fail(name + "." + method.getName() + " | Return > More than 1 translations to language " + lang.name());
                             }
                         }
+                        if (returnTranslationDoc == null) {
+                            for (ReturnTranslationDoc _returnTranslationDoc : methodDoc.returns()) {
+                                if (_returnTranslationDoc.language() == LanguageDoc.EN) {
+                                    returnTranslationDoc = _returnTranslationDoc;
+                                    break;
+                                }
+                            }
+                        }
+                        if (returnTranslationDoc == null) {
+                            for (ReturnTranslationDoc _returnTranslationDoc : methodDoc.returns()) {
+                                if (_returnTranslationDoc.language() == LanguageDoc.PT) {
+                                    returnTranslationDoc = _returnTranslationDoc;
+                                    break;
+                                }
+                            }
+                        }
+                        if (returnTranslationDoc != null) {
+                            returnDescription = returnTranslationDoc.description();
+                        }
+                    }
+                    if (!methodDoc.returnDescription().isEmpty()) {
+                        returnDescription = methodDoc.returnDescription();
                     }
                 }
                 MethodTranslationDoc methodTranslationDoc = null;
                 if (methodDoc != null) {
                     sameLanguageTranslationsCounter = 0;
                     for (MethodTranslationDoc _methodTranslationDoc : methodDoc.translations()) {
-                        if (_methodTranslationDoc.language() == LanguageDoc.PT) {
-                            methodTranslationDoc = _methodTranslationDoc;
-                        }
                         if (_methodTranslationDoc.language() != lang) {
                             continue;
                         }
@@ -476,6 +525,30 @@ public class LibraryContent {
                             fail(name + "." + method.getName() + " | Method > More than 1 translations to language " + lang.name());
                         }
                     }
+                    if (methodTranslationDoc == null) {
+                        for (MethodTranslationDoc _methodTranslationDoc : methodDoc.translations()) {
+                            if (_methodTranslationDoc.language() == LanguageDoc.EN) {
+                                methodTranslationDoc = _methodTranslationDoc;
+                                break;
+                            }
+                        }
+                    }
+                    if (methodTranslationDoc == null) {
+                        for (MethodTranslationDoc _methodTranslationDoc : methodDoc.translations()) {
+                            if (_methodTranslationDoc.language() == LanguageDoc.PT) {
+                                methodTranslationDoc = _methodTranslationDoc;
+                                break;
+                            }
+                        }
+                    }
+                }
+                String methodDescription = methodTranslationDoc != null ? methodTranslationDoc.description() : null;
+                SourceCodeDoc[] methodHowToUse = methodTranslationDoc != null
+                        ? methodTranslationDoc.howToUse()
+                        : new SourceCodeDoc[] { };
+                if (methodDoc != null && (!methodDoc.description().isEmpty() || methodDoc.howToUse().length > 0)) {
+                    methodDescription = methodDoc.description();
+                    methodHowToUse = methodDoc.howToUse();
                 }
                 contents.getMarkdown().append("---\n");
                 contents.getMarkdown().append("\n");
@@ -502,16 +575,16 @@ public class LibraryContent {
                 if (methodDoc != null) {
                     contents.getTypeScriptDeclarations().append("\t\t").append("/**\n");
                 }
-                if (methodTranslationDoc != null) {
-                    for (String line : methodTranslationDoc.description().split("\n")) {
+                if (methodDescription != null) {
+                    for (String line : methodDescription.split("\n")) {
                         if (line.isBlank()) {
                             continue;
                         }
                         contents.getTypeScriptDeclarations().append("\t\t").append(" * ").append(line).append("\n");
                     }
                     contents.getTypeScriptDeclarations().append("\t\t").append(" *\n");
-                    if (methodTranslationDoc.howToUse().length > 0) {
-                        String howToUse = sourceCodes(methodTranslationDoc.howToUse());
+                    if (methodHowToUse.length > 0) {
+                        String howToUse = sourceCodes(methodHowToUse);
                         if (!howToUse.isBlank()) {
                             contents.getTypeScriptDeclarations().append("\t\t").append(" * ").append("@example").append("\n");
                             for (String line : howToUse.split("\n")) {
@@ -537,12 +610,10 @@ public class LibraryContent {
                     }
                     String parameterName = parameter.getName();
                     ParameterTranslationDoc parameterTranslationDoc = null;
+                    String parameterDescription = null;
                     if (parameterDoc != null) {
                         sameLanguageTranslationsCounter = 0;
                         for (ParameterTranslationDoc _parameterTranslationDoc : parameterDoc.translations()) {
-                            if (_parameterTranslationDoc.language() == LanguageDoc.PT) {
-                                parameterTranslationDoc = _parameterTranslationDoc;
-                            }
                             if (_parameterTranslationDoc.language() != lang) {
                                 continue;
                             }
@@ -552,6 +623,22 @@ public class LibraryContent {
                                 fail(name + "." + method.getName() + "(" + parameterDoc.name() + ") | Parameter > More than 1 translations to language " + lang.name());
                             }
                         }
+                        if (parameterTranslationDoc == null) {
+                            for (ParameterTranslationDoc _parameterTranslationDoc : parameterDoc.translations()) {
+                                if (_parameterTranslationDoc.language() == LanguageDoc.EN) {
+                                    parameterTranslationDoc = _parameterTranslationDoc;
+                                    break;
+                                }
+                            }
+                        }
+                        if (parameterTranslationDoc == null) {
+                            for (ParameterTranslationDoc _parameterTranslationDoc : parameterDoc.translations()) {
+                                if (_parameterTranslationDoc.language() == LanguageDoc.PT) {
+                                    parameterTranslationDoc = _parameterTranslationDoc;
+                                    break;
+                                }
+                            }
+                        }
                     } else {
                         if (!parametersWithoutDoc.isEmpty()) {
                             parametersWithoutDoc += ", ";
@@ -559,21 +646,27 @@ public class LibraryContent {
                         parametersWithoutDoc += parameter.getName() + ":" + parameter.getType().getName();
                     }
                     if (parameterTranslationDoc != null) {
+                        parameterDescription = parameterTranslationDoc.description();
                         parameterName = parameterTranslationDoc.name().isEmpty() ? parameterDoc.name() : parameterTranslationDoc.name();
+                    } else if (parameterDoc != null) {
+                        parameterName = parameterDoc.name();
+                        if (!parameterDoc.description().isEmpty()) {
+                            parameterDescription = parameterDoc.description();
+                        }
                     }
                     parameters.add(
                             new Values()
                                     .set("parameter", parameter)
-                                    .set("parameterTranslationDoc", parameterTranslationDoc)
+                                    .set("parameterDescription", parameterDescription)
                                     .set("parameterName", parameterName)
                     );
                 }
                 for (Values _parameter : parameters.list(Values.class)) {
                     Parameter parameter = _parameter.get("parameter");
                     String parameterName = _parameter.getString("parameterName", parameter.getName());
-                    ParameterTranslationDoc parameterTranslationDoc = _parameter.get("parameterTranslationDoc");
-                    if (parameterTranslationDoc != null) {
-                        String[] lines = parameterTranslationDoc.description().split("\n");
+                    String parameterDescription = _parameter.get("parameterDescription");
+                    if (parameterDescription != null) {
+                        String[] lines = parameterDescription.split("\n");
                         boolean firstLine = true;
                         for (String line : lines) {
                             if (line.isBlank()) {
@@ -589,8 +682,8 @@ public class LibraryContent {
                         }
                     }
                 }
-                if (returnTranslationDoc != null) {
-                    String[] lines = returnTranslationDoc.description().split("\n");
+                if (returnDescription != null) {
+                    String[] lines = returnDescription.split("\n");
                     boolean firstLine = true;
                     for (String line : lines) {
                         if (line.isBlank()) {
@@ -654,7 +747,7 @@ public class LibraryContent {
                 contents.getTypeScriptDeclarations().append("): ");
                 contents.getTypeScriptDeclarations().append(type(contents, method.getGenericReturnType(), FormatType.TypeScript));
                 contents.getTypeScriptDeclarations().append(";\n");
-                if (methodTranslationDoc != null) {
+                if (methodDescription != null) {
                     contents.getMarkdown().append("\n");
                     if (lang == LanguageDoc.EN) {
                         contents.getMarkdown().append("##### Description\n");
@@ -662,9 +755,9 @@ public class LibraryContent {
                         contents.getMarkdown().append("##### Descrição\n");
                     }
                     contents.getMarkdown().append("\n");
-                    contents.getMarkdown().append(methodTranslationDoc.description());
+                    contents.getMarkdown().append(methodDescription);
                     contents.getMarkdown().append("\n");
-                    if (methodTranslationDoc.howToUse().length > 0) {
+                    if (methodHowToUse.length > 0) {
                         contents.getMarkdown().append("\n");
                         if (lang == LanguageDoc.EN) {
                             contents.getMarkdown().append("##### How To Use\n");
@@ -672,7 +765,7 @@ public class LibraryContent {
                             contents.getMarkdown().append("##### Como Usar\n");
                         }
                         contents.getMarkdown().append("\n");
-                        contents.getMarkdown().append(sourceCodes(methodTranslationDoc.howToUse()));
+                        contents.getMarkdown().append(sourceCodes(methodHowToUse));
                     }
                 }
                 contents.getMarkdown().append("\n");
@@ -692,11 +785,11 @@ public class LibraryContent {
                     for (Values _parameter : parameters.list(Values.class)) {
                         Parameter parameter = (Parameter) _parameter.get("parameter");
                         String parameterName = _parameter.getString("parameterName", parameter.getName());
-                        ParameterTranslationDoc parameterTranslationDoc = (ParameterTranslationDoc) _parameter.get("parameterTranslationDoc");
-                        if (parameterTranslationDoc == null) {
+                        String parameterDescription = _parameter.get("parameterDescription");
+                        if (parameterDescription == null) {
                             contents.getMarkdown().append("| **" + parameterName + "** | " + type(contents, parameter.getType(), FormatType.Markdown) + " |   |\n");
                         } else {
-                            String[] lines = parameterTranslationDoc.description().split("\n");
+                            String[] lines = parameterDescription.split("\n");
                             boolean firstLine = true;
                             for (String line : lines) {
                                 if (firstLine) {
@@ -717,9 +810,9 @@ public class LibraryContent {
                 }
                 contents.getMarkdown().append("\n");
                 contents.getMarkdown().append("( " + (type(contents, method.getReturnType(), FormatType.Markdown)) + " )\n");
-                if (returnTranslationDoc != null) {
+                if (returnDescription != null) {
                     contents.getMarkdown().append("\n");
-                    contents.getMarkdown().append(returnTranslationDoc.description());
+                    contents.getMarkdown().append(returnDescription);
                 }
                 contents.getMarkdown().append("\n");
                 contents.getMarkdown().append("\n");

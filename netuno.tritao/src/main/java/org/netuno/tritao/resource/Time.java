@@ -42,20 +42,10 @@ import org.netuno.tritao.resource.util.ResourceException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "time")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Time",
-                introduction = "Gestão de dados temporais baseada no **java.time**.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Time",
-                introduction = "Temporal data management based on **java.time**.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Time",
+        introduction = "Temporal data management based on **java.time**."
+)
 public class Time extends ResourceBase {
 
     public Time(Proteu proteu, Hili hili) {
@@ -107,12 +97,9 @@ public class Time extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Converte o objeeto passado para TemporalAcessor.",
-                    howToUse = { })
-    }, parameters = {}, returns = {})
+    @MethodDoc(
+            description = "Converts the given object to TemporalAccessor."
+    )
     public TemporalAccessor castToTemporalAcessor(Object o) {
         return (TemporalAccessor)o;
     }

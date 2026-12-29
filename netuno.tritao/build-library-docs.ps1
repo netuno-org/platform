@@ -39,9 +39,7 @@ foreach ($plain in $docOptions) {
     # Diretórios de destino
     $dirs = @(
         "$target/docs/library/objects",
-        "$target/docs/library/resources",
-        "$target/i18n/pt/docusaurus-plugin-content-docs/current/library/objects",
-        "$target/i18n/pt/docusaurus-plugin-content-docs/current/library/resources"
+        "$target/docs/library/resources"
     )
 
     # Criar diretórios se não existirem
@@ -54,8 +52,6 @@ foreach ($plain in $docOptions) {
     # Remover arquivos antigos
     Remove-MdFiles "$target/docs/library/objects/*.md"
     Remove-MdFiles "$target/docs/library/resources/*.md"
-    Remove-MdFiles "$target/i18n/pt/docusaurus-plugin-content-docs/current/library/objects/*.md"
-    Remove-MdFiles "$target/i18n/pt/docusaurus-plugin-content-docs/current/library/resources/*.md"
 
     # Copiar arquivos
     Copy-Item "docs/EN/library/objects/*.md" `
@@ -63,13 +59,6 @@ foreach ($plain in $docOptions) {
               -Force
     Copy-Item "docs/EN/library/resources/*.md" `
               "$target/docs/library/resources/" `
-              -Force
-
-    Copy-Item "docs/PT/library/objects/*.md" `
-              "$target/i18n/pt/docusaurus-plugin-content-docs/current/library/objects/" `
-              -Force
-    Copy-Item "docs/PT/library/resources/*.md" `
-              "$target/i18n/pt/docusaurus-plugin-content-docs/current/library/resources/" `
               -Force
 
     Set-Location ..

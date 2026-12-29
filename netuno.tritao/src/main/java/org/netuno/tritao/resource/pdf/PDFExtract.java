@@ -34,74 +34,22 @@ import java.io.StringWriter;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 public interface PDFExtract {
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Extrai o conteúdo de PDFs.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Extracts the content of PDFs.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "storage", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "armazenamento",
-                            description = "Caminho do armazenamento."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Caminho do armazenamento."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o conteúdo extraido."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the extracted content."
-            )
-    })
+    @MethodDoc(
+            description = "Extracts the content of PDFs.",
+            parameters = @ParameterDoc(name = "storage", description = "Storage path."),
+            returnDescription = "Returns the extracted content."
+    )
     default Values extract(IO io) throws Exception {
         try (InputStream in = io.input()) {
             return extract(in);
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Extrai o conteúdo de PDFs.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Extracts the content of PDF's.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "content", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "conteúdo",
-                            description = "Conteúdo a ser extraído."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Content to be extracted."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o conteudo extraído."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the extracted content."
-            )
-    })
+    @MethodDoc(
+            description = "Extracts the content of PDFs.",
+            parameters = @ParameterDoc(name = "content", description = "Content to be extracted."),
+            returnDescription = "Returns the extracted content."
+    )
     default Values extract(InputStream in) throws Exception {
         return extract((java.io.InputStream)in);
     }

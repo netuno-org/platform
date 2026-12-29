@@ -40,179 +40,81 @@ import org.netuno.tritao.sandbox.ScriptSourceCode;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "exec")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Exec",
-                introduction = "Funcionalidades para auxiliar à execução do código.\n\n"
-                        + "Realiza a execução de outros scripts, suporta também executar scripts em outras linguagens de programação.\n\n"
-                        + "Executa o script indicado, retornando o seu output.\n\n"
-                        + "Principais funções:\n"
-                        + "- [bind](#bind)\n"
-                        + "- [core](#core)\n"
-                        + "- [service](#service)\n"
-                        + "- [sleep](#sleep)\n"
-                        + "- [stop](#stop)\n"
-                        + "- [gc](#gc)\n",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "// Executa outro script da App em `server/core/`\n" +
-                                        "const outputOutput = _exec.core(\"outro-script\");\n" +
-                                        "\n"+
-                                        "// Executa outro script da App em `server/services/`\n" +
-                                        "const outputServico = _exec.service(\"outro-servico\");\n" +
-                                        "\n"+
-                                        "// Pausa por 2 segundos:`\n" +
-                                        "_exec.sleep(2000);\n"+
-                                        "\n"+
-                                        "// Para a execução:`\n" +
-                                        "_exec.stop();\n"
-                        )
-                }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Exec",
-                introduction = "Functionalities to aid code execution.\n\n"
-                        + "It performs the execution of other scripts, it also supports the execution of scripts in other programming languages.\n\n"
-                        + "Executes the indicated script, returning its output.\n\n"
-                        + "Main functions:\n"
-                        + "- [bind](#bind)\n"
-                        + "- [core](#core)\n"
-                        + "- [service](#service)\n"
-                        + "- [sleep](#sleep)\n"
-                        + "- [stop](#stop)\n"
-                        + "- [gc](#gc)\n",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "// Run another App script in `server/core/`\n" +
-                                        "const outputOutput = _exec.core(\"other-script\");\n" +
-                                        "\n"+
-                                        "// Run another App script in `server/services/`\n" +
-                                        "const outputService = _exec.service(\"other-service\");\n" +
-                                        "\n"+
-                                        "// Pause for 2 seconds:`\n" +
-                                        "_exec.sleep(2000);\n"+
-                                        "\n"+
-                                        "// Execution stop:`\n" +
-                                        "_exec.stop();\n"
-                        )
-                }
+@LibraryDoc(
+        title = "Exec",
+        introduction = "Functionalities to aid code execution.\n\n"
+                + "It performs the execution of other scripts, it also supports the execution of scripts in other programming languages.\n\n"
+                + "Executes the indicated script, returning its output.\n\n"
+                + "Main functions:\n"
+                + "- [bind](#bind)\n"
+                + "- [core](#core)\n"
+                + "- [service](#service)\n"
+                + "- [sleep](#sleep)\n"
+                + "- [stop](#stop)\n"
+                + "- [gc](#gc)\n",
+        howToUse = @SourceCodeDoc(
+                code = "// Run another App script in `server/core/`\n" +
+                        "const outputOutput = _exec.core(\"other-script\");\n" +
+                        "\n"+
+                        "// Run another App script in `server/services/`\n" +
+                        "const outputService = _exec.service(\"other-service\");\n" +
+                        "\n"+
+                        "// Pause for 2 seconds:`\n" +
+                        "_exec.sleep(2000);\n"+
+                        "\n"+
+                        "// Execution stop:`\n" +
+                        "_exec.stop();\n"
         )
-})
+)
 public class Exec extends ResourceBaseValues {
 
     public Exec(Proteu proteu, Hili hili) {
         super(proteu, hili, new Values());
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Realiza a transição de variáveis entre scripts, inclusive entre linguagens de programação diferentes.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const minhaVarOriginal = \"teste\";\n" +
-                                            "_exec" +
-                                            "    .bind(\"transitarVar\", minhaVarOriginal)" +
-                                            "    .core(\"outro-script-talvez-em-outra-linguagem\");"
-                            ) }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Transitions variables between scripts, including between different programming languages.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const originalVar = \"test\";\n" +
-                                            "_exec" +
-                                            "    .bind(\"transitVar\", originalVar)" +
-                                            "    .core(\"another-script-maybe-in-another-language\");"
-                            ) })
-    }, parameters = {
-            @ParameterDoc(name = "key", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "variavel",
-                            description = "Nome da variável que estará disponível no outro script que será executado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
+    @MethodDoc(
+            description = "Transfers variables between scripts, including between different programming languages.",
+            howToUse = @SourceCodeDoc(
+                    code = "const originalVar = \"test\";\n" +
+                            "_exec" +
+                            "    .bind(\"transitVar\", originalVar)" +
+                            "    .core(\"another-script-maybe-in-another-language\");"
+            ),
+            parameters = {
+                    @ParameterDoc(
+                            name = "key",
                             description = "Variable name that will be available in the other script that will be executed."
-                    )
-            }),
-            @ParameterDoc(name = "value", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "objeto",
-                            description = "Objeto a ser passado para o outro script que será executado."
                     ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
+                    @ParameterDoc(
+                            name = "value",
                             description = "Object to be passed to the other script that will be executed."
                     )
-            }) 
-    }, returns = {})
+            }
+    )
     public Exec bind(String key,
             Object object) {
         getHili().sandbox().bind(key, object);
         return this;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Execução de scripts que estão na pasta `server/core/`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "_exec.core(\"outro-script-talvez-em-outro-linguagem\");"
-                            ) }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Execution of scripts that are in the `server/core/` folder.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "_exec.core(\"another-script-maybe-in-another-language\");"
-                            ) })
-    }, parameters = {
-            @ParameterDoc(name = "path", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "caminho",
-                            description = "Caminho do script com origem em `core/` a executar."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
+    @MethodDoc(
+            description = "Execution of scripts that are in the `server/core/` folder.",
+            howToUse = @SourceCodeDoc(code = "_exec.core(\"another-script-maybe-in-another-language\");"),
+            parameters = {
+                    @ParameterDoc(
+                            name = "path",
                             description = "Script path with source in `core/` to execute."
-                    )
-            }),
-            @ParameterDoc(name = "path", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "caminho",
-                            description = "Caminho do script com origem em `core/` a executar."
                     ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
+                    @ParameterDoc(
+                            name = "path",
                             description = "Script path with source in `core/` to execute."
-                    )
-            }),
-            @ParameterDoc(name = "preserveContext", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "preservarContexto",
-                            description = "Se deve manter o mesmo contexto de execução ou iniciar um novo."
                     ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
+                    @ParameterDoc(
+                            name = "preserveContext",
                             description = "Whether to keep the same execution context or start a new one."
                     )
-            })
-    }, returns = {})
+            }
+    )
     public ScriptResult core(String path, boolean preserveContext) throws ResourceException {
         path = SafePath.systemPath(path);
         String scriptPath = ScriptRunner.searchScriptFile(Config.getPathAppCore(getProteu()) + "/" +  path);
@@ -225,48 +127,20 @@ public class Exec extends ResourceBaseValues {
         return core(path, true);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Execução de scripts que estão na pasta `server/services/`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "_exec.service(\"outro-script-talvez-em-outro-linguagem\");"
-                            ) }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Execution of scripts that are in the `server/services/` folder.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "_exec.service(\"another-script-maybe-in-another-language\");"
-                            ) })
-    }, parameters = {
-            @ParameterDoc(name = "path",
-                    translations = {
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.PT,
-                                    name = "caminho",
-                                    description = "Caminho do script com origem em 'services/' a executar."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.EN,
-                                    description = "Script path originating from 'services/' to be executed."
-                            )
-                    }),
-            @ParameterDoc(name = "preserveContext", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "preservarContexto",
-                            description = "Se deve manter o mesmo contexto de execução ou iniciar um novo."
+    @MethodDoc(
+            description = "Execution of scripts that are in the `server/services/` folder.",
+            howToUse = @SourceCodeDoc(code = "_exec.service(\"another-script-maybe-in-another-language\");"),
+            parameters = {
+                    @ParameterDoc(
+                            name = "path",
+                            description = "Script path originating from 'services/' to be executed."
                     ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
+                    @ParameterDoc(
+                            name = "preserveContext",
                             description = "Whether to keep the same execution context or start a new one."
                     )
-            })
-    }, returns = {})
+            }
+    )
     public ScriptResult service(String path, boolean preserveContext) throws ResourceException {
         path = SafePath.systemPath(path);
         String scriptPath = ScriptRunner.searchScriptFile(Config.getPathAppServices(getProteu()) + "/" +  path);
@@ -327,91 +201,41 @@ public class Exec extends ResourceBaseValues {
         return cj(id, code, null);
     }
     
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Realiza uma pausa na execução, útil para provocar algum atraso de processamento controlado.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Para a execução por 3 segundos:\n"
-                                            + "_exec.sleep(3000);"
-                            ) }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Pauses execution, useful for causing some controlled processing delay.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Stop the execution for 3 seconds:\n"
-                                            + "_exec.sleep(3000);"
-                            ) })
-    }, parameters = {
-            @ParameterDoc(name = "interval",
-                    translations = {
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.PT,
-                                    name = "intervalo",
-                                    description = "Intervalo de tempo em milissegundos que deve fazer a pausa na execução."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.EN,
-                                    description = "Time interval in milliseconds to pause execution."
-                            )
-                    }),
-    }, returns = {})
+    @MethodDoc(
+            description = "Pauses execution, useful for causing some controlled processing delay.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Pause execution for 3 seconds:\n"
+                            + "_exec.sleep(3000);"
+            ),
+            parameters = @ParameterDoc(
+                    name = "interval",
+                    description = "Time interval in milliseconds to pause execution."
+            )
+    )
     public void sleep(long interval) throws InterruptedException {
         Thread.sleep(interval);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Realiza a paragem da execução do script atual, útil para interromper da execução.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Para a execução:\n"
-                                            + "_out.println('Vai parar...<br/>');\n"
-                                            + "_exec.stop();\n"
-                                            + "_out.println('Não chega nesta linha.');"
-                            ) }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "It stops the execution of the current script, useful for interrupting the execution.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// For the execution:\n"
-                                            + "_out.println('Will stop...<br/>');\n"
-                                            + "_exec.stop();\n"
-                                            + "_out.println('Not run this line.');"
-                            ) })
-    }, parameters = { }, returns = {})
+    @MethodDoc(
+            description = "Stops the execution of the current script, useful for interrupting execution.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Stop execution:\n"
+                            + "_out.println('Stopping...<br/>');\n"
+                            + "_exec.stop();\n"
+                            + "_out.println('Will not reach this line.');"
+            )
+    )
     public void stop() {
         getHili().sandbox().stopScript();
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Executa a limpeza da memória através da execução do coletor de lixo ([JVM garbage collector](https://www.baeldung.com/jvm-garbage-collectors)).",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Libertar memória executando o Garbage Collector:\n"
-                                            + "_exec.gc();"
-                            ) }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Performs memory cleanup by running the garbage collector ([JVM garbage collector](https://www.baeldung.com/jvm-garbage-collectors)).",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Free up memory by running Garbage Collector:\n"
-                                            + "_exec.gc();"
-                            ) })
-    }, parameters = { }, returns = {})
+    @MethodDoc(
+            description = "Performs memory cleanup by running the garbage collector ([JVM garbage collector](https://www.baeldung.com/jvm-garbage-collectors)).",
+            howToUse = @SourceCodeDoc(
+                    code = "// Free up memory by running the Garbage Collector:\n"
+                            + "_exec.gc();"
+            )
+    )
     public void gc() {
         System.gc();
     }
@@ -441,16 +265,9 @@ public class Exec extends ResourceBaseValues {
         getProteu().getConfig().getValues("_exec:service:onError").add(function);
     }
     
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Gerencia a execução de funções.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Manages the execution of functions.",
-                    howToUse = { })
-    }, parameters = {}, returns = {})
+    @MethodDoc(
+            description = "Manages the execution of functions."
+    )
     public Functions functions() throws ResourceException {
         return new Functions();
     }
@@ -466,20 +283,10 @@ public class Exec extends ResourceBaseValues {
         return new Functions(data, functions);
     }
     
-    @LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Functions",
-                introduction = "Orquestra a execução de funções.",
-                howToUse = {}
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Functions",
-                introduction = "Orchestrates the execution of functions.",
-                howToUse = {}
-        )
-    })
+    @LibraryDoc(
+            title = "Functions",
+            introduction = "Orchestrates the execution of functions."
+    )
     public class Functions {
         private List<Function<Object[], Object>> functions = new ArrayList<>();
         private Function<Object[], Object> end = null;

@@ -8,6 +8,6 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE_USE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ReturnTranslationDoc {
-    LanguageDoc language();
+    LanguageDoc language() default LanguageDoc.EN;
     String description();
 }

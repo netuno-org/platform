@@ -42,56 +42,21 @@ import org.netuno.tritao.resource.util.ResourceException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "html")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "HTML",
-                introduction = "Permite maior facilidade em manipular código HTML, utiliza o [JSOUP](https://jsoup.org).",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "HTML",
-                introduction = "Enables greater ease in manipulating HTML code, uses [JSOUP](https://jsoup.org).",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "HTML",
+        introduction = "Enables greater ease in manipulating HTML code, uses [JSOUP](https://jsoup.org)."
+)
 public class HTML extends ResourceBase {
     
     public HTML(Proteu proteu, Hili hili) {
         super(proteu, hili);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o HTML através de um endereço web (URL), realiza a interpretação e retorna o objeto de manipulação.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Get the HTML through a web address (URL), perform the interpretation and return the manipulation object.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "url", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Objeto que será convertido em texto e enviado."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Object that will be converted to text and sent."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto do [JSOUP](https://jsoup.org) que permite a interação com o código HTML."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Object of [JSOUP](https://jsoup.org) that allows interaction with the HTML code."
-        )
-    })
+    @MethodDoc(
+            description = "Get the HTML through a web address (URL), perform the interpretation and return the manipulation object.",
+            parameters = @ParameterDoc(name = "url", description = "URL of the web page to fetch and parse."),
+            returnDescription = "Object of [JSOUP](https://jsoup.org) that allows interaction with the HTML code."
+    )
     public Document parseURL(String url) {
         try {
             return Jsoup.connect(url).get();
@@ -108,94 +73,27 @@ public class HTML extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Através do código HTML é realiza a interpretação e retorna o objeto de manipulação.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Through the HTML code it performs the interpretation and returns the object of manipulation.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "content", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Conteúdo HTML que será processado."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "HTML content that will be processed."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto do [JSOUP](https://jsoup.org) que permite a interação com o código HTML."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Object of [JSOUP](https://jsoup.org) that allows interaction with the HTML code."
-        )
-    })
+    @MethodDoc(
+            description = "Through the HTML code it performs the interpretation and returns the object of manipulation.",
+            parameters = @ParameterDoc(name = "content", description = "HTML content that will be processed."),
+            returnDescription = "Object of [JSOUP](https://jsoup.org) that allows interaction with the HTML code."
+    )
     public Document parse(String content) {
         return Jsoup.parse(content);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Realiza a interpretação do conteúdo dum ficheiro e retorna-o em HTML.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "It performs an interpretation of the content of a file and returns it in HTML.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "file", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "ficheiro",
-                            description = "Ficheiro que será processado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "File to be processed."
-                    )
-            }),
-            @ParameterDoc(name = "baseUri", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "baseUri",
-                            description = "Url base para resolver links relativos."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Base Url to resolve relative links."
-                    )
-            }),
-            @ParameterDoc(name = "charset", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
+    @MethodDoc(
+            description = "It performs an interpretation of the content of a file and returns it in HTML.",
+            parameters = {
+                    @ParameterDoc(name = "file", description = "File to be processed."),
+                    @ParameterDoc(name = "baseUri", description = "Base Url to resolve relative links."),
+                    @ParameterDoc(
                             name = "charset",
-                            description = "Código do tipo de codificação de caracteres. Exemplo:UTF-8."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Character encoding type code"
+                            description = "Character encoding type code. Example: UTF-8."
                     )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Conteúdo do ficheiro em HTML."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "File content in HTML."
-            )
-    })
+            },
+            returnDescription = "File content in HTML."
+    )
     public Document parse(File file, String charset, String baseUri) {
         try (java.io.InputStream in = file.getInputStream()) {
             return Jsoup.parse(in, charset, baseUri);
@@ -203,60 +101,21 @@ public class HTML extends ResourceBase {
             throw new ResourceException("_html.parse("+ file.getPath() +"):\n "+ e.getMessage(), e);
         }
     }
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Realiza a interpretação dum conteúdo e retorna-o em HTML.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "It performs an interpretation of a content and returns it in HTML.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "storage", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
+    @MethodDoc(
+            description = "It performs an interpretation of a content and returns it in HTML.",
+            parameters = {
+                    @ParameterDoc(
                             name = "storage",
-                            description = "Caminho do ficheiro em storage que deverá ser processado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
                             description = "Path of the file in storage that will be processed."
-                    )
-            }),
-            @ParameterDoc(name = "baseUri", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "baseUri",
-                            description = "Url base para resolver links relativos."
                     ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Base Url to resolve relative links."
-                    )
-            }),
-            @ParameterDoc(name = "charset", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
+                    @ParameterDoc(name = "baseUri", description = "Base Url to resolve relative links."),
+                    @ParameterDoc(
                             name = "charset",
-                            description = "Código do tipo de codificação de caracteres. Exemplo:UTF-8."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Character encoding type code."
+                            description = "Character encoding type code. Example: UTF-8."
                     )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Conteúdo processado em HTML."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "File content processed in HTML."
-            )
-    })
+            },
+            returnDescription = "File content processed in HTML."
+    )
     public Document parse(Storage storage, String charset, String baseUri) {
         try (java.io.InputStream in = storage.inputStream()) {
             return Jsoup.parse(in, charset, baseUri);
@@ -264,60 +123,18 @@ public class HTML extends ResourceBase {
             throw new ResourceException("_html.parse("+ storage.path() +"):\n "+ e.getMessage(), e);
         }
     }
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Realiza a interpretação dum conteúdo e retorna-o em HTML.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "It performs an interpretation of a content and returns it in HTML.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "input", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "input",
-                            description = "Conteúdo de um ficheiro HTML a ser processado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Content of the HTML file to be processed."
-                    )
-            }),
-            @ParameterDoc(name = "baseUri", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "baseUri",
-                            description = "Url base para resolver links relativos."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Base Url to resolve relative links."
-                    )
-            }),
-            @ParameterDoc(name = "charset", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
+    @MethodDoc(
+            description = "It performs an interpretation of a content and returns it in HTML.",
+            parameters = {
+                    @ParameterDoc(name = "input", description = "Content of the HTML file to be processed."),
+                    @ParameterDoc(name = "baseUri", description = "Base Url to resolve relative links."),
+                    @ParameterDoc(
                             name = "charset",
-                            description = "Código do tipo de codificação de caracteres. Exemplo:UTF-8."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Character encoding type code."
+                            description = "Character encoding type code. Example: UTF-8."
                     )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Conteúdo processado em HTML."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "File content processed in HTML."
-            )
-    })
+            },
+            returnDescription = "File content processed in HTML."
+    )
     public Document parse(java.io.InputStream in, String charset, String baseUri) {
         try {
             return Jsoup.parse(in, charset, baseUri);

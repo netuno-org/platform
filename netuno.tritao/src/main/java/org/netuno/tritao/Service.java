@@ -50,22 +50,11 @@ import org.netuno.tritao.util.TemplateBuilder;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "service", autoLoad = false)
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language= LanguageDoc.PT,
-                title = "Service",
-                introduction = "Gere a execução dos scripts de serviços em `server/services`.\n" +
-                        "\n> Este recurso está disponível apenas no contexto de execução dos serviços (`services`).",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language= LanguageDoc.EN,
-                title = "Service",
-                introduction = "Manages the execution of the services scripts in `server/services`.\n" +
-                        "\n> This resource is only available in the services execution context.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Service",
+        introduction = "Manages the execution of the services scripts in `server/services`.\n" +
+                "\n> This resource is only available in the execution context of services (`services`)."
+)
 public class Service {
     
     public static final String[] METHODS = new String[] {

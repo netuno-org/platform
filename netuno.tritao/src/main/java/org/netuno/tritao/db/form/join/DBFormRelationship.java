@@ -19,14 +19,10 @@ import org.netuno.library.doc.ReturnTranslationDoc;
  * DBFormRelationship - Auxiliary object of Join object
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
-@LibraryDoc(translations = {
-    @LibraryTranslationDoc(
-            language = LanguageDoc.PT,
-            title = "DBFormRelationship",
-            introduction = "Definição da configuração do objeto Relation para configurar relacionamentos entre tabelas com Join.",
-            howToUse = {}
-    )
-})
+@LibraryDoc(
+        title = "DBFormRelationship",
+        introduction = "Definition of the configuration for the Relation object to configure relationships between tables with Join."
+)
 public class DBFormRelationship {
     private String tableName;
     private String alias;
@@ -59,70 +55,17 @@ public class DBFormRelationship {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna o nome da tabela a ser relacionado.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the name of the table to be related.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Nome da tabela."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The name of the table."
-            )
-        }
+            description = "Returns the name of the table to be related.",
+            returnDescription = "The name of the table."
     )
     public String getTableName() {
         return tableName;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o nome da tabela a ser relacionado.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the name of the table to be related.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "tableName", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Nome da tabela.",
-                    name = "tabelaNome"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The name of the table"
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Relation atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Relation object."
-            )
-        }
+            description = "Defines the name of the table to be related.",
+            parameters = @ParameterDoc(name = "tableName", description = "The name of the table"),
+            returnDescription = "Current Relation object."
     )
     public DBFormRelationship setTableName(String tableName) {
         this.tableName = tableName;
@@ -139,70 +82,17 @@ public class DBFormRelationship {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna o nome da coluna que será usada no relacionamento.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the name of the column that will be used in the relationship.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Nome da coluna."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The name of the column."
-            )
-        }
+            description = "Returns the name of the column that will be used in the relationship.",
+            returnDescription = "The name of the column."
     )
     public String getColumn() {
         return this.column;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o nome da coluna que será usada no relacionamento.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the name of the column that will be used in the relationship.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "column", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Nome da coluna.",
-                    name = "coluna"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The name of the column"
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Relation atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Relation object."
-            )
-        }
+            description = "Defines the name of the column that will be used in the relationship.",
+            parameters = @ParameterDoc(name = "column", description = "The name of the column"),
+            returnDescription = "Current Relation object."
     )
     public DBFormRelationship setColumn(String column) {
         this.column = column;
@@ -210,70 +100,17 @@ public class DBFormRelationship {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna o tipo do relacionamento.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the type of the relationship.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Tipo do relacionamento."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The type of the relationship."
-            )
-        }
+            description = "Returns the type of the relationship.",
+            returnDescription = "The type of the relationship."
     )
     public RelationshipType getType() {
         return type;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o tipo do relacionamento.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the type of the relationship.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "type", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Tipo do relacionamento.",
-                    name = "tipo"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The type of the relationship."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Relation atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Relation object."
-            )
-        }
+            description = "Defines the type of the relationship.",
+            parameters = @ParameterDoc(name = "type", description = "The type of the relationship."),
+            returnDescription = "Current Relation object."
     )
     public DBFormRelationship setType(RelationshipType type) {
         this.type = type;
@@ -281,70 +118,17 @@ public class DBFormRelationship {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna os sub relacionamentos do objeto atual.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the sub relationships of the current object.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Sub relacionamentos"
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The sub relationships"
-            )
-        }
+            description = "Returns the sub relationships of the current object.",
+            returnDescription = "The sub relationships"
     )
     public Map<String, DBFormJoin> getSubRelations() {
         return subRelations;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define os sub relacionamentos do objeto atual.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the sub relationships of the current object.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "subRelations", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Sub relacionamentos.",
-                    name = "subRelacionamentos"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "the sub relationships."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Relation atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Relation object."
-            )
-        }
+            description = "Defines the sub relationships of the current object.",
+            parameters = @ParameterDoc(name = "subRelations", description = "The sub relationships."),
+            returnDescription = "Current Relation object."
     )
     public DBFormRelationship setSubRelations(Map<String, DBFormJoin> subRelations) {
         this.subRelations = subRelations;
@@ -353,70 +137,17 @@ public class DBFormRelationship {
 
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna as configurações do filtro.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the filter settings.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Configurações do filtro."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The filter settings."
-            )
-        }
+            description = "Returns the filter settings.",
+            returnDescription = "The filter settings."
     )
     public DBFormWhere getWhere() {
         return where;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define as configurações do filtro.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the filter settings.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "where", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Configurações do filtro.",
-                    name = "filtro"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The filter settings."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Relation atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Relation object."
-            )
-        }
+            description = "Defines the filter settings.",
+            parameters = @ParameterDoc(name = "where", description = "The filter settings."),
+            returnDescription = "Current Relation object."
     )
     public DBFormRelationship setWhere(DBFormWhere where) {
         this.where = where;
@@ -425,41 +156,9 @@ public class DBFormRelationship {
 
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define um segundo nivel de relação INNER JOIN no objeto atual.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines a second level of INNER JOIN relationship on the current object.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "relation", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Relação INNER JOIN de segundo nivel.",
-                    name = "relacao"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Second level INNER JOIN relationship."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Relation atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Relation object."
-            )
-        }
+            description = "Defines a second level of INNER JOIN relationship on the current object.",
+            parameters = @ParameterDoc(name = "relation", description = "Second level INNER JOIN relationship."),
+            returnDescription = "Current Relation object."
     )
     public DBFormRelationship join(DBFormRelationship relation) {
         DBFormJoin join  = new DBFormJoin();
@@ -473,42 +172,10 @@ public class DBFormRelationship {
     }
 
      @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define um segundo nivel de relação LEFT JOIN no objeto atual.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines a second level of LEFT JOIN relationship on the current object.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "relation", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Relação LEFT JOIN de segundo nivel.",
-                    name = "relacao"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Second level LEFT JOIN relationship."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Relation atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Relation object."
-            )
-        }
-    )
+             description = "Defines a second level of LEFT JOIN relationship on the current object.",
+             parameters = @ParameterDoc(name = "relation", description = "Second level LEFT JOIN relationship."),
+             returnDescription = "Current Relation object."
+     )
     public DBFormRelationship leftJoin(DBFormRelationship relation) {
         DBFormJoin join  = new DBFormJoin();
         join.setJoinType(JoinType.LEFT_JOIN);
@@ -522,42 +189,10 @@ public class DBFormRelationship {
     }
 
      @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define um segundo nivel de relação RIGHT JOIN no objeto atual.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines a second level of RIGHT JOIN relationship on the current object.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "relation", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Relação RIGHT JOIN de segundo nivel.",
-                    name = "relacao"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Second level RIGHT JOIN relationship."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Relation atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Relation object."
-            )
-        }
-    )
+             description = "Defines a second level of RIGHT JOIN relationship on the current object.",
+             parameters = @ParameterDoc(name = "relation", description = "Second level RIGHT JOIN relationship."),
+             returnDescription = "Current Relation object."
+     )
     public DBFormRelationship rightJoin(DBFormRelationship relation) {
         DBFormJoin join  = new DBFormJoin();
         join.setJoinType(JoinType.RIGHT_JOIN);

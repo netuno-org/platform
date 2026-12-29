@@ -44,20 +44,10 @@ import org.netuno.tritao.resource.util.ResourceException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "group")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Group",
-                introduction = "Gestão dos grupos da aplicação e obtenção dos dados do grupo do utilizador autenticado.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Group",
-                introduction = "Management of the application groups and obtaining the authenticated user's group data.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Group",
+        introduction = "Management of the application groups and obtaining the authenticated user's group data."
+)
 public class Group extends ResourceBase {
 
     public int id = 0;
@@ -85,35 +75,14 @@ public class Group extends ResourceBase {
         return this;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o identificador númerico do grupo de quem está autenticado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// ID do grupo do utilizador autenticado.\n"
-                            + "_log.info(`ID do Grupo: ${_group.id()}`)"
-                    )}),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Obtém o identificador numérico do grupo de quem está autenticado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Group ID of the authenticated user.\n"
+    @MethodDoc(
+            description = "Gets the numeric identifier of the authenticated user's group.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Group ID of the authenticated user.\n"
                             + "_log.info(`Group ID: ${_group.id()}`)"
-                    )})
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "ID (identificador númerico) do grupo do utilizador logado."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "ID (numeric identifier) of the logged-in user's group."
-        )
-    })
+            ),
+            returnDescription = "ID (numeric identifier) of the logged-in user's group."
+    )
     public int id() {
         Values group = Auth.getGroup(getProteu(), getHili());
         if (group != null) {
@@ -123,22 +92,14 @@ public class Group extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o identificador único universal do grupo de quem está autenticado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// UUID do grupo do utilizador autenticado.\n"
-                            + "_log.info(`UID do Grupo: ${_group.uid()}`)"
-                    )})
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "UUID (identificador único universal) do grupo do utilizador logado."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the universally unique identifier (UUID) of the authenticated user's group.",
+            howToUse = @SourceCodeDoc(
+                    code = "// UUID of the authenticated user's group.\n"
+                            + "_log.info(`Group UID: ${_group.uid()}`)"
+            ),
+            returnDescription = "UUID (universally unique identifier) of the logged-in user's group."
+    )
     public String uid() {
         Values group = Auth.getGroup(getProteu(), getHili());
         if (group != null) {
@@ -148,22 +109,14 @@ public class Group extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o nome completo do grupo do utilizador que está autenticado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Nome do grupo do utilizador autenticado.\n"
-                            + "_log.info(`Nome do Grupo: ${_group.name()}`)"
-                    )})
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Nome do grupo do utilizador logado."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the full name of the authenticated user's group.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Name of the authenticated user's group.\n"
+                            + "_log.info(`Group Name: ${_group.name()}`)"
+            ),
+            returnDescription = "Name of the logged-in user's group."
+    )
     public String name() {
         Values group = Auth.getGroup(getProteu(), getHili());
         if (group != null) {
@@ -173,22 +126,14 @@ public class Group extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o código alternativo do grupo do utilizador que está autenticado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Código auxiliar do grupo do utilizador autenticado.\n"
-                            + "_log.info(`Código do Utilizador: ${_group.code()}`)"
-                    )})
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Código auxiliar do grupo do utilizador logado."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the alternative code of the authenticated user's group.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Auxiliary code of the authenticated user's group.\n"
+                            + "_log.info(`User Code: ${_group.code()}`)"
+            ),
+            returnDescription = "Auxiliary code of the logged-in user's group."
+    )
     public String code() {
         Values group = Auth.getGroup(getProteu(), getHili());
         if (group != null) {
@@ -198,72 +143,41 @@ public class Group extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém toda a informação de dados do grupo do utilizador que está autenticado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Toda informação do grupo do utilizador autenticado.\n"
+    @MethodDoc(
+            description = "Gets all the data information of the authenticated user's group.",
+            howToUse = @SourceCodeDoc(
+                    code = "// All information of the authenticated user's group.\n"
                             + "_out.json(_group.data())"
-                    )})
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Todos os dados do grupo do utilizador logado."
-        )
-    })
+            ),
+            returnDescription = "All data of the logged-in user's group."
+    )
     public Values data() {
         return Auth.getGroup(getProteu(), getHili());
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém a lista de dados de todos os grupo.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Retorna todos os grupos existentes.\n"
+    @MethodDoc(
+            description = "Gets the list of data for all groups.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Returns all existing groups.\n"
                             + "_out.json(_group.all())"
-                    )})
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Lista de todos os dados de todos os grupos."
-        )
-    })
+            ),
+            returnDescription = "List of all data of all groups."
+    )
     public List<Values> all() {
         List<Values> groups = Config.getDBBuilder(getProteu()).selectGroup("");
         return groups;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O primeiro resultado da pesquisa de grupos que tem alguma ocorrência nos dados do termo passado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// O primeiro grupo que tem o e-mail com @exemplo.com.\n"
-                            + "const grupo = _group.search(\"@exemplo.com\")\n"
-                            + "_out.json(grupo)"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "term", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "termo",
-                    description = "Chave de pesquisa."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Dados do grupo encontrado."
-        )
-    })
+    @MethodDoc(
+            description = "The first result of the group search that has any occurrence in the data for the given term.",
+            howToUse = @SourceCodeDoc(
+                    code = "// The first group that has an email with @example.com.\n"
+                            + "const group = _group.search(\"@example.com\")\n"
+                            + "_out.json(group)"
+            ),
+            parameters = @ParameterDoc(name = "term", description = "Search key."),
+            returnDescription = "Data of the found group."
+    )
     public Values searchFirst(String term) {
         List<Values> groups = search(term);
         if (groups.size() == 1) {
@@ -272,33 +186,18 @@ public class Group extends ResourceBase {
         return null;
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Pesquisa os grupos que tem alguma ocorrência nos dados com o texto de pesquisa passado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Pesquisa grupos com o nome \"Exemplo\".\n"
-                            + "const grupos = _group.search(\"Exemplo\")\n"
-                            + "for (const grupo of grupos) {\n"
-                            + "    _log.info(`Grupo encontrado ${grupo.getString(\"name\")}`)\n"
+    @MethodDoc(
+            description = "Searches for groups that have any occurrence in the data matching the given search text.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Searches for groups with the name \"Example\".\n"
+                            + "const groups = _group.search(\"Example\")\n"
+                            + "for (const group of groups) {\n"
+                            + "    _log.info(`Group found ${group.getString(\"name\")}`)\n"
                             + "}"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "term", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "termo",
-                    description = "Chave de pesquisa."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Lista de dados dos grupos encontrados."
-        )
-    })
+            ),
+            parameters = @ParameterDoc(name = "term", description = "Search key."),
+            returnDescription = "List of data of the found groups."
+    )
     public List<Values> search(String term) {
         List<Values> groups = Config.getDBBuilder(getProteu()).selectGroupSearch(
                 term
@@ -306,31 +205,16 @@ public class Group extends ResourceBase {
         return groups;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém os dados de um grupo a partir do ID (identificador numérico).",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Grupo obtido a partir do ID.\n"
-                            + "const grupo = _group.get(1)\n"
-                            + "_out.json(grupo)"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "id", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "id",
-                    description = "Identificador numérico do grupo."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Dados do grupo encontrado."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the data of a group from its ID (numeric identifier).",
+            howToUse = @SourceCodeDoc(
+                    code = "// Group obtained from the ID.\n"
+                            + "const group = _group.get(1)\n"
+                            + "_out.json(group)"
+            ),
+            parameters = @ParameterDoc(name = "id", description = "Numeric identifier of the group."),
+            returnDescription = "Data of the found group."
+    )
     public Values get(long id) {
         List<Values> groups = Config.getDBBuilder(getProteu()).selectGroup(
                 Long.toString(id)
@@ -341,31 +225,16 @@ public class Group extends ResourceBase {
         return null;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém os dados de um grupo a partir do ID (identificador numérico) ou do UUID (identificador único universal).",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Grupo obtido a partir do UID.\n"
-                            + "const grupo = _group.get(\"0dd572b8-7841-4977-80de-abb9660a0df0\")\n"
-                            + "_out.json(grupo)"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "idOrUid", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "idOuUid",
-                    description = "Tanto pode ser um ID ou um UID do grupo."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Dados do grupo encontrado."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the data of a group from its ID (numeric identifier) or UUID (universally unique identifier).",
+            howToUse = @SourceCodeDoc(
+                    code = "// Group obtained from the UID.\n"
+                            + "const group = _group.get(\"0dd572b8-7841-4977-80de-abb9660a0df0\")\n"
+                            + "_out.json(group)"
+            ),
+            parameters = @ParameterDoc(name = "idOrUid", description = "Can be either a group ID or UID."),
+            returnDescription = "Data of the found group."
+    )
     public Values get(String idOrUid) {
         if (!idOrUid.matches("^\\d+$")) {
             return get(Integer.parseInt(idOrUid));
@@ -376,198 +245,110 @@ public class Group extends ResourceBase {
         return group;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém os dados de um grupo a partir do e-mail.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Grupo obtido a partir do e-mail.\n"
-                            + "const grupo = _group.firstByMail(\"grupo@exemplo.com\")\n"
-                            + "_out.json(grupo)"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "mail", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "mail",
-                    description = "E-mail do grupo."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Dados do grupo encontrado com o e-mail."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the data of a group from its email.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Group obtained from the email.\n"
+                            + "const group = _group.firstByMail(\"group@example.com\")\n"
+                            + "_out.json(group)"
+            ),
+            parameters = @ParameterDoc(name = "mail", description = "Email of the group."),
+            returnDescription = "Data of the group found by email."
+    )
     public Values firstByMail(String mail) throws SQLException {
         DB db = new DB(getProteu(), getHili());
         return db.queryFirst("select * from netuno_group where " + db.escape("mail") + " = '" + db.sanitize(mail) + "'");
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém os dados de um grupo a partir do nome.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Grupo que tem o nome.\n"
-                            + "const grupo = _group.firstByName(\"Exemplo\")\n"
-                            + "_out.json(grupo)"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "name", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "nome",
-                    description = "Nome do grupo."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Dados do utilizador encontrado com o nome."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the data of a group from its name.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Group that has the name.\n"
+                            + "const group = _group.firstByName(\"Example\")\n"
+                            + "_out.json(group)"
+            ),
+            parameters = @ParameterDoc(name = "name", description = "Name of the group."),
+            returnDescription = "Data of the group found by name."
+    )
     public Values firstByName(String name) throws SQLException {
         DB db = new DB(getProteu(), getHili());
         return db.queryFirst("select * from netuno_group where name = '"+ db.sanitize(name) +"'");
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém os dados de um grupo a partir do código alternativo.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Grupo que tem o código exemplo.\n"
-                            + "const grupo = _group.firstByCode(\"exemplo\")\n"
-                            + "_out.json(grupo)"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "code", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "codigo",
-                    description = "Código alternativo que o grupo pode ter associado."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Dados do grupo encontrado com o código alternativo."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the data of a group from its alternative code.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Group that has the example code.\n"
+                            + "const group = _group.firstByCode(\"example\")\n"
+                            + "_out.json(group)"
+            ),
+            parameters = @ParameterDoc(name = "code", description = "Alternative code that the group may have associated."),
+            returnDescription = "Data of the group found by the alternative code."
+    )
     public Values firstByCode(String code) throws SQLException {
         DB db = new DB(getProteu(), getHili());
         return db.queryFirst("select * from netuno_group where code = '"+ db.sanitize(code) +"'");
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém todos os grupos a partir do código alternativo.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Lista em log os grupos que tem o código exemplo.\n"
-                            + "const grupos = _group.allByCode(\"exemplo\")\n"
-                            + "for (const grupo of grupos) {\n"
-                            + "    _log.info(`Grupo ${grupo.getString(\"name\")}`)\n"
+    @MethodDoc(
+            description = "Gets all groups from the alternative code.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Logs the groups that have the example code.\n"
+                            + "const groups = _group.allByCode(\"example\")\n"
+                            + "for (const group of groups) {\n"
+                            + "    _log.info(`Group ${group.getString(\"name\")}`)\n"
                             + "}"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "code", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "codigo",
-                    description = "Código alternativo que os grupos podem ter associado."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Lista dos utilizadores encontrados para o código alternativo."
-        )
-    })
+            ),
+            parameters = @ParameterDoc(
+                    name = "code",
+                    description = "Alternative code that the groups may have associated."
+            ),
+            returnDescription = "List of groups found for the alternative code."
+    )
     public List<Values> allByCode(String code) throws SQLException {
         DB db = new DB(getProteu(), getHili());
         return db.query("select * from netuno_group where code = '"+ db.sanitize(code) +"'");
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Cria o novo grupo.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Criar um novo grupo:\n"
+    @MethodDoc(
+            description = "Creates the new group.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Create a new group:\n"
                             + "_group.create(\n"
                             + "    _val.map()\n"
-                            + "        .set(\"name\", \"Exemplo\")\n"
-                            + "        .set(\"mail\", \"grupo@exemplo.com\")\n"
-                            + "        // É opcional definir um código alternativo auxiliar:\n"
-                            + "        .set(\"code\", \"identificacao-alternativa-de-exemplo\")\n"
+                            + "        .set(\"name\", \"Example\")\n"
+                            + "        .set(\"mail\", \"group@example.com\")\n"
+                            + "        // It is optional to define an auxiliary alternative code:\n"
+                            + "        .set(\"code\", \"example-alternative-identification\")\n"
                             + ")"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "groupData", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "dadosGrupo",
-                    description = "Dados do grupo que vai ser criado."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "ID do grupo que foi criado."
-        )
-    })
+            ),
+            parameters = @ParameterDoc(name = "groupData", description = "Data of the group to be created."),
+            returnDescription = "ID of the group that was created."
+    )
     public long create(Values groupData) {
         return Config.getDBBuilder(getProteu()).insertGroup(
                 groupData
         );
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Cria o utilizador caso não exista ainda.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Criar um novo grupo caso não exista ainda:\n"
+    @MethodDoc(
+            description = "Creates the group if it does not exist yet.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Create a new group if it does not exist yet:\n"
                             + "_group.createIfNotExists(\n"
                             + "    _val.map()\n"
-                            + "        .set(\"name\", \"Exemplo\")\n"
-                            + "        .set(\"mail\", \"grupo@exemplo.com\")\n"
-                            + "        // É opcional definir um código alternativo auxiliar:\n"
-                            + "        .set(\"code\", \"identificacao-alternativa-de-exemplo\")\n"
+                            + "        .set(\"name\", \"Example\")\n"
+                            + "        .set(\"mail\", \"group@example.com\")\n"
+                            + "        // It is optional to define an auxiliary alternative code:\n"
+                            + "        .set(\"code\", \"example-alternative-identification\")\n"
                             + ")"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "groupData", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "dadosGrupo",
-                    description = "Dados do grupo que vai ser criado caso não exista ainda."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Foi criado com sucesso."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "It was successfully created."
-        )
-    })
+            ),
+            parameters = @ParameterDoc(
+                    name = "groupData",
+                    description = "Data of the group to be created if it does not exist yet."
+            ),
+            returnDescription = "It was successfully created."
+    )
     public boolean createIfNotExists(Values groupData) throws SQLException {
         if (firstByName(groupData.getString("name")) != null) {
             return false;
@@ -583,82 +364,46 @@ public class Group extends ResourceBase {
         return true;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Atualiza os dados do grupo referente ao ID passado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Atualiza o utilizador:\n"
-                            + "const grupo = _group.firstByMail(\"grupo@exemplo.com\")\n"
-                            + "grupo.set(\"name\", \"Novo Nome\")\n"
+    @MethodDoc(
+            description = "Updates the group data for the given ID.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Updates the group:\n"
+                            + "const group = _group.firstByMail(\"group@example.com\")\n"
+                            + "group.set(\"name\", \"New Name\")\n"
                             + "_group.update(\n"
-                            + "    grupo\n"
+                            + "    group\n"
                             + ")"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "userData", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "dadosUtilizador",
-                    description = "Dados do grupo para atualizar a informação armazenada em base de dados."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Foi atualizado com sucesso."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "It was successfully updated."
-        )
-    })
+            ),
+            parameters = @ParameterDoc(
+                    name = "userData",
+                    description = "Group data to update the information stored in the database."
+            ),
+            returnDescription = "It was successfully updated."
+    )
     public boolean update(Values userData) {
         return update(userData.getInt("id"), userData);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Atualiza os dados do grupo referente ao ID passado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Atualiza o grupo:\n"
-                            + "const grupo = _group.firstByMail(\"grupo@exemplo.com\")\n"
-                            + "grupo.set(\"name\", \"Novo Nome\")\n"
+    @MethodDoc(
+            description = "Updates the group data for the given ID.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Updates the group:\n"
+                            + "const group = _group.firstByMail(\"group@example.com\")\n"
+                            + "group.set(\"name\", \"New Name\")\n"
                             + "_group.update(\n"
-                            + "    grupo.getInt(\"id\"),\n"
-                            + "    grupo\n"
+                            + "    group.getInt(\"id\"),\n"
+                            + "    group\n"
                             + ")"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "id", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "id",
-                    description = "O ID (identificador númerico) do grupo."
-            )
-        }),
-        @ParameterDoc(name = "groupData", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "dadosGrupo",
-                    description = "Dados do grupo para atualizar a informação armazenada em base de dados."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Foi atualizado com sucesso."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "It was successfully updated."
-        )
-    })
+            ),
+            parameters = {
+                    @ParameterDoc(name = "id", description = "The group ID (numeric identifier)."),
+                    @ParameterDoc(
+                            name = "groupData",
+                            description = "Group data to update the information stored in the database."
+                    )
+            },
+            returnDescription = "It was successfully updated."
+    )
     public boolean update(int id, Values groupData) {
         String group_id = Integer.toString(id);
         return Config.getDBBuilder(getProteu()).updateGroup(
@@ -667,37 +412,18 @@ public class Group extends ResourceBase {
         );
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Remove o grupo refente ao ID passado.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Remove o grupo:\n"
-                            + "const grupo = _group.firstByCode(\"exemplo\")\n"
+    @MethodDoc(
+            description = "Removes the group for the given ID.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Removes the group:\n"
+                            + "const group = _group.firstByCode(\"example\")\n"
                             + "_group.remove(\n"
-                            + "    grupo.getInt(\"id\")\n"
+                            + "    group.getInt(\"id\")\n"
                             + ")"
-                    )})
-    }, parameters = {
-        @ParameterDoc(name = "id", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "id",
-                    description = "O ID (identificador númerico) do grupo."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Foi apagado com sucesso."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "It was successfully deleted."
-        )
-    })
+            ),
+            parameters = @ParameterDoc(name = "id", description = "The group ID (numeric identifier)."),
+            returnDescription = "It was successfully deleted."
+    )
     public boolean remove(int id) {
         String group_id = Integer.toString(id);
         return Config.getDBBuilder(getProteu()).deleteUser(

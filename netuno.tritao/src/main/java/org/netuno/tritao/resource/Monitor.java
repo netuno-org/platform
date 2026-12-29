@@ -45,20 +45,10 @@ import org.netuno.tritao.resource.util.ResourceException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "monitor")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Monitor",
-                introduction = "Permite obter os dados de performance.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Monitor",
-                introduction = "It allows to obtain the performance data.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Monitor",
+        introduction = "It allows to obtain the performance data."
+)
 public class Monitor extends ResourceBase {
     private static String GLOBAL_SECRET = null;
 
@@ -109,38 +99,20 @@ public class Monitor extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém os dados de performance como utilização do "
-                        + "CPU, Memória e Disco do processo do servidor do Netuno como do computador no geral.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Verifica o consumo atual, quanto tem livre e o máximo de memória:\n"
-                                    + "_log.info(\n"
-                                    + "    'Estado da Memória',\n"
-                                    + "    _monitor.performanceData()\n"
-                                    + "        .getValues('memory')\n"
-                                    + "        .getValues('process')\n"
-                                    + ")"
-                    )
-                }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Obtains performance data such as CPU, Memory and Disk utilization "
-                        + "of the Neptune server process as well as the computer in general.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Dados de performance como CPU, Memória e Disco."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Performance data such as CPU, Memory and Disk."
-        )
-    })
+    @MethodDoc(
+            description = "Obtains performance data such as CPU, Memory and Disk utilization "
+                    + "of the Netuno server process as well as the computer in general.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Checks the current usage, how much memory is free and the maximum memory:\n"
+                            + "_log.info(\n"
+                            + "    'Memory Status',\n"
+                            + "    _monitor.performanceData()\n"
+                            + "        .getValues('memory')\n"
+                            + "        .getValues('process')\n"
+                            + ")"
+            ),
+            returnDescription = "Performance data such as CPU, Memory and Disk."
+    )
     public Values performanceData() throws ResourceException {
         try {
             return org.netuno.cli.monitorization.Stats.performanceData();
@@ -149,28 +121,13 @@ public class Monitor extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Apresenta as informações estatísticas de performance, como os dados do CPU, Memória e Disco, no terminal e nos logs.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Imprime no terminal e nos logs os dados de performance:\n"
-                                    + "_monitor.stats()"
-                    )
-                }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Presents statistical information on performance, such as CPU, Memory and Disk data, in the terminal and in the logs.",
-                howToUse = {
-                    @SourceCodeDoc(
-                            type = SourceCodeTypeDoc.JavaScript,
-                            code = "// Prints the performance data in the terminal and in the logs:\n"
-                                    + "_monitor.stats()"
-                    )
-                })
-    }, parameters = { }, returns = { })
+    @MethodDoc(
+            description = "Presents statistical information on performance, such as CPU, Memory and Disk data, in the terminal and in the logs.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Prints the performance data in the terminal and in the logs:\n"
+                            + "_monitor.stats()"
+            )
+    )
     public void stats() throws ResourceException {
         try {
             org.netuno.cli.monitorization.Stats.execute();

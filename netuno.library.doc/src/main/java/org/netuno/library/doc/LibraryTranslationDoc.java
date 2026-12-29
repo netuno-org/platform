@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface LibraryTranslationDoc {
-    LanguageDoc language();
+    LanguageDoc language() default LanguageDoc.EN;
     String title();
     String introduction();
     SourceCodeDoc[] howToUse();

@@ -37,68 +37,28 @@ import org.netuno.tritao.resource.util.ResourceException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "os")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "OS",
-                introduction = "Realiza a execução de comandos no sistema operativo, manipulação de ficheiros e pastas.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "OS",
-                introduction = "Performs the execution of commands in the operating system, manipulation of files and folders.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "OS",
+        introduction = "Performs the execution of commands in the operating system, manipulation of files and folders."
+)
 public class OS extends ResourceBase {
 
     public OS(Proteu proteu, Hili hili) {
         super(proteu, hili);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova instância do OS.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new instance of the OS.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "A nova instância do recurso OS."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The new instance of the OS resource."
-        )
-    })
+    @MethodDoc(
+            description = "Starts a new instance of the OS.",
+            returnDescription = "The new instance of the OS resource."
+    )
     public OS init() {
         return new OS(getProteu(), getHili());
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o nome do sistema operacional.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the name of the operating system.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O nome do sistema operacional."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The name of the operating system."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the name of the operating system.",
+            returnDescription = "The name of the operating system."
+    )
     public String name() {
         return System.getProperty("os.name");
     }
@@ -107,106 +67,38 @@ public class OS extends ResourceBase {
         return name();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Verifica se o sistema operacional é Linux.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Checks whether the operating system is Linux.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Se é ou não o sistema operacional Linux."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Whether or not the operating system Linux."
-        )
-    })
+    @MethodDoc(
+            description = "Checks whether the operating system is Linux.",
+            returnDescription = "Whether or not the operating system is Linux."
+    )
     public boolean isLinux() {
         return SystemUtils.IS_OS_LINUX;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Verifica se o sistema operacional é Mac OS X.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Checks whether the operating system is Mac OS X.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Se é ou não o sistema operacional Mac OS X."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Whether or not the operating system Mac OS X."
-        )
-    })
+    @MethodDoc(
+            description = "Checks whether the operating system is Mac OS X.",
+            returnDescription = "Whether or not the operating system is Mac OS X."
+    )
     public boolean isMac() {
         return SystemUtils.IS_OS_MAC;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Verifica se o sistema operacional é Windows.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Checks whether the operating system is Windows.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Se é ou não o sistema operacional Windows."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Whether or not the operating system Windows."
-        )
-    })
+    @MethodDoc(
+            description = "Checks whether the operating system is Windows.",
+            returnDescription = "Whether or not the operating system is Windows."
+    )
     public boolean isWindows() {
         return SystemUtils.IS_OS_WINDOWS;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Verifica o sistema operacional baseado no nome passado que pode ser Linux, Mac ou Windows.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Checks the operating system based on the past name which can be Linux, Mac or Windows.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "osType", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "tipoSO",
-                    description = "O tipo de sistema operacional que pode ser Linux, Mac ou Windows."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
+    @MethodDoc(
+            description = "Checks the operating system based on the passed name, which can be Linux, Mac, or Windows.",
+            parameters = @ParameterDoc(
+                    name = "osType",
                     description = "The type of operating system that can be Linux, Mac, or Windows."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Se é ou não o sistema operacional que foi indicado."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Whether or not the operating system is indicated."
-        )
-    })
+            ),
+            returnDescription = "Whether or not it is the indicated operating system."
+    )
     public boolean isOS(String type) {
         type = "IS_OS_"+ type.toLowerCase().replace('-', '_');
         try {
@@ -216,51 +108,17 @@ public class OS extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Fornece o objeto de manipulação de arquivos para o caminho no sistema.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Cria a estrutura de pastas na raíz do sistema.\n"+
-                                            "_os.path(\"/tmp/netuno\").mkdirs()"
-                            )
-                    }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Provides the file manipulation object for the path in the system.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Creates the folder structure in the system root.\n"+
-                                            "_os.path(\"/tmp/netuno\").mkdirs()"
-                            )
-                    })
-    },
-            parameters = {
-                    @ParameterDoc(name = "path", translations = {
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.PT,
-                                    name = "caminho",
-                                    description = "Caminho relativo do arquivo ou pasta dentro da aplicação."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.EN,
-                                    description = "Relative path of the file or folder within the application."
-                            )
-                    })
-            },
-            returns = {
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Retorna o objeto de manipulação para o caminho."
-                    ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Returns the manipulation object to the path."
-                    )
-            }
+    @MethodDoc(
+            description = "Provides the file manipulation object for the path in the system.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Creates the folder structure in the system root.\n"+
+                            "_os.path(\"/tmp/netuno\").mkdirs()"
+            ),
+            parameters = @ParameterDoc(
+                    name = "path",
+                    description = "Relative path of the file or folder within the application."
+            ),
+            returnDescription = "Returns the manipulation object for the path."
     )
     public File getPath(String path) {
         return path(path);
@@ -270,37 +128,14 @@ public class OS extends ResourceBase {
         return new File(path);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o objeto de manipulação de pastas e ficheiros relativo ao caminho passado, neste caso o caminho deverá ser uma **ficheiro**.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the object of manipulation of files and folders relative to the passed path, in this case the path must be a **file**.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "path", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "caminho",
-                    description = "O caminho da **pasta** que deve obter o objeto de manipulação."
+    @MethodDoc(
+            description = "Gets the object of manipulation of files and folders relative to the passed path, in this case the path must be a **file**.",
+            parameters = @ParameterDoc(
+                    name = "path",
+                    description = "The path of the **folder** for which the manipulation object should be obtained."
             ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The path of **folder** that the manipulation object should obtain."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Instância do objeto de manipulação de ficheiros e pastas relativo ao caminho passado, neste caso uma **ficheiro**."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Instance of the file and folder manipulation object relative to the passed path, in this case a **file**."
-        )
-    })
+            returnDescription = "Instance of the file and folder manipulation object relative to the passed path, in this case a **file**."
+    )
     public File file(String path) throws ResourceException {
         File file = new File(path);
         if (file.exists()) {
@@ -316,61 +151,23 @@ public class OS extends ResourceBase {
         return file(path);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Verifica se o caminho é um **ficheiro**.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Checks whether the path is a **file**.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Se é ou não um **ficheiro**."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Whether or not it is a **file**."
-        )
-    })
+    @MethodDoc(
+            description = "Checks whether the path is a **file**.",
+            returnDescription = "Whether or not it is a **file**."
+    )
     public boolean isFile(String path) {
         File file = new File(path);
         return file.exists() && file.isFile();
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o objeto de manipulação de pastas e ficheiros relativo ao caminho passado, neste caso o caminho deverá ser uma **pasta**.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the object of manipulation of folders and files relative to the passed path, in this case the path must be a **folder**.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "path", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "caminho",
-                    description = "O caminho da **pasta** que deve obter o objeto de manipulação."
+    @MethodDoc(
+            description = "Gets the object of manipulation of folders and files relative to the passed path, in this case the path must be a **folder**.",
+            parameters = @ParameterDoc(
+                    name = "path",
+                    description = "The path of the **folder** for which the manipulation object should be obtained."
             ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The path of **folder** that the manipulation object should obtain."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Instância do objeto de manipulação de ficheiros e pastas relativo ao caminho passado, neste caso uma **pasta**."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Instance of the file and folder manipulation object relative to the passed path, in this case a **folder**."
-        )
-    })
+            returnDescription = "Instance of the file and folder manipulation object relative to the passed path, in this case a **folder**."
+    )
     public File folder(String path) throws ResourceException {
         File file = new File(path);
         if (file.exists()) {
@@ -386,25 +183,10 @@ public class OS extends ResourceBase {
         return folder(path);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Verifica se o caminho é uma **pasta**.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Checks whether the path is a **folder**.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Se é ou não uma **pasta**."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Whether or not it is a **folder**."
-        )
-    })
+    @MethodDoc(
+            description = "Checks whether the path is a **folder**.",
+            returnDescription = "Whether or not it is a **folder**."
+    )
     public boolean isFolder(String path) {
         File file = new File(path);
         return file.exists() && file.isDirectory();
@@ -414,20 +196,10 @@ public class OS extends ResourceBase {
         return new ProcessLauncher();
     }
 
-    @LibraryDoc(translations = {
-            @LibraryTranslationDoc(
-                    language = LanguageDoc.PT,
-                    title = "ProcessLauncher",
-                    introduction = "Gerencia a execução de processos, permite executar programas externos e comandos de terminal.",
-                    howToUse = {}
-            ),
-            @LibraryTranslationDoc(
-                    language = LanguageDoc.EN,
-                    title = "ProcessLauncher",
-                    introduction = "Managing process execution allows you to run external programs and terminal commands.",
-                    howToUse = {}
-            )
-    })
+    @LibraryDoc(
+            title = "ProcessLauncher",
+            introduction = "Managing process execution allows you to run external programs and terminal commands."
+    )
     public static class ProcessLauncher extends org.netuno.psamata.os.ProcessLauncher {
 
         private ProcessLauncher() {
@@ -542,25 +314,10 @@ public class OS extends ResourceBase {
             return this;
         }
 
-        @MethodDoc(translations = {
-                @MethodTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Obtém o caminho onde os comandos serão executados.",
-                        howToUse = { }),
-                @MethodTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Gets the path where the commands will be executed.",
-                        howToUse = { })
-        }, parameters = { }, returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "O local onde o comando será executado."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "The location where the command will be executed."
-                )
-        })
+        @MethodDoc(
+                description = "Gets the path where the commands will be executed.",
+                returnDescription = "The location where the command will be executed."
+        )
         public String directory() {
             return super.directory();
         }
@@ -568,37 +325,14 @@ public class OS extends ResourceBase {
             return super.getDirectory();
         }
 
-        @MethodDoc(translations = {
-                @MethodTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Define o caminho onde os comandos serão executados.",
-                        howToUse = { }),
-                @MethodTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Defines the path where the commands will be executed.",
-                        howToUse = { })
-        }, parameters = {
-                @ParameterDoc(name = "directory", translations = {
-                        @ParameterTranslationDoc(
-                                language = LanguageDoc.PT,
-                                name = "diretorio",
-                                description = "O local onde o comando será executado."
-                        ),
-                        @ParameterTranslationDoc(
-                                language = LanguageDoc.EN,
-                                description = "The location where the command will be executed."
-                        )
-                })
-        }, returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Instância do recurso de sistema operacional."
+        @MethodDoc(
+                description = "Defines the path where the commands will be executed.",
+                parameters = @ParameterDoc(
+                        name = "directory",
+                        description = "The location where the command will be executed."
                 ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Instance of the operating system resource."
-                )
-        })
+                returnDescription = "Instance of the operating system resource."
+        )
         public ProcessLauncher directory(String directory) {
             super.directory(directory);
             return this;
@@ -782,37 +516,14 @@ public class OS extends ResourceBase {
             return this;
         }
 
-        @MethodDoc(translations = {
-                @MethodTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Executa um comando no sistema operacional e obtém o resultado da execução, o primeiro item é o comando e os seguintes são parâmetros.",
-                        howToUse = { }),
-                @MethodTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Executes a command in the operating system and obtains the result of the execution, the first item is the command and the following are parameters.",
-                        howToUse = { })
-        }, parameters = {
-                @ParameterDoc(name = "command", translations = {
-                        @ParameterTranslationDoc(
-                                language = LanguageDoc.PT,
-                                name = "comando",
-                                description = "O comando e parâmetros opcionais que serão executados."
-                        ),
-                        @ParameterTranslationDoc(
-                                language = LanguageDoc.EN,
-                                description = "The command and optional parameters that will be executed."
-                        )
-                })
-        }, returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Resultado da execução do comando no sistema operacional, incluí o output."
+        @MethodDoc(
+                description = "Executes a command in the operating system and obtains the result of the execution, the first item is the command and the following are parameters.",
+                parameters = @ParameterDoc(
+                        name = "command",
+                        description = "The command and optional parameters that will be executed."
                 ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Result of executing the command in the operating system, including the output."
-                )
-        })
+                returnDescription = "Result of executing the command in the operating system, including the output."
+        )
         public ProcessResult execute(List<String> command) throws IOException, InterruptedException {
             Result result = super.execute(command);
             return result == null ? null : new ProcessResult(result);
@@ -861,45 +572,20 @@ public class OS extends ResourceBase {
             return result == null ? null : new ProcessResult(result);
         }
 
-        @LibraryDoc(translations = {
-                @LibraryTranslationDoc(
-                        language = LanguageDoc.PT,
-                        title = "ProcessResult",
-                        introduction = "Contém os detalhes do process ou comando executado.",
-                        howToUse = {}
-                ),
-                @LibraryTranslationDoc(
-                        language = LanguageDoc.EN,
-                        title = "ProcessResult",
-                        introduction = "Contains the details of the executed process or command.",
-                        howToUse = {}
-                )
-        })
+        @LibraryDoc(
+                title = "ProcessResult",
+                introduction = "Contains the details of the executed process or command."
+        )
         public class ProcessResult extends org.netuno.psamata.os.ProcessLauncher.Result {
 
             private ProcessResult(Result result) {
                 super(result.output(), result.outputError(), result.exitCode());
             }
 
-            @MethodDoc(translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Obtém o conteúdo resultado da execução do comando.",
-                            howToUse = {}),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Gets the content resulting from the execution of the command.",
-                            howToUse = {})
-            }, parameters = {}, returns = {
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Os dados obtidos como resultado da execução do comando."
-                    ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "The data obtained as a result of executing the command."
-                    )
-            })
+            @MethodDoc(
+                    description = "Gets the content resulting from the execution of the command.",
+                    returnDescription = "The data obtained as a result of executing the command."
+            )
             public String output() {
                 return super.output();
             }
@@ -908,25 +594,10 @@ public class OS extends ResourceBase {
                 return super.getOutput();
             }
 
-            @MethodDoc(translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Obtém o conteúdo de erros gerado pela execução do comando.",
-                            howToUse = {}),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Gets the content of errors generated by executing the command.",
-                            howToUse = {})
-            }, parameters = {}, returns = {
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Os dados obtidos como resultado de erros da execução do comando."
-                    ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "The data obtained as a result of errors in the execution of the command."
-                    )
-            })
+            @MethodDoc(
+                    description = "Gets the content of errors generated by executing the command.",
+                    returnDescription = "The data obtained as a result of errors in the execution of the command."
+            )
             public String outputError() {
                 return super.outputError();
             }
@@ -935,25 +606,10 @@ public class OS extends ResourceBase {
                 return super.getOutputError();
             }
 
-            @MethodDoc(translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Obtém o código de conclusão do comando.",
-                            howToUse = {}),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Gets the command completion code.",
-                            howToUse = {})
-            }, parameters = {}, returns = {
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "O número do código de conclusão do comando."
-                    ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "The command completion code number."
-                    )
-            })
+            @MethodDoc(
+                    description = "Gets the command completion code.",
+                    returnDescription = "The command completion code number."
+            )
             public int exitCode() {
                 return super.exitCode();
             }
@@ -962,25 +618,10 @@ public class OS extends ResourceBase {
                 return super.getExitCode();
             }
 
-            @MethodDoc(translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Obtém o conteúdo resultado da execução do comando.",
-                            howToUse = {}),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Gets the content resulting from the execution of the command.",
-                            howToUse = {})
-            }, parameters = {}, returns = {
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Os dados obtidos como resultado da execução do comando."
-                    ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "The data obtained as a result of executing the command."
-                    )
-            })
+            @MethodDoc(
+                    description = "Gets the content resulting from the execution of the command.",
+                    returnDescription = "The data obtained as a result of executing the command."
+            )
             @Override
             public String toString() {
                 return super.output();

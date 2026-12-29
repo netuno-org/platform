@@ -30,20 +30,10 @@ import org.netuno.tritao.resource.util.TableBuilderResourceBase;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "report")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Report",
-                introduction = "Responsável por realizar a gestão dos relatórios da aplicação programaticamente.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Form",
-                introduction = "Responsible for managing application reports programmatically.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Report",
+        introduction = "Responsible for managing application reports programmatically."
+)
 public class Report extends TableBuilderResourceBase {
     private static org.apache.logging.log4j.Logger logger = LogManager.getLogger(Report.class);
 

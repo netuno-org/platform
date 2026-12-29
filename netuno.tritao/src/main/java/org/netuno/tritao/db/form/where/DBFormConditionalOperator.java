@@ -13,14 +13,10 @@ import org.netuno.library.doc.ReturnTranslationDoc;
  * Conditional Operator - Auxiliary object to Where object
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
-@LibraryDoc(translations = {
-    @LibraryTranslationDoc(
-            language = LanguageDoc.PT,
-            title = "DBFormConditionalOperator",
-            introduction = "Definição da configuração do objeto Condition para construção de condições com o objeto Where",
-            howToUse = {}
-    )
-})
+@LibraryDoc(
+        title = "DBFormConditionalOperator",
+        introduction = "Definition of the Condition object configuration for building conditions with the Where object"
+)
 public class DBFormConditionalOperator {
 
     private String column;
@@ -45,70 +41,20 @@ public class DBFormConditionalOperator {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna o nome da coluna a qual será aplicado a condição.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the name of the column to which the condition will be applied.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Nome da coluna a qual será aplicado a condição."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The name of the column to which the condition will be applied."
-            )
-        }
+            description = "Returns the name of the column to which the condition will be applied.",
+            returnDescription = "The name of the column to which the condition will be applied."
     )
     public String getColumn() {
         return column;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o nome da coluna a qual será aplicado a condição.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the name of the column to which the condition will be applied.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "column", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Nome da coluna a qual será aplicado a condição.",
-                    name = "coluna"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
+            description = "Defines the name of the column to which the condition will be applied.",
+            parameters = @ParameterDoc(
+                    name = "column",
                     description = "The name of the column to which the condition will be applied."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Condition atual."
             ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Condition object."
-            )
-        }
+            returnDescription = "Current Condition object."
     )
     public DBFormConditionalOperator setColumn(String column) {
         this.column = column;
@@ -116,70 +62,17 @@ public class DBFormConditionalOperator {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna o operador da condição.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the condition condition operator.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna o operador da condição."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The condition condition operator."
-            )
-        }
+            description = "Returns the condition operator.",
+            returnDescription = "The condition operator."
     )
     public DBFormConditionalOperatorType getOperator() {
         return operator;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o operador da condição.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the condition condition operator.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "column", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O operador da condição.",
-                    name = "coluna"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The condition condition operator."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Condition atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Condition object."
-            )
-        }
+            description = "Defines the condition operator.",
+            parameters = @ParameterDoc(name = "column", description = "The condition operator."),
+            returnDescription = "Current Condition object."
     )
     public DBFormConditionalOperator setOperator(DBFormConditionalOperatorType operator) {
         this.operator = operator;
@@ -187,70 +80,17 @@ public class DBFormConditionalOperator {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna as configurações da relação.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the relationship settings.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Configurações da relação."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The relationship settings."
-            )
-        }
+            description = "Returns the relationship settings.",
+            returnDescription = "The relationship settings."
     )
     public DBFormRelationalOperator getRelationOperator() {
         return relationOperator;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define as configurações da relação.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the relationship settings.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "relationOperator", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Configurações da relação.",
-                    name = "operadorRelacional"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The relationship settings."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Condition atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Condition object."
-            )
-        }
+            description = "Defines the relationship settings.",
+            parameters = @ParameterDoc(name = "relationOperator", description = "The relationship settings."),
+            returnDescription = "Current Condition object."
     )
     public DBFormConditionalOperator setRelationOperator(DBFormRelationalOperator relationOperator) {
         this.relationOperator = relationOperator;
@@ -258,70 +98,20 @@ public class DBFormConditionalOperator {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna um proximo nivel de condições dentro da condição atual.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the next level of conditions within the current condition.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Proximo nivel de condições dentro da condição atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The next level of conditions within the current condition."
-            )
-        }
+            description = "Returns the next level of conditions within the current condition.",
+            returnDescription = "The next level of conditions within the current condition."
     )
     public DBFormWhere getSubCondition() {
         return subCondition;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define um proximo nivel de condições dentro da condição atual.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the next level of conditions within the current condition.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "subcondition", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Proximo nivel de condições dentro da condição atual.",
-                    name = "subcondicao"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
+            description = "Defines the next level of conditions within the current condition.",
+            parameters = @ParameterDoc(
+                    name = "subcondition",
                     description = "The next level of conditions within the current condition."
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto Condition atual."
             ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current Condition object."
-            )
-        }
+            returnDescription = "Current Condition object."
     )
     public DBFormConditionalOperator setSubCondition(DBFormWhere subCondition) {
         this.subCondition = subCondition;
@@ -329,29 +119,8 @@ public class DBFormConditionalOperator {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna se o objeto atual possui subcondições ou não.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns whether the current object has subconditions or not.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Se possui ou não."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Whether you have it or not."
-            )
-        }
+            description = "Returns whether the current object has subconditions or not.",
+            returnDescription = "Whether it has subconditions or not."
     )
     public boolean hasSubCondition() {
         return this.subCondition != null;

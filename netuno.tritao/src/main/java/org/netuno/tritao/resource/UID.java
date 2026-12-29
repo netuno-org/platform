@@ -30,20 +30,10 @@ import java.util.UUID;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "uid")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "UID",
-                introduction = "Gera identificadores únicos universais (uuid/guid).",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "UID",
-                introduction = "Generates universally unique identifiers (uuid/guid).",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "UID",
+        introduction = "Generates universally unique identifiers (uuid/guid)."
+)
 public class UID extends ResourceBase {
 
     public UID(Proteu proteu, Hili hili) {

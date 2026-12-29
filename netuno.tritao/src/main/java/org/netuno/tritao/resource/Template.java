@@ -33,22 +33,11 @@ import java.util.Map;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "template")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Template",
-                introduction = "Recurso de gestão de templates.\n\n" +
-                        "Este recurso permite a manipulação de templates com base no motor de templates do [Apache Velocity](https://velocity.apache.org/engine/2.4.1/user-guide.html).",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Template",
-                introduction = "Template management resource.\n\n" +
-                        "This resource allows manipulation of templates based on the [Apache Velocity](https://velocity.apache.org/engine/2.4.1/user-guide.html) templating engine.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Template",
+        introduction = "Template management resource.\n\n" +
+                "This resource allows manipulation of templates based on the [Apache Velocity](https://velocity.apache.org/engine/2.4.1/user-guide.html) templating engine."
+)
 public class Template extends ResourceBase {
     
     private boolean core = false;

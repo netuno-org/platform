@@ -37,30 +37,15 @@ import org.netuno.tritao.hili.Hili;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "log")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Log",
-                introduction = "Recurso de obtenção de logs da aplicação.\n\n" +
-                        "Este recurso utiliza o Log4J para a apresentação de log do tipo WARN, ERROR e FATAL.\n\n" +
-                        "Para analisar mensagens de log do tipo TRACE, DEBUG ou INFO, precisa alterar o level " +
-                        "dos logs nas configurações para o nível desejado, por exemplo para passar a apresentar " +
-                        "as mensagens de INFO basta alterar na configuração `logs/log.xml` onde está `level=\"warn\"` " +
-                        "basta alterar o valor `warn` para `info`, `debug` ou `trace`.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Log",
-                introduction = "Resource for obtaining application logs.\n\n" +
-                        "This resource uses Log4J to present the log type WARN, ERROR and FATAL.\n\n" +
-                        "To analyze log messages of type TRACE, DEBUG or INFO, you need to change " +
-                        "the level of the logs in the settings to the desired level, for example, to start " +
-                        "displaying the INFO messages, change the configuration in `logs/log.xml` where `level=\"warn\"` " +
-                        "just change the `warn` value to `info`, `debug` or `trace`.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Log",
+        introduction = "Resource for obtaining application logs.\n\n" +
+                "This resource uses Log4J to present the log type WARN, ERROR and FATAL.\n\n" +
+                "To analyze log messages of type TRACE, DEBUG or INFO, you need to change " +
+                "the level of the logs in the settings to the desired level, for example, to start " +
+                "displaying the INFO messages, change the configuration in `logs/log.xml` where `level=\"warn\"` " +
+                "just change the `warn` value to `info`, `debug` or `trace`."
+)
 public class Logger extends ResourceBase {
     private static org.apache.logging.log4j.Logger logger = LogManager.getLogger(Logger.class);
     private String path = "";
@@ -112,65 +97,24 @@ public class Logger extends ResourceBase {
                 "\n";
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **FATAL** no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **FATAL** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            })
-    }, returns = { })
+    @MethodDoc(
+            description = "Print a message of type **FATAL** in the log file and in the terminal of Netuno.",
+            parameters = @ParameterDoc(name = "message", description = "Message that will be presented in log.")
+    )
     public void fatal(String message) {
         logger.fatal(message("FATAL", message));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc( //descricao
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **FATAL** no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **FATAL** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = { //atrubutos
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem", //nome quadrados
-                            description = "Mensagem que será apresentada em log." //descricao quadrados
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            }),
-            @ParameterDoc(name = "throwable", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "auxiliar",
-                            description = "Objeto alternativo para incluir na mensagem de log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
+    @MethodDoc(
+            description = "Print a message of type **FATAL** in the log file and in the terminal of Netuno.",
+            parameters = {
+                    @ParameterDoc(name = "message", description = "Message that will be presented in log."),
+                    @ParameterDoc(
+                            name = "throwable",
                             description = "Alternative object to include in the log message."
                     )
-            })
-    }, returns = { })
+            }
+    )
     public void fatal(String message, Object throwable) {
         if (throwable instanceof Throwable) {
             logger.fatal(message("FATAL", message), throwable);
@@ -179,65 +123,24 @@ public class Logger extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **ERRO** (_ERROR_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **ERROR** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            })
-    }, returns = { })
+    @MethodDoc(
+            description = "Print a message of type **ERROR** in the log file and in the terminal of Netuno.",
+            parameters = @ParameterDoc(name = "message", description = "Message that will be presented in log.")
+    )
     public void error(String message) {
         logger.error(message("ERROR", message));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **ERRO** (_ERROR_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **ERROR** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            }),
-            @ParameterDoc(name = "throwable", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "auxiliar",
-                            description = "Objeto alternativo para incluir na mensagem de log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
+    @MethodDoc(
+            description = "Print a message of type **ERROR** in the log file and in the terminal of Netuno.",
+            parameters = {
+                    @ParameterDoc(name = "message", description = "Message that will be presented in log."),
+                    @ParameterDoc(
+                            name = "throwable",
                             description = "Alternative object to include in the log message."
                     )
-            })
-    }, returns = { })
+            }
+    )
     public void error(String message, Object throwable) {
         if (throwable instanceof Throwable) {
             logger.error(message("ERROR", message), throwable);
@@ -246,65 +149,24 @@ public class Logger extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **AVISO** (_WARNING_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **WARNING** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            })
-    }, returns = { })
+    @MethodDoc(
+            description = "Print a message of type **WARNING** in the log file and in the terminal of Netuno.",
+            parameters = @ParameterDoc(name = "message", description = "Message that will be presented in log.")
+    )
     public void warn(String message) {
         logger.warn(message("WARN", message));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **AVISO** (_WARNING_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **WARNING** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            }),
-            @ParameterDoc(name = "throwable", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "auxiliar",
-                            description = "Objeto alternativo para incluir na mensagem de log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
+    @MethodDoc(
+            description = "Print a message of type **WARNING** in the log file and in the terminal of Netuno.",
+            parameters = {
+                    @ParameterDoc(name = "message", description = "Message that will be presented in log."),
+                    @ParameterDoc(
+                            name = "throwable",
                             description = "Alternative object to include in the log message."
                     )
-            })
-    }, returns = { })
+            }
+    )
     public void warn(String message, Object throwable) {
         if (throwable instanceof Throwable) {
             logger.warn(message("WARN", message), throwable);
@@ -313,65 +175,24 @@ public class Logger extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **INFORMAÇÃO** (_INFORMATION_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **INFORMATION** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            })
-    }, returns = { })
+    @MethodDoc(
+            description = "Print a message of type **INFORMATION** in the log file and in the terminal of Netuno.",
+            parameters = @ParameterDoc(name = "message", description = "Message that will be presented in log.")
+    )
     public void info(String message) {
         logger.info(message("INFO", message));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **INFORMAÇÃO** (_INFORMATION_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **INFORMATION** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            }),
-            @ParameterDoc(name = "throwable", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "auxiliar",
-                            description = "Objeto alternativo para incluir na mensagem de log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
+    @MethodDoc(
+            description = "Print a message of type **INFORMATION** in the log file and in the terminal of Netuno.",
+            parameters = {
+                    @ParameterDoc(name = "message", description = "Message that will be presented in log."),
+                    @ParameterDoc(
+                            name = "throwable",
                             description = "Alternative object to include in the log message."
                     )
-            })
-    }, returns = { })
+            }
+    )
     public void info(String message, Object throwable) {
         if (throwable instanceof Throwable) {
             logger.info(message("INFO", message), throwable);
@@ -380,65 +201,24 @@ public class Logger extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **VESTÍGIO** (_TRACE_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **TRACE** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            })
-    }, returns = { })
+    @MethodDoc(
+            description = "Print a message of type **TRACE** in the log file and in the terminal of Netuno.",
+            parameters = @ParameterDoc(name = "message", description = "Message that will be presented in log.")
+    )
     public void trace(String message) {
         logger.trace(message("TRACE", message));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **VESTÍGIO** (_TRACE_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **TRACE** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            }),
-            @ParameterDoc(name = "throwable", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "auxiliar",
-                            description = "Objeto alternativo para incluir na mensagem de log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
+    @MethodDoc(
+            description = "Print a message of type **TRACE** in the log file and in the terminal of Netuno.",
+            parameters = {
+                    @ParameterDoc(name = "message", description = "Message that will be presented in log."),
+                    @ParameterDoc(
+                            name = "throwable",
                             description = "Alternative object to include in the log message."
                     )
-            })
-    }, returns = { })
+            }
+    )
     public void trace(String message, Object throwable) {
         if (throwable instanceof Throwable) {
             logger.trace(message("TRACE", message), throwable);
@@ -447,65 +227,24 @@ public class Logger extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **DEPURAÇÃO** (_DEBUG_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **DEBUG** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            })
-    }, returns = { })
+    @MethodDoc(
+            description = "Print a message of type **DEBUG** in the log file and in the terminal of Netuno.",
+            parameters = @ParameterDoc(name = "message", description = "Message that will be presented in log.")
+    )
     public void debug(String message) {
         logger.debug(message("DEBUG", message));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem do tipo **DEPURAÇÃO** (_DEBUG_) no ficheiro de log e no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Print a message of type **DEBUG** in the log file and in the terminal of Netuno.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "message", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "mensagem",
-                            description = "Mensagem que será apresentada em log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Message that will be presented in log."
-                    )
-            }),
-            @ParameterDoc(name = "throwable", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "auxiliar",
-                            description = "Objeto alternativo para incluir na mensagem de log."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
+    @MethodDoc(
+            description = "Print a message of type **DEBUG** in the log file and in the terminal of Netuno.",
+            parameters = {
+                    @ParameterDoc(name = "message", description = "Message that will be presented in log."),
+                    @ParameterDoc(
+                            name = "throwable",
                             description = "Alternative object to include in the log message."
                     )
-            })
-    }, returns = { })
+            }
+    )
     public void debug(String message, Object throwable) {
         if (throwable instanceof Throwable) {
             logger.debug(message("DEBUG", message), throwable);
@@ -514,29 +253,10 @@ public class Logger extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma mensagem direta sem nenhuma contextualização no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Prints a direct message without any context in the Netuno terminal.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "content", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "conteudo",
-                            description = "Conteúdo que será apresentado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            name = "content",
-                            description = "Content that will be displayed."
-                    )
-            })
-    }, returns = { })
+    @MethodDoc(
+            description = "Prints a direct message without any context in the Netuno terminal.",
+            parameters = @ParameterDoc(name = "content", description = "Content that will be displayed.")
+    )
     public void print(int i) {
         System.out.print(i);
     }
@@ -564,29 +284,10 @@ public class Logger extends ResourceBase {
     public void print(Object o) {
         System.out.print(o);
     }
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Imprime uma linha com a mensagem direta sem nenhuma contextualização no terminal do Netuno.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Prints a line with the direct message without any context in the Netuno terminal.",
-                    howToUse = { })
-    }, parameters = {
-            @ParameterDoc(name = "content", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "conteudo",
-                            description = "Conteúdo que será apresentado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            name = "content",
-                            description = "Content that will be displayed."
-                    )
-            })
-    }, returns = { })
+    @MethodDoc(
+            description = "Prints a line with the direct message without any context in the Netuno terminal.",
+            parameters = @ParameterDoc(name = "content", description = "Content that will be displayed.")
+    )
     public void println(int i) {
         System.out.println(i);
     }

@@ -35,20 +35,10 @@ import java.nio.charset.Charset;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "in")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "In",
-                introduction = "Recurso de entrada de dados dos pedidos HTTP.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "In",
-                introduction = "HTTP request data input resource.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "In",
+        introduction = "HTTP request data input resource."
+)
 public class In extends ResourceBase {
     public In(Proteu proteu, Hili hili) {
         super(proteu, hili);

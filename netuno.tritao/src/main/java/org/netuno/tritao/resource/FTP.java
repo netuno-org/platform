@@ -29,20 +29,10 @@ import org.netuno.library.doc.LanguageDoc;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "ftp")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "FTP",
-                introduction = "Recurso cliente de FTP.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "FTP",
-                introduction = "FTP client feature.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "FTP",
+        introduction = "FTP client resource."
+)
 public class FTP extends ResourceBase implements AutoCloseable {
     public FTPConfig config = null;
     public boolean enabled = false;
@@ -65,25 +55,10 @@ public class FTP extends ResourceBase implements AutoCloseable {
         getProteu().getConfig().set("_ftp", getProteu().getConfig().getValues("_app:config").getValues("ftp"));
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova instância do FTP utilizando a configuração do FTP da chave `default`.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new instance of FTP using the FTP configuration of the `default` key.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "A nova instância do recurso FTP com base na configuração do FTP `default`."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The new instance of the FTP resource based on the `default` FTP configuration."
-        )
-    })
+    @MethodDoc(
+            description = "Starts a new instance of FTP using the FTP configuration of the `default` key.",
+            returnDescription = "The new instance of the FTP resource based on the `default` FTP configuration."
+    )
     public FTP init() throws ResourceException {
         if (getProteu().getConfig().hasKey("_ftp")) {
             if (getProteu().getConfig().getValues("_ftp").hasKey("default")) {
@@ -97,38 +72,11 @@ public class FTP extends ResourceBase implements AutoCloseable {
         throw new ResourceException("App config without default FTP.");
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova instância do FTP a partir de uma configuração específica.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new instance of FTP from a specific configuration.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "configKey", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "configKey",
-                    description = "Chave da configuração FTP que será utilizada."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    name = "configKey",
-                    description = "Key of the FTP configuration that will be used."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "A nova instância do recurso FTP com base na configuração do FTP especificada."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The new instance of the FTP resource based on the specified FTP configuration."
-        )
-    })
+    @MethodDoc(
+            description = "Starts a new instance of FTP from a specific configuration.",
+            parameters = @ParameterDoc(name = "configKey", description = "Key of the FTP configuration that will be used."),
+            returnDescription = "The new instance of the FTP resource based on the specified FTP configuration."
+    )
     public FTP init(String configKey) throws ResourceException {
         try {
             if (getProteu().getConfig().hasKey("_ftp")) {
@@ -150,36 +98,11 @@ public class FTP extends ResourceBase implements AutoCloseable {
         }
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova instância do FTP a partir de uma configuração que é definida em um objeto de configuração própria.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new instance of FTP from a configuration that is defined in its own configuration object.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "config", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Configuração que será utilizada."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Configuration that will be used."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "A nova instância do recurso FTP com base na configuração definida."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The new instance of the FTP resource based on the defined configuration."
-        )
-    })
+    @MethodDoc(
+            description = "Starts a new instance of FTP from a configuration that is defined in its own configuration object.",
+            parameters = @ParameterDoc(name = "config", description = "Configuration that will be used."),
+            returnDescription = "The new instance of the FTP resource based on the defined configuration."
+    )
     public FTP init(FTPConfig config) {
         return new FTP(
                 getProteu(),
@@ -188,36 +111,11 @@ public class FTP extends ResourceBase implements AutoCloseable {
         );
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova configuração própria.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new configuration of its own.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "config", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Estrutura de dados da definição da configuração."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Configuration definition data structure."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto de configuração carregada a partir dos dados recebidos."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Configuration object loaded from received data."
-        )
-    })
+    @MethodDoc(
+            description = "Starts a new configuration of its own.",
+            parameters = @ParameterDoc(name = "config", description = "Data structure defining the configuration."),
+            returnDescription = "Configuration object loaded from received data."
+    )
     public FTPConfig config(Values values) {
         FTPConfig config = new FTPConfig();
         config.setEnabled(values.getBoolean("enabled", config.isEnabled()));
@@ -234,25 +132,10 @@ public class FTP extends ResourceBase implements AutoCloseable {
         return config;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém a configuração que está a ser utilizada.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the configuration that is being used.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto da configuração ativa."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Object of the active configuration."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the configuration that is being used.",
+            returnDescription = "Object of the active configuration."
+    )
     public FTPConfig getConfig() {
         return config;
     }
@@ -260,32 +143,11 @@ public class FTP extends ResourceBase implements AutoCloseable {
         return getConfig();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define outra configuração que deve ser utilizada.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "config", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Definição da nova configuração."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Definition of the new configuration."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto FTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current FTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Sets another configuration that should be used.",
+            parameters = @ParameterDoc(name = "config", description = "Definition of the new configuration."),
+            returnDescription = "Current FTP object."
+    )
     public FTP setConfig(FTPConfig config) {
         this.config = config;
         return this;
@@ -294,25 +156,10 @@ public class FTP extends ResourceBase implements AutoCloseable {
         return setConfig(config);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Verifica se está habilitado.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Checks if it is enabled.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Resultado se está ou não ativado."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Result whether or not it is activated."
-        )
-    })
+    @MethodDoc(
+            description = "Checks if it is enabled.",
+            returnDescription = "Result whether or not it is activated."
+    )
     public boolean isEnabled() {
         return enabled;
     }
@@ -320,37 +167,11 @@ public class FTP extends ResourceBase implements AutoCloseable {
         return isEnabled();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define se está habilitado.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Sets whether it is enabled.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "enabled", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "ativo",
-                    description = "Se fica ativo ou inactivo."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Whether it is active or inactive."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto FTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current FTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Sets whether it is enabled.",
+            parameters = @ParameterDoc(name = "enabled", description = "Whether it is active or inactive."),
+            returnDescription = "Current FTP object."
+    )
     public FTP setEnabled(boolean enabled) {
         this.enabled = enabled;
         return this;
@@ -359,50 +180,18 @@ public class FTP extends ResourceBase implements AutoCloseable {
         return setEnabled(enabled);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o cliente FTP base.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the base FTP client.",
-                howToUse = { })
-    }, parameters = {
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Cliente FTP original de base."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Original base FTP client"
-        )
-    })
+    @MethodDoc(
+            description = "Gets the base FTP client.",
+            returnDescription = "Original base FTP client."
+    )
     public FTPClient getClient() {
         return client;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia a conexão com o servidor através do FTP.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts connecting to the server via FTP.",
-                howToUse = { })
-    }, parameters = {
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O recurso FTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The current FTP resource."
-        )
-    })
+    @MethodDoc(
+            description = "Starts connecting to the server via FTP.",
+            returnDescription = "The current FTP resource."
+    )
     public FTP connect() {
         try {
             client.connect();
@@ -413,35 +202,12 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define o caminho remoto que deve ser utilizado para realizar as operações.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Defines the remote path that should be used to perform operations.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho no servidor para realizar o trabalho."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Path on the server to perform the work."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
+            description = "Defines the remote path that should be used to perform operations.",
+            parameters = @ParameterDoc(
+                    name = "remotePath",
+                    description = "Path on the server where the work will be performed."
             ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            returnDescription = "The current FTP resource."
     )
     public FTP changeWorkingDirectory(String path) {
         try {
@@ -457,25 +223,8 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Muda para a pasta anterior onde deve ser utilizada para realizar as operações.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Switches to the previous folder where it should be used to perform operations.",
-                    howToUse = {})},
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            description = "Switches to the previous folder where it should be used to perform operations.",
+            returnDescription = "The current FTP resource."
     )
     public FTP changeToParentDirectory() {
         try {
@@ -491,25 +240,8 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém o caminho remoto atual de trabalho onde as operações estão sendo realizadas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Gets the current remote working path where operations are being performed.",
-                    howToUse = {})},
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O caminho remoto completo que está sendo utilizado."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The full remote path being used."
-            )}
+            description = "Gets the current remote working path where operations are being performed.",
+            returnDescription = "The full remote path being used."
     )
     public String getWorkingDirectory() {
         try {
@@ -524,35 +256,9 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Lista os itens da pasta no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "List of items in a server folder.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho da pasta no servidor."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Folder path in the server."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "A lista de itens que está caminho do servidor."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The list of itens into the server path."
-            )}
+            description = "Lists the items in the folder on the server.",
+            parameters = @ParameterDoc(name = "remotePath", description = "Folder path on the server."),
+            returnDescription = "The list of items in the server path."
     )
     public List<FTPFile> list(String path) {
         try {
@@ -567,35 +273,12 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma pastas no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a folder in the server.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho no servidor onde a pasta será criada."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Server path where the folder should be created."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
+            description = "Creates a folder in the server.",
+            parameters = @ParameterDoc(
+                    name = "remotePath",
+                    description = "Server path where the folder should be created."
             ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            returnDescription = "The current FTP resource."
     )
     public FTP createDirectory(String path) {
         try {
@@ -611,44 +294,12 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Envia um array de bytes para serem salvos em um arquivo no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sends a byte array to be saved in a server file.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho do arquivo no servidor."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "File path in the server."
-                    )}),
-            @ParameterDoc(name = "bytes", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Array de bytes."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Array of bytes."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            description = "Sends a byte array to be saved in a server file.",
+            parameters = {
+                    @ParameterDoc(name = "remotePath", description = "File path on the server."),
+                    @ParameterDoc(name = "bytes", description = "Array of bytes.")
+            },
+            returnDescription = "The current FTP resource."
     )
     public FTP uploadBytes(String path, byte[] bytes) {
         try {
@@ -677,57 +328,13 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Envia um conteúdo de texto para ser salvado em um arquivo no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sends a text content to be saved in a server file.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho do arquivo no servidor."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "File path in the server."
-                    )
-                }),
-            @ParameterDoc(name = "text", translations = {
-                    @ParameterTranslationDoc(
-                            name = "texto",
-                            language = LanguageDoc.PT,
-                            description = "Conteúdo de texto."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Text content."
-                    )
-                }),
-            @ParameterDoc(name = "charset", translations = {
-                    @ParameterTranslationDoc(
-                            name = "encodificacao",
-                            language = LanguageDoc.PT,
-                            description = "Código de encodificação dos caractéres."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Encoding code of the characters."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            description = "Sends text content to be saved to a file on the server.",
+            parameters = {
+                    @ParameterDoc(name = "remotePath", description = "File path on the server."),
+                    @ParameterDoc(name = "text", description = "Text content."),
+                    @ParameterDoc(name = "charset", description = "Character encoding code.")
+            },
+            returnDescription = "The current FTP resource."
     )
     public FTP uploadText(String path, String content, String charset) {
         try {
@@ -743,45 +350,12 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Envia os dados de um arquivo para ser salvo no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sends the file data to be saved in a server file.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho do arquivo no servidor."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "File path in the server."
-                    )}),
-            @ParameterDoc(name = "source", translations = {
-                    @ParameterTranslationDoc(
-                            name = "origem",
-                            language = LanguageDoc.PT,
-                            description = "Arquivo local de origem."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Local file as the source."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            description = "Sends the data of a file to be saved on the server.",
+            parameters = {
+                    @ParameterDoc(name = "remotePath", description = "File path on the server."),
+                    @ParameterDoc(name = "source", description = "Local source file.")
+            },
+            returnDescription = "The current FTP resource."
     )
     public FTP upload(String path, java.io.InputStream in) {
         try {
@@ -814,35 +388,9 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém um array de bytes do conteúdo de um arquivo no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Obtain a byte array as content from a file server.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho do arquivo no servidor."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "File path in the server."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Array de bytes com o conteúdo do arquivo remoto no servidor."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Byte array with the remote file content in the server."
-            )}
+            description = "Gets a byte array from the content of a file on the server.",
+            parameters = @ParameterDoc(name = "remotePath", description = "File path on the server."),
+            returnDescription = "Byte array with the content of the remote file on the server."
     )
     public byte[] downloadBytes(String path) {
         try {
@@ -857,46 +405,12 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém um conteúdo de texto de um arquivo no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Obtain a text content of a server file.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho do arquivo no servidor."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "File path in the server."
-                    )
-                }),
-            @ParameterDoc(name = "charset", translations = {
-                    @ParameterTranslationDoc(
-                            name = "encodificacao",
-                            language = LanguageDoc.PT,
-                            description = "Código de encodificação dos caractéres."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Encoding code of the characters."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Conteúdo de texto do arquivo remoto no servidor."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Text content of the remote file in the server."
-            )}
+            description = "Gets the text content of a file on the server.",
+            parameters = {
+                    @ParameterDoc(name = "remotePath", description = "File path on the server."),
+                    @ParameterDoc(name = "charset", description = "Character encoding code.")
+            },
+            returnDescription = "Text content of the remote file on the server."
     )
     public String downloadText(String path, String charset) {
         try {
@@ -923,45 +437,15 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Copia um arquivo no servidor para um arquivo local.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Copies a server file to a local file.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho do arquivo no servidor."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "File path in the server."
-                    )}),
-            @ParameterDoc(name = "destination", translations = {
-                    @ParameterTranslationDoc(
-                            name = "destino",
-                            language = LanguageDoc.PT,
-                            description = "Arquivo local de destino para armazenar o conteúdo remoto."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Local file of destination to store the remote content."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            description = "Copies a server file to a local file.",
+            parameters = {
+                    @ParameterDoc(name = "remotePath", description = "File path on the server."),
+                    @ParameterDoc(
+                            name = "destination",
+                            description = "Local destination file to store the remote content."
+                    )
+            },
+            returnDescription = "The current FTP resource."
     )
     public FTP download(String path, java.io.OutputStream out) {
         try {
@@ -994,45 +478,15 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Renomeia um arquivo ou pasta no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Renames a file or folder on the server.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "oldPath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoAntigo",
-                            language = LanguageDoc.PT,
-                            description = "Caminho no servidor que deve ser renomeado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
+            description = "Renames a file or folder on the server.",
+            parameters = {
+                    @ParameterDoc(
+                            name = "oldPath",
                             description = "Path on the server that should be renamed."
-                    )}),
-            @ParameterDoc(name = "newPath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoNovo",
-                            language = LanguageDoc.PT,
-                            description = "O caminho de destino no servidor."
                     ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "The destination path on the server."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+                    @ParameterDoc(name = "newPath", description = "The destination path on the server.")
+            },
+            returnDescription = "The current FTP resource."
     )
     public FTP rename(String oldPath, String newPath) {
         try {
@@ -1048,35 +502,9 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Remove um arquivo no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Deletes a file in the server.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho no servidor o arquivo será removido."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Server path where the file should be removed."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            description = "Deletes a file in the server.",
+            parameters = @ParameterDoc(name = "remotePath", description = "Server path where the file should be removed."),
+            returnDescription = "The current FTP resource."
     )
     public FTP deleteFile(String path) {
         try {
@@ -1092,35 +520,12 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Remove uma pasta no servidor.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Deletes a folder in the server.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "remotePath", translations = {
-                    @ParameterTranslationDoc(
-                            name = "caminhoRemoto",
-                            language = LanguageDoc.PT,
-                            description = "Caminho no servidor a pasta será removida."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Server path where the folder should be removed."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
+            description = "Deletes a folder in the server.",
+            parameters = @ParameterDoc(
+                    name = "remotePath",
+                    description = "Server path where the folder should be removed."
             ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            returnDescription = "The current FTP resource."
     )
     public FTP deleteDirectory(String path) {
         try {
@@ -1136,35 +541,9 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Envia um comando específico do site.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Send a site specific command.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "command", translations = {
-                    @ParameterTranslationDoc(
-                            name = "comando",
-                            language = LanguageDoc.PT,
-                            description = "Comando que deve ser enviado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Command that must be sent."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O recurso FTP atual."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current FTP resource."
-            )}
+            description = "Sends a site-specific command.",
+            parameters = @ParameterDoc(name = "command", description = "Command that must be sent."),
+            returnDescription = "The current FTP resource."
     )
     public FTP sendSiteCommand(String command) {
         try {
@@ -1180,44 +559,12 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Envia um comando específico com argumentos adicionais necessários para o comando FTP.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sends a specific command with additional arguments required for the FTP command.",
-                    howToUse = {})},
-        parameters = {
-            @ParameterDoc(name = "command", translations = {
-                    @ParameterTranslationDoc(
-                            name = "comando",
-                            language = LanguageDoc.PT,
-                            description = "Comando que deve ser enviado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Command that must be sent."
-                    )}),
-            @ParameterDoc(name = "args", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Argumentos adicionais."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Additional arguments."
-                    )})},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Resultado do comando."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Command result."
-            )}
+            description = "Sends a specific command with additional arguments required for the FTP command.",
+            parameters = {
+                    @ParameterDoc(name = "command", description = "Command that must be sent."),
+                    @ParameterDoc(name = "args", description = "Additional arguments.")
+            },
+            returnDescription = "Command result."
     )
     public int sendCommand(String command, String args) {
         try {
@@ -1232,35 +579,9 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
 
     @MethodDoc(
-            translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Envia um comando específico.",
-                            howToUse = {}),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Sends a specific command.",
-                            howToUse = {})},
-            parameters = {
-                    @ParameterDoc(name = "command", translations = {
-                            @ParameterTranslationDoc(
-                                    name = "comando",
-                                    language = LanguageDoc.PT,
-                                    description = "Comando que deve ser enviado."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.EN,
-                                    description = "Command that must be sent."
-                            )})},
-            returns = {
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Resultado do comando."
-                    ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Command result."
-                    )}
+            description = "Sends a specific command.",
+            parameters = @ParameterDoc(name = "command", description = "Command that must be sent."),
+            returnDescription = "Command result."
     )
     public int sendCommand(String command) {
         try {
@@ -1274,27 +595,10 @@ public class FTP extends ResourceBase implements AutoCloseable {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Interrompe a operação de transferência de dados em andamento.",
-                howToUse = {}),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = " Abort the current data transfer operation",
-                howToUse = {}
-            )
-    }, parameters = {
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O recurso FTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The current FTP resource."
-        )
-    })
+    @MethodDoc(
+            description = "Aborts the current data transfer operation.",
+            returnDescription = "The current FTP resource."
+    )
     public FTP abort() {
         try {
             client.abort();
@@ -1304,26 +608,10 @@ public class FTP extends ResourceBase implements AutoCloseable {
         }
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Realiza a desconexão FTP com o servidor.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Performs FTP disconnection from the server.",
-                howToUse = { })
-    }, parameters = {
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O recurso FTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The current FTP resource."
-        )
-    })
+    @MethodDoc(
+            description = "Performs FTP disconnection from the server.",
+            returnDescription = "The current FTP resource."
+    )
     public FTP disconnect() {
         try {
             client.disconnect();
@@ -1335,17 +623,7 @@ public class FTP extends ResourceBase implements AutoCloseable {
     }
     
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Fecha a conexão FTP com o servidor.",
-                    howToUse = { }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Closes the FTP connection to the server.",
-                    howToUse = { })
-        }, parameters = {
-        }, returns = {}
+            description = "Closes the FTP connection to the server."
     )
     @Override
     public void close() throws Exception {

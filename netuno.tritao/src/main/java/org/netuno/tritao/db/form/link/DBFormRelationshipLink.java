@@ -16,14 +16,10 @@ import org.netuno.library.doc.ReturnTranslationDoc;
  * DBFormRelationshipLink - Auxiliary object to Link object
  * @author Jailton de Araujo Santos - @jailtonaraujo
  */
-@LibraryDoc(translations = {
-    @LibraryTranslationDoc(
-            language = LanguageDoc.PT,
-            title = "DBFormRelationshipLink",
-            introduction = "Definição da configuração do objeto RelationLink para configurar realcionamentos entre formularios.",
-            howToUse = {}
-    )
-})
+@LibraryDoc(
+        title = "DBFormRelationshipLink",
+        introduction = "Definition of the configuration of the RelationLink object to configure relationships between forms."
+)
 public class DBFormRelationshipLink {
     private String formLink;
     private String alias;
@@ -45,70 +41,17 @@ public class DBFormRelationshipLink {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna o nome do formulario a ser relacionado.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the name of the form to be related.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Nome do formulario."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The name of the form."
-            )
-        }
+            description = "Returns the name of the form to be related.",
+            returnDescription = "The name of the form."
     )
     public String getFormLink() {
         return formLink;
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o nome do formulario a ser relacionado.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the name of the form to be related.",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "form", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Nome do formulario.",
-                    name = "formulario"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The name of the form"
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto RelationLink atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current RelationLink object."
-            )
-        }
+            description = "Defines the name of the form to be related.",
+            parameters = @ParameterDoc(name = "form", description = "The name of the form"),
+            returnDescription = "Current RelationLink object."
     )
     public DBFormRelationshipLink setFormLink(String formLink) {
         this.formLink = formLink;
@@ -125,29 +68,8 @@ public class DBFormRelationshipLink {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna os sub relacionamentos.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns the sub relationships",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Sub relacionamentos."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The sub relationships."
-            )
-        }
+            description = "Returns the sub relationships",
+            returnDescription = "The sub relationships."
     )
     public Map<String, DBFormLink> getSubLinks() {
         return subLinks;
@@ -155,41 +77,9 @@ public class DBFormRelationshipLink {
 
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define os sub relacionamentos.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the sub relationships",
-                howToUse = {}
-            )
-        },
-        parameters = {
-            @ParameterDoc(name = "subLinks", translations = {
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Sub relacionamentos.",
-                    name = "subRelacionamentos"
-                ),
-                @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The sub relationships"
-                )
-            })
-        },
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto RelationLink atual."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current RelationLink object."
-            )
-        }
+            description = "Defines the sub relationships",
+            parameters = @ParameterDoc(name = "subLinks", description = "The sub relationships"),
+            returnDescription = "Current RelationLink object."
     )
     public DBFormRelationshipLink setSubLinks(Map<String, DBFormLink> subLinks) {
         this.subLinks = subLinks;
@@ -197,29 +87,8 @@ public class DBFormRelationshipLink {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Retorna se o objeto atual possui sub relacionamentos.",
-                howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Returns whether the current object has sub relationships.",
-                howToUse = {}
-            )
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Se possui ou não."
-            ),
-            @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Whether you have it or not."
-            )
-        }
+            description = "Returns whether the current object has sub relationships.",
+            returnDescription = "Whether it has sub relationships or not."
     )
     public boolean hasSubLinks() {
         return this.getSubLinks().size() > 0;

@@ -37,22 +37,11 @@ import java.nio.file.Paths;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "csv")
-@LibraryDoc(translations = {
-    @LibraryTranslationDoc(
-            language = LanguageDoc.PT,
-            title = "CSV",
-            introduction = "Processa ficheiros do tipo CSV.\n\n"+
-            "Este recurso utiliza a biblioteca [Apache Commons CSV](https://commons.apache.org/proper/commons-csv/ \"Apache Commons CSV\").",
-            howToUse = {}
-    ),
-    @LibraryTranslationDoc(
-            language = LanguageDoc.EN,
-            title = "CSV",
-            introduction = "Processes CSV type files.\n\n"+
-            "This feature uses the [Apache Commons CSV](https://commons.apache.org/proper/commons-csv/ \"Apache Commons CSV\") library.",
-            howToUse = {}
-    )
-})
+@LibraryDoc(
+        title = "CSV",
+        introduction = "Processes CSV type files.\n\n"+
+                "This feature uses the [Apache Commons CSV](https://commons.apache.org/proper/commons-csv/ \"Apache Commons CSV\") library."
+)
 public class CSV extends ResourceBase {
 
     public CSV(Proteu proteu, Hili hili) {
@@ -60,61 +49,20 @@ public class CSV extends ResourceBase {
     }
 
     @MethodDoc(
-            translations = {
-                @MethodTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Obtém o formatador do CSV, suporta:"
-                        + "<ul>"
-                        + "<li>default</li>"
-                        + "<li>excel</li>"
-                        + "<li>informix-unload</li>"
-                        + "<li>informix-unload-csv</li>"
-                        + "<li>mysql</li>"
-                        + "<li>oracle</li>"
-                        + "<li>postgresql-csv</li>"
-                        + "<li>postgresql-text</li>"
-                        + "<li>rfc4180</li>"
-                        + "</ul>",
-                        howToUse = {}),
-                @MethodTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Gets the CSV formatter, supports:"
-                        + "<ul>"
-                        + "<li>default</li>"
-                        + "<li>excel</li>"
-                        + "<li>informix-unload</li>"
-                        + "<li>informix-unload-csv</li>"
-                        + "<li>mysql</li>"
-                        + "<li>oracle</li>"
-                        + "<li>postgresql-csv</li>"
-                        + "<li>postgresql-text</li>"
-                        + "<li>rfc4180</li>"
-                        + "</ul>",
-                        howToUse = {})
-            },
-            parameters = {
-                @ParameterDoc(name = "formatName", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "nomeFormato",
-                            description = "Nome do formato que será utilizado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Name of the format to be used."
-                    )
-                })
-            },
-            returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "O tipo do formato que deverá ser utilizado."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "The type of format to be used."
-                )
-            }
+            description = "Gets the CSV formatter, supports:"
+                    + "<ul>"
+                    + "<li>default</li>"
+                    + "<li>excel</li>"
+                    + "<li>informix-unload</li>"
+                    + "<li>informix-unload-csv</li>"
+                    + "<li>mysql</li>"
+                    + "<li>oracle</li>"
+                    + "<li>postgresql-csv</li>"
+                    + "<li>postgresql-text</li>"
+                    + "<li>rfc4180</li>"
+                    + "</ul>",
+            parameters = @ParameterDoc(name = "formatName", description = "Name of the format to be used."),
+            returnDescription = "The type of format to be used."
     )
     public CSVFormat format(String formatName) {
         try {
@@ -125,49 +73,12 @@ public class CSV extends ResourceBase {
     }
 
     @MethodDoc(
-            translations = {
-                @MethodTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Obtém o parser do CSV.",
-                        howToUse = {}),
-                @MethodTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Gets the CSV parser.",
-                        howToUse = {})
-            },
+            description = "Gets the CSV parser.",
             parameters = {
-                @ParameterDoc(name = "reader", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Fluxo de dados que será processado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Data stream that will be processed."
-                    )
-                }),
-                @ParameterDoc(name = "format", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "nomeFormato",
-                            description = "Nome do formato que será utilizado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Name of the format to be used."
-                    )
-                })
+                    @ParameterDoc(name = "reader", description = "Data stream that will be processed."),
+                    @ParameterDoc(name = "format", description = "Name of the format to be used.")
             },
-            returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "O parser inicializado."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "The parser initialized."
-                )
-            }
+            returnDescription = "The parser initialized."
     )
     public CSVParser parser(Reader reader, CSVFormat format) throws IOException {
         return new CSVParser(reader, format);
@@ -178,93 +89,30 @@ public class CSV extends ResourceBase {
     }
 
     @MethodDoc(
-            translations = {
-                @MethodTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Obtém o parser do CSV.",
-                        howToUse = {}),
-                @MethodTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Gets the CSV parser.",
-                        howToUse = {})
-            },
+            description = "Gets the CSV parser.",
             parameters = {
-                @ParameterDoc(name = "storage", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Caminho do ficheiro em storage que deverá ser processado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
+                    @ParameterDoc(
+                            name = "storage",
                             description = "Path of the file in storage that is to be processed."
-                    )
-                }),
-                @ParameterDoc(name = "charset", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Código do tipo de codificação de caracteres como:\n"
-                            + "- US-ASCII\n"
-                            + "- ISO-8859-1\n"
-                            + "- UTF-8\n"
-                            + "- UTF-16BE\n"
-                            + "- UTF-16LE\n"
-                            + "- UTF-16"
                     ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
+                    @ParameterDoc(
+                            name = "charset",
                             description = "Character encoding type code such as:\n"
-                            + "- US-ASCII\n"
-                            + "- ISO-8859-1\n"
-                            + "- UTF-8\n"
-                            + "- UTF-16BE\n"
-                            + "- UTF-16LE\n"
-                            + "- UTF-16"
-                    )
-                }),
-                @ParameterDoc(name = "format", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "nomeFormato",
-                            description = "Nome do formato que será utilizado."
+                                    + "- US-ASCII\n"
+                                    + "- ISO-8859-1\n"
+                                    + "- UTF-8\n"
+                                    + "- UTF-16BE\n"
+                                    + "- UTF-16LE\n"
+                                    + "- UTF-16"
                     ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Name of the format to be used."
-                    )
-                }),
-                @ParameterDoc(name = "characterOffset", translations = {
-                        @ParameterTranslationDoc(
-                                language = LanguageDoc.PT,
-                                name = "offsetCaracteres",
-                                description = "Offset dos caracteres que serão utilizados."
-                        ),
-                        @ParameterTranslationDoc(
-                                language = LanguageDoc.EN,
-                                description = "Character offset that will be used."
-                        )
-                }),
-                @ParameterDoc(name = "recordNumber", translations = {
-                        @ParameterTranslationDoc(
-                                language = LanguageDoc.PT,
-                                name = "numeroRegistos",
-                                description = "Número de registos."
-                        ),
-                        @ParameterTranslationDoc(
-                                language = LanguageDoc.EN,
-                                description = "Record number."
-                        )
-                })
+                    @ParameterDoc(name = "format", description = "Name of the format to be used."),
+                    @ParameterDoc(
+                            name = "characterOffset",
+                            description = "Character offset that will be used."
+                    ),
+                    @ParameterDoc(name = "recordNumber", description = "Record number.")
             },
-            returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "O parser inicializado."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "The parser initialized."
-                )
-            }
+            returnDescription = "The parser initialized."
     )
     public CSVParser parser(Storage storage, String charset, CSVFormat format) throws IOException {
         return CSVParser.parse(new java.io.File(storage.absolutePath()), Charset.forName(charset), format);
@@ -292,108 +140,28 @@ public class CSV extends ResourceBase {
     }
 
     @MethodDoc(
-            translations = {
-                @MethodTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Obtém o parser do CSV.",
-                        howToUse = {}),
-                @MethodTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Gets the CSV parser.",
-                        howToUse = {})
-            },
+            description = "Gets the CSV parser.",
             parameters = {
-                @ParameterDoc(name = "content", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Conteúdo de texto que deverá ser processado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Text content that must be processed."
-                    )
-                }),
-                @ParameterDoc(name = "format", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "nomeFormato",
-                            description = "Nome do formato que será utilizado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Name of the format to be used."
-                    )
-                })
+                    @ParameterDoc(name = "content", description = "Text content that must be processed."),
+                    @ParameterDoc(name = "format", description = "Name of the format to be used.")
             },
-            returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "O parser inicializado."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "The parser initialized."
-                )
-            }
+            returnDescription = "The parser initialized."
     )
     public CSVParser parser(String content, CSVFormat format) throws IOException {
         return CSVParser.parse(content, format);
     }
 
     @MethodDoc(
-            translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Obtém o printer do CSV.",
-                            howToUse = {}),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Gets the CSV printer.",
-                            howToUse = {})
-            },
+            description = "Gets the CSV printer.",
             parameters = {
-                    @ParameterDoc(name = "writer", translations = {
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.PT,
-                                    description = "Escritor para o ficheiro CSV."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.EN,
-                                    description = "Writer for the CSV file."
-                            )
-                    }),
-                    @ParameterDoc(name = "format", translations = {
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.PT,
-                                    name = "nomeFormato",
-                                    description = "Nome do formato que será utilizado."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.EN,
-                                    description = "Name of the format to be used."
-                            )
-                    }),
-                    @ParameterDoc(name = "storage", translations = {
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.PT,
-                                    description = "Caminho do ficheiro em storage que deverá ser processado."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.EN,
-                                    description = "Path of the file in storage that is to be processed."
-                            )
-                    })
-            },
-            returns = {
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "O printer inicializado."
-                    ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "The printer initialized."
+                    @ParameterDoc(name = "writer", description = "Writer for the CSV file."),
+                    @ParameterDoc(name = "format", description = "Name of the format to be used."),
+                    @ParameterDoc(
+                            name = "storage",
+                            description = "Path of the file in storage that is to be processed."
                     )
-            }
+            },
+            returnDescription = "The printer initialized."
     )
     public CSVPrinter printer(Writer writer, CSVFormat format) throws IOException {
         return new CSVPrinter(writer, format);

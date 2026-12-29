@@ -25,20 +25,10 @@ import org.graalvm.polyglot.Value;
 
 import java.util.function.Consumer;
 
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "ScriptResult",
-                introduction = "Resultado da exceção de scripts, se ocorreu com sucesso ou se gerou algum erro.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "ScriptResult",
-                introduction = "Script execution results if an error occurred or was successful.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "ScriptResult",
+        introduction = "Script execution results if an error occurred or was successful."
+)
 /**
  * Script Result
  * @author Eduardo Fonseca Velasques - @eduveks

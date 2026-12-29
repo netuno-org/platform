@@ -40,20 +40,10 @@ import java.util.Objects;
  * Push Manager - Resource
  * @author Eduardo Fonseca Velasques - @eduveks
  */
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Push",
-                introduction = "Gestor de notificações no browser, integra a [Push API](https://developer.mozilla.org/pt-BR/docs/Web/API/Push_API) e utiliza o [Web Push](https://github.com/interaso/webpush).",
-                howToUse = {}
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Push",
-                introduction = "A browser-based notification manager that integrates the [Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API) and uses [Web Push](https://github.com/interaso/webpush).",
-                howToUse = {}
-        )
-})
+@LibraryDoc(
+        title = "Push",
+        introduction = "A browser-based notification manager that integrates the [Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API) and uses [Web Push](https://github.com/interaso/webpush)."
+)
 @Resource(name = "push")
 public class Push extends ResourceBase {
     private String configKey = "default";
@@ -225,20 +215,10 @@ public class Push extends ResourceBase {
         return new PushSubscriptionState(state);
     }
 
-    @LibraryDoc(translations = {
-            @LibraryTranslationDoc(
-                    language = LanguageDoc.PT,
-                    title = "PushSubscriptionState",
-                    introduction = "Objeto que contém os detalhes da subscrição que é obtida na resposta do envio de notificações.",
-                    howToUse = {}
-            ),
-            @LibraryTranslationDoc(
-                    language = LanguageDoc.EN,
-                    title = "PushSubscriptionState",
-                    introduction = "Object containing the subscription details obtained in response to notification submissions.",
-                    howToUse = {}
-            )
-    })
+    @LibraryDoc(
+            title = "PushSubscriptionState",
+            introduction = "Object containing the subscription details obtained in response to notification submissions."
+    )
     public static class PushSubscriptionState {
         public WebPush.SubscriptionState state;
         private PushSubscriptionState(WebPush.SubscriptionState state) {

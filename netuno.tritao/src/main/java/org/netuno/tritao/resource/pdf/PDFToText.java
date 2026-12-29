@@ -33,37 +33,11 @@ import java.io.IOException;
  */
 public interface PDFToText {
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Passa o conteúdo inserido para texto.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Converts to text the inserted content.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "content", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "conteúdo",
-                            description = "Conteúdo a passar para texto."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Content to text."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o HTML."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the Html."
-            )
-    })
+    @MethodDoc(
+            description = "Converts the inserted content to text.",
+            parameters = @ParameterDoc(name = "content", description = "Content to be converted to text."),
+            returnDescription = "Returns the HTML."
+    )
     default String toText(Storage storage) throws TikaException, IOException {
         try (FileInputStream fis = new FileInputStream(storage.absolutePath())) {
             return toText(fis);

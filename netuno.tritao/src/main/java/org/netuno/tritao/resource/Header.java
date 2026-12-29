@@ -33,115 +33,58 @@ import org.netuno.tritao.hili.Hili;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "header")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Header",
-                introduction = "Recurso de gestão do header HTTP.\n"
-                        + "\n"
-                        + "Com o recurso Header pode obter qualquer parâmetro vindo no "
-                        + "cabeçalho do pedido do browser, ou seja, obter qualquer informação que venha no header do HTTP.\n"
-                        + "\n"
-                        + "Mas também pode definir parâmetros de resposta no Header, por exemplo definir a reposta do código "
-                        + "de status HTTP ou o Content-Type, entre outros."
-                        + "\n"
-                        + "Principais funções:\n"
-                        + "- [response](#response)\n"
-                        + "- [status](#status)\n"
-                        + "- [baseURL](#baseurl)\n"
-                        + "- [uri](#uri)\n"
-                        + "- [url](#url)\n"
-                        + "- [rawHost](#rawhost)\n"
-                        + "- [host](#host)\n"
-                        + "- [port](#port)\n"
-                        + "- [scheme](#scheme)\n"
-                        + "- [contentType](#contenttype)\n"
-                        + "- [contentTypePDF](#contenttypepdf)\n"
-                        + "- [contentTypeJSON](#contenttypejson)\n"
-                        + "- [contentTypeHTML](#contenttypehtml)\n"
-                        + "- [contentTypePlain](#contenttypeplain)\n"
-                        + "- [contentTypePNG](#contenttypepng)\n"
-                        + "- [contentTypeJPG](#contenttypejpg)\n"
-                        + "- [contentTypeCSS](#contenttypecss)\n"
-                        + "- [contentTypeOctetStream](#contenttypeoctetstream)\n"
-                        + "- [acceptJSON](#acceptjson)\n"
-                        + "- [isAcceptJSON](#isacceptjson)\n"
-                        + "- [cache](#cache)\n"
-                        + "- [noCache](#nocache)\n"
-                        + "- [downloadFile](#downloadfile)\n"
-                        + "- [isDelete](#isdelete)\n"
-                        + "- [isGet](#isget)\n"
-                        + "- [isHead](#ishead)\n"
-                        + "- [isOptions](#isoptions)\n"
-                        + "- [isPost](#ispost)\n"
-                        + "- [isPut](#isput)\n"
-                        + "- [isTrace](#istrace)\n"
-                        + "- [isCopy](#iscopy)\n"
-                        + "- [isLink](#islink)\n"
-                        + "- [isUnlink](#isunlink)\n"
-                        + "- [isPatch](#ispatch)\n"
-                        + "- [isPurge](#ispurge)\n"
-                        + "- [isLock](#islock)\n"
-                        + "- [isUnlock](#isunlock)\n"
-                        + "- [isPropFind](#ispropfind)\n"
-                        + "- [isView](#isview)\n",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Header",
-                introduction = "HTTP header management feature.\n"
-                        + "\n"
-                        + "With the Header feature, you can obtain any parameter coming in the header of the browser request, "
-                        + "that is, obtain any information that comes in the HTTP header."
-                        + "\n"
-                        + "But you can also define response parameters in the Header, for example define the response of the "
-                        + "HTTP status code or the Content-Type, among others."
-                        + "\n"
-                        + "Main functions:\n"
-                        + "- [response](#response)\n"
-                        + "- [status](#status)\n"
-                        + "- [baseURL](#baseurl)\n"
-                        + "- [uri](#uri)\n"
-                        + "- [url](#url)\n"
-                        + "- [rawHost](#rawhost)\n"
-                        + "- [host](#host)\n"
-                        + "- [port](#port)\n"
-                        + "- [scheme](#scheme)\n"
-                        + "- [clientIP](#clientip)\n"
-                        + "- [contentType](#contenttype)\n"
-                        + "- [contentTypePDF](#contenttypepdf)\n"
-                        + "- [contentTypeJSON](#contenttypejson)\n"
-                        + "- [contentTypeHTML](#contenttypehtml)\n"
-                        + "- [contentTypePlain](#contenttypeplain)\n"
-                        + "- [contentTypePNG](#contenttypepng)\n"
-                        + "- [contentTypeJPG](#contenttypejpg)\n"
-                        + "- [contentTypeCSS](#contenttypecss)\n"
-                        + "- [contentTypeOctetStream](#contenttypeoctetstream)\n"
-                        + "- [acceptJSON](#acceptjson)\n"
-                        + "- [isAcceptJSON](#isacceptjson)\n"
-                        + "- [cache](#cache)\n"
-                        + "- [noCache](#nocache)\n"
-                        + "- [downloadFile](#downloadfile)\n"
-                        + "- [isDelete](#isdelete)\n"
-                        + "- [isGet](#isget)\n"
-                        + "- [isHead](#ishead)\n"
-                        + "- [isOptions](#isoptions)\n"
-                        + "- [isPost](#ispost)\n"
-                        + "- [isPut](#isput)\n"
-                        + "- [isTrace](#istrace)\n"
-                        + "- [isCopy](#iscopy)\n"
-                        + "- [isLink](#islink)\n"
-                        + "- [isUnlink](#isunlink)\n"
-                        + "- [isPatch](#ispatch)\n"
-                        + "- [isPurge](#ispurge)\n"
-                        + "- [isLock](#islock)\n"
-                        + "- [isUnlock](#isunlock)\n"
-                        + "- [isPropFind](#ispropfind)\n"
-                        + "- [isView](#isview)\n",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Header",
+        introduction = "HTTP header management feature.\n"
+                + "\n"
+                + "With the Header feature, you can obtain any parameter coming in the header of the browser request, "
+                + "that is, obtain any information that comes in the HTTP header."
+                + "\n"
+                + "But you can also define response parameters in the Header, for example define the response of the "
+                + "HTTP status code or the Content-Type, among others."
+                + "\n"
+                + "Main functions:\n"
+                + "- [response](#response)\n"
+                + "- [status](#status)\n"
+                + "- [baseURL](#baseurl)\n"
+                + "- [uri](#uri)\n"
+                + "- [url](#url)\n"
+                + "- [rawHost](#rawhost)\n"
+                + "- [host](#host)\n"
+                + "- [port](#port)\n"
+                + "- [scheme](#scheme)\n"
+                + "- [clientIP](#clientip)\n"
+                + "- [contentType](#contenttype)\n"
+                + "- [contentTypePDF](#contenttypepdf)\n"
+                + "- [contentTypeJSON](#contenttypejson)\n"
+                + "- [contentTypeHTML](#contenttypehtml)\n"
+                + "- [contentTypePlain](#contenttypeplain)\n"
+                + "- [contentTypePNG](#contenttypepng)\n"
+                + "- [contentTypeJPG](#contenttypejpg)\n"
+                + "- [contentTypeCSS](#contenttypecss)\n"
+                + "- [contentTypeOctetStream](#contenttypeoctetstream)\n"
+                + "- [acceptJSON](#acceptjson)\n"
+                + "- [isAcceptJSON](#isacceptjson)\n"
+                + "- [cache](#cache)\n"
+                + "- [noCache](#nocache)\n"
+                + "- [downloadFile](#downloadfile)\n"
+                + "- [isDelete](#isdelete)\n"
+                + "- [isGet](#isget)\n"
+                + "- [isHead](#ishead)\n"
+                + "- [isOptions](#isoptions)\n"
+                + "- [isPost](#ispost)\n"
+                + "- [isPut](#isput)\n"
+                + "- [isTrace](#istrace)\n"
+                + "- [isCopy](#iscopy)\n"
+                + "- [isLink](#islink)\n"
+                + "- [isUnlink](#isunlink)\n"
+                + "- [isPatch](#ispatch)\n"
+                + "- [isPurge](#ispurge)\n"
+                + "- [isLock](#islock)\n"
+                + "- [isUnlock](#isunlock)\n"
+                + "- [isPropFind](#ispropfind)\n"
+                + "- [isView](#isview)\n"
+)
 public class Header extends ResourceBaseValues {
 
     public String url = getProteu().getRequestHeader().getString("URL");
@@ -156,25 +99,10 @@ public class Header extends ResourceBaseValues {
         response = getProteu().getResponseHeader();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova instância do SMTP utilizando a configuração do STMP da chave `default`.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new instance of SMTP using the STMP configuration of the `default` key.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "A nova instância do recurso SMTP com base na configuração do STMP `default`."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The new instance of the SMTP resource based on the `default` STMP configuration."
-        )
-    })
+    @MethodDoc(
+            description = "Returns the HTTP response headers.",
+            returnDescription = "The HTTP response headers."
+    )
     public Values response() {
         return response;
     }

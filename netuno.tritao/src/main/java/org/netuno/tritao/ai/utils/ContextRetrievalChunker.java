@@ -60,100 +60,48 @@ import java.util.regex.Pattern;
  *
  * @author Marcel Gheorghe Becheanu - @marcelbecheanu
  */
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "AI ContextRetrievalChunker",
-                introduction = "Utilitário de divisão de texto em blocos (chunks) para recuperação de contexto em pipelines RAG (Retrieval-Augmented Generation).\n\n"
-                        + "Divide documentos Markdown, texto simples ou texto extraído de PDF em blocos de tamanho controlado, "
-                        + "com sobreposição configurável, preservando a estrutura do documento para melhor qualidade de recuperação semântica.\n\n"
-                        + "**Características principais:**\n"
-                        + "- Segmentação estrutural: cabeçalhos, parágrafos, blocos de código, tabelas, listas e citações são reconhecidos e nunca partidos ao acaso\n"
-                        + "- Contexto hierárquico: cada bloco recebe a árvore completa de cabeçalhos (`# Guia > ## Instalação > ### Windows`)\n"
-                        + "- Orçamento em caracteres ou em tokens reais (BPE `cl100k_base` / `o200k_base`)\n"
-                        + "- Blocos de código maiores que o limite são partidos por linhas com a marcação reaberta em cada parte\n"
-                        + "- Tabelas maiores que o limite repetem o cabeçalho em cada parte\n"
-                        + "- Sobreposição semântica por frases, nunca a meio de uma palavra\n"
-                        + "- Sem perda de texto: todos os blocos do documento pertencem exatamente a um chunk\n"
-                        + "- Determinístico: a mesma entrada produz sempre os mesmos chunks e os mesmos `id`, o que permite reingestão idempotente",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "// Exemplo básico\n"
-                                        + "const chunker = _ai.contextRetrievalChunker()\n"
-                                        + "const chunks = chunker.markdown(documentoMD)\n"
-                                        + "\n"
-                                        + "for (const chunk of chunks.listOfValues()) {\n"
-                                        + "    _log.info(`Chunk ${chunk.getInt('index')}: ${chunk.getString('breadcrumb')}`)\n"
-                                        + "    _log.info(`Texto: ${chunk.getString('text')}`)\n"
-                                        + "}\n"
-                                        + "\n"
-                                        + "// Orçamento em tokens reais e ingestão no vector store\n"
-                                        + "const client = _ai.client()\n"
-                                        + "const vector = _ai.vector('default')\n"
-                                        + "\n"
-                                        + "const blocos = _ai.contextRetrievalChunker()\n"
-                                        + "    .unit('tokens')\n"
-                                        + "    .chunkSize(320)\n"
-                                        + "    .overlap(48)\n"
-                                        + "    .source('manual-v1')\n"
-                                        + "    .markdown(documentoMD)\n"
-                                        + "\n"
-                                        + "for (const bloco of blocos.listOfValues()) {\n"
-                                        + "    const resposta = client.embeddings('embeddinggemma:latest', bloco.getString('text'))\n"
-                                        + "    const embedding = resposta.getValues('data').getValues(0).getValues('embedding')\n"
-                                        + "    vector.add('netuno', bloco.getString('id'), embedding, bloco.getString('text'), bloco.getValues('metadata'))\n"
-                                        + "}\n"
-                        )
-                }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "AI ContextRetrievalChunker",
-                introduction = "Text chunking utility for context retrieval in RAG (Retrieval-Augmented Generation) pipelines.\n\n"
-                        + "Splits Markdown documents, plain text or text extracted from PDF into controlled-size chunks "
-                        + "with configurable overlap, preserving the document structure for better semantic retrieval quality.\n\n"
-                        + "**Key features:**\n"
-                        + "- Structural segmentation: headings, paragraphs, code blocks, tables, lists and quotes are recognised and never split arbitrarily\n"
-                        + "- Hierarchical context: every block carries the full heading tree (`# Guide > ## Install > ### Windows`)\n"
-                        + "- Budget in characters or in real tokens (BPE `cl100k_base` / `o200k_base`)\n"
-                        + "- Code blocks larger than the budget are split by lines with the fence reopened in each part\n"
-                        + "- Tables larger than the budget repeat the header row in each part\n"
-                        + "- Sentence-aware overlap, never in the middle of a word\n"
-                        + "- No text loss: every block of the document belongs to exactly one chunk\n"
-                        + "- Deterministic: the same input always produces the same chunks and the same `id` values, which makes re-ingestion idempotent",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "// Basic example\n"
-                                        + "const chunker = _ai.contextRetrievalChunker()\n"
-                                        + "const chunks = chunker.markdown(markdownDocument)\n"
-                                        + "\n"
-                                        + "for (const chunk of chunks.listOfValues()) {\n"
-                                        + "    _log.info(`Chunk ${chunk.getInt('index')}: ${chunk.getString('breadcrumb')}`)\n"
-                                        + "    _log.info(`Text: ${chunk.getString('text')}`)\n"
-                                        + "}\n"
-                                        + "\n"
-                                        + "// Budget in real tokens and ingestion into the vector store\n"
-                                        + "const client = _ai.client()\n"
-                                        + "const vector = _ai.vector('default')\n"
-                                        + "\n"
-                                        + "const blocks = _ai.contextRetrievalChunker()\n"
-                                        + "    .unit('tokens')\n"
-                                        + "    .chunkSize(320)\n"
-                                        + "    .overlap(48)\n"
-                                        + "    .source('manual-v1')\n"
-                                        + "    .markdown(markdownDocument)\n"
-                                        + "\n"
-                                        + "for (const block of blocks.listOfValues()) {\n"
-                                        + "    const response = client.embeddings('embeddinggemma:latest', block.getString('text'))\n"
-                                        + "    const embedding = response.getValues('data').getValues(0).getValues('embedding')\n"
-                                        + "    vector.add('netuno', block.getString('id'), embedding, block.getString('text'), block.getValues('metadata'))\n"
-                                        + "}\n"
-                        )
-                }
+@LibraryDoc(
+        title = "AI ContextRetrievalChunker",
+        introduction = "Text chunking utility for context retrieval in RAG (Retrieval-Augmented Generation) pipelines.\n\n"
+                + "Splits Markdown documents, plain text or text extracted from PDF into controlled-size chunks "
+                + "with configurable overlap, preserving the document structure for better semantic retrieval quality.\n\n"
+                + "**Key features:**\n"
+                + "- Structural segmentation: headings, paragraphs, code blocks, tables, lists and quotes are recognised and never split arbitrarily\n"
+                + "- Hierarchical context: every block carries the full heading tree (`# Guide > ## Install > ### Windows`)\n"
+                + "- Budget in characters or in real tokens (BPE `cl100k_base` / `o200k_base`)\n"
+                + "- Code blocks larger than the budget are split by lines with the fence reopened in each part\n"
+                + "- Tables larger than the budget repeat the header row in each part\n"
+                + "- Sentence-aware overlap, never in the middle of a word\n"
+                + "- No text loss: every block of the document belongs to exactly one chunk\n"
+                + "- Deterministic: the same input always produces the same chunks and the same `id` values, which makes re-ingestion idempotent",
+        howToUse = @SourceCodeDoc(
+                code = "// Basic example\n"
+                        + "const chunker = _ai.contextRetrievalChunker()\n"
+                        + "const chunks = chunker.markdown(markdownDocument)\n"
+                        + "\n"
+                        + "for (const chunk of chunks.listOfValues()) {\n"
+                        + "    _log.info(`Chunk ${chunk.getInt('index')}: ${chunk.getString('breadcrumb')}`)\n"
+                        + "    _log.info(`Text: ${chunk.getString('text')}`)\n"
+                        + "}\n"
+                        + "\n"
+                        + "// Budget in real tokens and ingestion into the vector store\n"
+                        + "const client = _ai.client()\n"
+                        + "const vector = _ai.vector('default')\n"
+                        + "\n"
+                        + "const blocks = _ai.contextRetrievalChunker()\n"
+                        + "    .unit('tokens')\n"
+                        + "    .chunkSize(320)\n"
+                        + "    .overlap(48)\n"
+                        + "    .source('manual-v1')\n"
+                        + "    .markdown(markdownDocument)\n"
+                        + "\n"
+                        + "for (const block of blocks.listOfValues()) {\n"
+                        + "    const response = client.embeddings('embeddinggemma:latest', block.getString('text'))\n"
+                        + "    const embedding = response.getValues('data').getValues(0).getValues('embedding')\n"
+                        + "    vector.add('netuno', block.getString('id'), embedding, block.getString('text'), block.getValues('metadata'))\n"
+                        + "}\n"
         )
-})
+)
 public class ContextRetrievalChunker {
 
     private static final Logger LOGGER = LogManager.getLogger(ContextRetrievalChunker.class);
@@ -312,47 +260,17 @@ public class ContextRetrievalChunker {
     // Configuration
     // ------------------------------------------------------------------
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define o tamanho máximo de cada bloco, na unidade escolhida em `unit`. "
-                            + "Valor predefinido: " + DEFAULT_CHUNK_SIZE + " caracteres, ou " + DEFAULT_CHUNK_SIZE_TOKENS
-                            + " quando a unidade é `tokens` e o tamanho não foi definido explicitamente.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.chunkSize(1500).markdown(documento)"
-                            )
-                    }
+    @MethodDoc(
+            description = "Sets the maximum size of each chunk, in the unit chosen with `unit`. "
+                    + "Default value: " + DEFAULT_CHUNK_SIZE + " characters, or " + DEFAULT_CHUNK_SIZE_TOKENS
+                    + " when the unit is `tokens` and the size was not set explicitly.",
+            howToUse = @SourceCodeDoc(code = "const chunks = chunker.chunkSize(1500).markdown(document)"),
+            parameters = @ParameterDoc(
+                    name = "chunkSize",
+                    description = "Maximum size of each chunk, clamped to [" + MIN_CHUNK_SIZE_LIMIT + ", " + MAX_CHUNK_SIZE_LIMIT + "]."
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets the maximum size of each chunk, in the unit chosen with `unit`. "
-                            + "Default value: " + DEFAULT_CHUNK_SIZE + " characters, or " + DEFAULT_CHUNK_SIZE_TOKENS
-                            + " when the unit is `tokens` and the size was not set explicitly.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.chunkSize(1500).markdown(document)"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "chunkSize", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "tamanhoDoBloco",
-                            description = "Tamanho máximo de cada bloco, limitado a [" + MIN_CHUNK_SIZE_LIMIT + ", " + MAX_CHUNK_SIZE_LIMIT + "]."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Maximum size of each chunk, clamped to [" + MIN_CHUNK_SIZE_LIMIT + ", " + MAX_CHUNK_SIZE_LIMIT + "]."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker chunkSize(int chunkSize) {
         this.chunkSize = chunkSize;
         this.chunkSizeExplicit = true;
@@ -363,47 +281,19 @@ public class ContextRetrievalChunker {
         return chunkSize;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define a sobreposição entre blocos consecutivos, na unidade escolhida em `unit`. "
-                            + "A sobreposição é construída a partir das últimas frases do bloco anterior, nunca a meio de uma palavra, "
-                            + "e é limitada a metade do tamanho do bloco. Valor predefinido: " + DEFAULT_OVERLAP + " caracteres.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.chunkSize(1500).overlap(200).markdown(documento)"
-                            )
-                    }
+    @MethodDoc(
+            description = "Sets the overlap between consecutive chunks, in the unit chosen with `unit`. "
+                    + "The overlap is built from the trailing sentences of the previous chunk, never mid-word, "
+                    + "and is clamped to half the chunk size. Default value: " + DEFAULT_OVERLAP + " characters.",
+            howToUse = @SourceCodeDoc(
+                    code = "const chunks = chunker.chunkSize(1500).overlap(200).markdown(document)"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets the overlap between consecutive chunks, in the unit chosen with `unit`. "
-                            + "The overlap is built from the trailing sentences of the previous chunk, never mid-word, "
-                            + "and is clamped to half the chunk size. Default value: " + DEFAULT_OVERLAP + " characters.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.chunkSize(1500).overlap(200).markdown(document)"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "overlap", translations = {
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.PT,
-                            name = "sobreposicao",
-                            description = "Sobreposição entre blocos consecutivos, limitada a metade do tamanho do bloco."
-                    ),
-                    @ParameterTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Overlap between consecutive chunks, clamped to half the chunk size."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+            parameters = @ParameterDoc(
+                    name = "overlap",
+                    description = "Overlap between consecutive chunks, clamped to half the chunk size."
+            ),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker overlap(int overlap) {
         this.overlap = overlap;
         this.overlapExplicit = true;
@@ -414,28 +304,12 @@ public class ContextRetrievalChunker {
         return overlap;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define o tamanho mínimo de um bloco. Blocos abaixo deste valor são absorvidos por um vizinho, "
-                            + "para evitar micro-blocos órfãos que poluem o vector store. Valor predefinido: um quarto do tamanho do bloco.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets the minimum size of a chunk. Chunks below this value are absorbed by a neighbour, "
-                            + "to avoid orphan micro-chunks that pollute the vector store. Default value: a quarter of the chunk size.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "minChunkSize", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "tamanhoMinimo", description = "Tamanho mínimo de um bloco."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Minimum size of a chunk.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+    @MethodDoc(
+            description = "Sets the minimum size of a chunk. Chunks below this value are absorbed by a neighbour, "
+                    + "to avoid orphan micro-chunks that pollute the vector store. Default value: a quarter of the chunk size.",
+            parameters = @ParameterDoc(name = "minChunkSize", description = "Minimum size of a chunk."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker minChunkSize(int minChunkSize) {
         this.minChunkSize = minChunkSize;
         return this;
@@ -445,44 +319,18 @@ public class ContextRetrievalChunker {
         return minChunkSize;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define a unidade de medida do orçamento: `chars` para caracteres ou `tokens` para tokens reais, "
-                            + "contados com o mesmo algoritmo BPE dos modelos. Medir em tokens é o que garante que nenhum bloco "
-                            + "ultrapassa o limite do modelo de embeddings.\n\n"
-                            + "Quando se passa para `tokens` sem ter definido `chunkSize` e `overlap` explicitamente, os valores "
-                            + "predefinidos passam a " + DEFAULT_CHUNK_SIZE_TOKENS + " e " + DEFAULT_OVERLAP_TOKENS + " tokens.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.unit('tokens').chunkSize(320).markdown(documento)"
-                            )
-                    }
+    @MethodDoc(
+            description = "Sets the budget unit: `chars` for characters or `tokens` for real tokens, "
+                    + "counted with the same BPE algorithm the models use. Measuring in tokens is what guarantees no chunk "
+                    + "goes over the embedding model limit.\n\n"
+                    + "When switching to `tokens` without having set `chunkSize` and `overlap` explicitly, the defaults "
+                    + "become " + DEFAULT_CHUNK_SIZE_TOKENS + " and " + DEFAULT_OVERLAP_TOKENS + " tokens.",
+            howToUse = @SourceCodeDoc(
+                    code = "const chunks = chunker.unit('tokens').chunkSize(320).markdown(document)"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets the budget unit: `chars` for characters or `tokens` for real tokens, "
-                            + "counted with the same BPE algorithm the models use. Measuring in tokens is what guarantees no chunk "
-                            + "goes over the embedding model limit.\n\n"
-                            + "When switching to `tokens` without having set `chunkSize` and `overlap` explicitly, the defaults "
-                            + "become " + DEFAULT_CHUNK_SIZE_TOKENS + " and " + DEFAULT_OVERLAP_TOKENS + " tokens.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.unit('tokens').chunkSize(320).markdown(document)"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "unit", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "unidade", description = "`chars` ou `tokens`."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "`chars` or `tokens`.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+            parameters = @ParameterDoc(name = "unit", description = "`chars` or `tokens`."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker unit(String unit) {
         this.unit = UNIT_TOKENS.equalsIgnoreCase(unit) ? UNIT_TOKENS : UNIT_CHARS;
         return this;
@@ -492,70 +340,31 @@ public class ContextRetrievalChunker {
         return unit;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define o que entra no campo `text`, que é sempre a cadeia destinada a ser embebida. "
-                            + "O campo `content` mantém sempre o bloco real e é o que uma pesquisa deve devolver.\n\n"
-                            + "- `full`, predefinido: cabeçalho de contexto, contexto gerado e corpo do bloco\n"
-                            + "- `context`: apenas cabeçalho e contexto gerado, deixando o corpo de fora\n"
-                            + "- `content`: apenas o corpo, sem cabeçalho nem contexto\n\n"
-                            + "O modo `context` indexa a nota gerada em vez do bloco. A nota é prosa densa, enquanto o "
-                            + "corpo traz blocos de código, canos de tabelas e marcação que diluem o vetor. Em troca, "
-                            + "um termo exato que exista no corpo e não na nota deixa de ser pesquisável, por isso este "
-                            + "modo só faz sentido depois de correr `contextualize`. Enquanto o contexto estiver vazio, "
-                            + "o corpo é usado na mesma, para não se indexar um cabeçalho sozinho.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Indexar o contexto, devolver o texto real\n"
-                                            + "const chunks = chunker.embed('context').markdown(documento)\n"
-                                            + "chunker.contextualize(client, documento, chunks)\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    const resposta = client.embeddings(modelo, chunk.getString('text'))\n"
-                                            + "    const embedding = resposta.getValues('data').getValues(0).getValues('embedding')\n"
-                                            + "    vector.add('docs', chunk.getString('id'), embedding, chunk.getString('content'), metadados)\n"
-                                            + "}"
-                            )
-                    }
+    @MethodDoc(
+            description = "Sets what goes into the `text` field, which is always the string meant to be embedded. "
+                    + "The `content` field always keeps the real chunk and is what a search should return.\n\n"
+                    + "- `full`, the default: context header, generated context and chunk body\n"
+                    + "- `context`: header and generated context only, leaving the body out\n"
+                    + "- `content`: body only, with no header and no context\n\n"
+                    + "The `context` mode indexes the generated note instead of the chunk. The note is dense "
+                    + "prose, while the body carries code blocks, table pipes and markup that dilute the vector. "
+                    + "In exchange, an exact term that exists in the body but not in the note stops being "
+                    + "searchable, so this mode only makes sense after running `contextualize`. While the "
+                    + "context is still empty the body is used anyway, so a heading is never indexed on its own.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Index the context, return the real text\n"
+                            + "const chunks = chunker.embed('context').markdown(document)\n"
+                            + "chunker.contextualize(client, document, chunks)\n"
+                            + "\n"
+                            + "for (const chunk of chunks.listOfValues()) {\n"
+                            + "    const response = client.embeddings(model, chunk.getString('text'))\n"
+                            + "    const embedding = response.getValues('data').getValues(0).getValues('embedding')\n"
+                            + "    vector.add('docs', chunk.getString('id'), embedding, chunk.getString('content'), metadata)\n"
+                            + "}"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets what goes into the `text` field, which is always the string meant to be embedded. "
-                            + "The `content` field always keeps the real chunk and is what a search should return.\n\n"
-                            + "- `full`, the default: context header, generated context and chunk body\n"
-                            + "- `context`: header and generated context only, leaving the body out\n"
-                            + "- `content`: body only, with no header and no context\n\n"
-                            + "The `context` mode indexes the generated note instead of the chunk. The note is dense "
-                            + "prose, while the body carries code blocks, table pipes and markup that dilute the vector. "
-                            + "In exchange, an exact term that exists in the body but not in the note stops being "
-                            + "searchable, so this mode only makes sense after running `contextualize`. While the "
-                            + "context is still empty the body is used anyway, so a heading is never indexed on its own.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Index the context, return the real text\n"
-                                            + "const chunks = chunker.embed('context').markdown(document)\n"
-                                            + "chunker.contextualize(client, document, chunks)\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    const response = client.embeddings(model, chunk.getString('text'))\n"
-                                            + "    const embedding = response.getValues('data').getValues(0).getValues('embedding')\n"
-                                            + "    vector.add('docs', chunk.getString('id'), embedding, chunk.getString('content'), metadata)\n"
-                                            + "}"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "embed", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "embeber", description = "`full`, `context` ou `content`."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "`full`, `context` or `content`.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+            parameters = @ParameterDoc(name = "embed", description = "`full`, `context` or `content`."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker embed(String embed) {
         if (EMBED_CONTEXT.equalsIgnoreCase(embed)) {
             this.embed = EMBED_CONTEXT;
@@ -571,28 +380,12 @@ public class ContextRetrievalChunker {
         return embed;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define a codificação usada na contagem de tokens: `cl100k_base` (predefinida), `o200k_base`, "
-                            + "`p50k_base`, `r50k_base`, ou o nome de um modelo OpenAI, de onde a codificação é deduzida.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets the encoding used for token counting: `cl100k_base` (default), `o200k_base`, "
-                            + "`p50k_base`, `r50k_base`, or the name of an OpenAI model, from which the encoding is inferred.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "encoding", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "codificacao", description = "Nome da codificação ou do modelo."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Encoding or model name.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+    @MethodDoc(
+            description = "Sets the encoding used for token counting: `cl100k_base` (default), `o200k_base`, "
+                    + "`p50k_base`, `r50k_base`, or the name of an OpenAI model, from which the encoding is inferred.",
+            parameters = @ParameterDoc(name = "encoding", description = "Encoding or model name."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker encoding(String encoding) {
         this.encoding = encoding == null || encoding.isBlank() ? DEFAULT_ENCODING : encoding.trim();
         return this;
@@ -602,28 +395,12 @@ public class ContextRetrievalChunker {
         return encoding;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define se o cabeçalho de contexto é prefixado ao campo `text` de cada bloco. Ativo por omissão. "
-                            + "O campo `content` mantém sempre o corpo do bloco sem o cabeçalho.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets whether the context header is prepended to the `text` field of each chunk. Enabled by default. "
-                            + "The `content` field always keeps the chunk body without the header.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "prependHeading", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "prefixarCabecalho", description = "Prefixar ou não o cabeçalho de contexto."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Whether to prepend the context header.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+    @MethodDoc(
+            description = "Sets whether the context header is prepended to the `text` field of each chunk. Enabled by default. "
+                    + "The `content` field always keeps the chunk body without the header.",
+            parameters = @ParameterDoc(name = "prependHeading", description = "Whether to prepend the context header."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker prependHeading(boolean prependHeading) {
         this.prependHeading = prependHeading;
         return this;
@@ -633,30 +410,16 @@ public class ContextRetrievalChunker {
         return prependHeading;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define se o cabeçalho de contexto usa a árvore completa de cabeçalhos, ativo por omissão, "
-                            + "ou apenas o cabeçalho mais próximo. A árvore completa dá muito melhor recuperação em documentos "
-                            + "com secções aninhadas, porque um bloco sob `### Windows` mantém também `# Guia` e `## Instalação`.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets whether the context header uses the full heading tree, enabled by default, "
-                            + "or only the nearest heading. The full tree gives much better retrieval on documents "
-                            + "with nested sections, because a chunk under `### Windows` also keeps `# Guide` and `## Install`.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "headingPath", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "arvoreDeCabecalhos", description = "Usar a árvore completa ou apenas o cabeçalho mais próximo."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Use the full tree or only the nearest heading.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+    @MethodDoc(
+            description = "Sets whether the context header uses the full heading tree, enabled by default, "
+                    + "or only the nearest heading. The full tree gives much better retrieval on documents "
+                    + "with nested sections, because a chunk under `### Windows` also keeps `# Guide` and `## Install`.",
+            parameters = @ParameterDoc(
+                    name = "headingPath",
+                    description = "Use the full tree or only the nearest heading."
+            ),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker headingPath(boolean headingPath) {
         this.headingPath = headingPath;
         return this;
@@ -666,28 +429,12 @@ public class ContextRetrievalChunker {
         return headingPath;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define se um novo bloco começa preferencialmente num cabeçalho, ativo por omissão. "
-                            + "É isto que alinha os blocos com as secções do documento.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets whether a new chunk preferably starts at a heading, enabled by default. "
-                            + "This is what aligns chunks with the document sections.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "splitOnHeadings", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "cortarNosCabecalhos", description = "Cortar ou não preferencialmente nos cabeçalhos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Whether to preferably break at headings.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+    @MethodDoc(
+            description = "Sets whether a new chunk preferably starts at a heading, enabled by default. "
+                    + "This is what aligns chunks with the document sections.",
+            parameters = @ParameterDoc(name = "splitOnHeadings", description = "Whether to preferably break at headings."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker splitOnHeadings(boolean splitOnHeadings) {
         this.splitOnHeadings = splitOnHeadings;
         return this;
@@ -697,28 +444,12 @@ public class ContextRetrievalChunker {
         return splitOnHeadings;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define se as imagens embebidas em `data:` são reduzidas ao tipo de conteúdo, ativo por omissão. "
-                            + "Um único PNG em base64 pode ocupar centenas de milhares de caracteres sem qualquer valor semântico.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets whether images embedded as `data:` URIs are reduced to their content type, enabled by default. "
-                            + "A single base64 PNG can take hundreds of thousands of characters with no semantic value at all.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "stripDataUri", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "removerDataUri", description = "Reduzir ou não as imagens embebidas."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Whether to reduce embedded images.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+    @MethodDoc(
+            description = "Sets whether images embedded as `data:` URIs are reduced to their content type, enabled by default. "
+                    + "A single base64 PNG can take hundreds of thousands of characters with no semantic value at all.",
+            parameters = @ParameterDoc(name = "stripDataUri", description = "Whether to reduce embedded images."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker stripDataUri(boolean stripDataUri) {
         this.stripDataUri = stripDataUri;
         return this;
@@ -728,28 +459,12 @@ public class ContextRetrievalChunker {
         return stripDataUri;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define se os comentários HTML são removidos do Markdown, ativo por omissão. "
-                            + "Comentários dentro de blocos de código são sempre preservados.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets whether HTML comments are removed from the Markdown, enabled by default. "
-                            + "Comments inside code blocks are always preserved.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "stripHtmlComments", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "removerComentarios", description = "Remover ou não os comentários HTML."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Whether to remove HTML comments.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+    @MethodDoc(
+            description = "Sets whether HTML comments are removed from the Markdown, enabled by default. "
+                    + "Comments inside code blocks are always preserved.",
+            parameters = @ParameterDoc(name = "stripHtmlComments", description = "Whether to remove HTML comments."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker stripHtmlComments(boolean stripHtmlComments) {
         this.stripHtmlComments = stripHtmlComments;
         return this;
@@ -759,42 +474,17 @@ public class ContextRetrievalChunker {
         return stripHtmlComments;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define o identificador da origem do documento, usado para construir o `id` de cada bloco. "
-                            + "Com a mesma origem e o mesmo conteúdo os `id` são sempre iguais, o que permite reindexar um documento "
-                            + "sem duplicar registos no vector store.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.source('manual-v1').markdown(documento)\n"
-                                            + "// id -> manual-v1#0-3f2a1c9d"
-                            )
-                    }
+    @MethodDoc(
+            description = "Sets the document source identifier, used to build the `id` of each chunk. "
+                    + "With the same source and the same content the `id` values are always the same, which allows reindexing "
+                    + "a document without duplicating records in the vector store.",
+            howToUse = @SourceCodeDoc(
+                    code = "const chunks = chunker.source('manual-v1').markdown(document)\n"
+                            + "// id -> manual-v1#0-3f2a1c9d"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets the document source identifier, used to build the `id` of each chunk. "
-                            + "With the same source and the same content the `id` values are always the same, which allows reindexing "
-                            + "a document without duplicating records in the vector store.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.source('manual-v1').markdown(document)\n"
-                                            + "// id -> manual-v1#0-3f2a1c9d"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "source", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "origem", description = "Identificador da origem do documento."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Document source identifier.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+            parameters = @ParameterDoc(name = "source", description = "Document source identifier."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker source(String source) {
         this.source = source == null ? "" : source.trim();
         return this;
@@ -804,42 +494,17 @@ public class ContextRetrievalChunker {
         return source;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define metadados aplicados a todos os blocos, copiados para o campo `metadata` e prontos a passar "
-                            + "diretamente a `vector.add`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker\n"
-                                            + "    .metadata(_val.map().set('origem', 'manual').set('versao', 3))\n"
-                                            + "    .markdown(documento)"
-                            )
-                    }
+    @MethodDoc(
+            description = "Sets metadata applied to every chunk, copied into the `metadata` field and ready to pass "
+                    + "straight to `vector.add`.",
+            howToUse = @SourceCodeDoc(
+                    code = "const chunks = chunker\n"
+                            + "    .metadata(_val.map().set('source', 'manual').set('version', 3))\n"
+                            + "    .markdown(document)"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets metadata applied to every chunk, copied into the `metadata` field and ready to pass "
-                            + "straight to `vector.add`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker\n"
-                                            + "    .metadata(_val.map().set('source', 'manual').set('version', 3))\n"
-                                            + "    .markdown(document)"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "metadata", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "metadados", description = "Metadados aplicados a todos os blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Metadata applied to every chunk.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A própria instância, para encadear configurações."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The instance itself, to chain configuration calls.")
-    })
+            parameters = @ParameterDoc(name = "metadata", description = "Metadata applied to every chunk."),
+            returnDescription = "The instance itself, to chain configuration calls."
+    )
     public ContextRetrievalChunker metadata(Values metadata) {
         this.metadata = metadata;
         return this;
@@ -853,90 +518,40 @@ public class ContextRetrievalChunker {
     // Chunking
     // ------------------------------------------------------------------
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Divide um documento em blocos, detetando automaticamente se o conteúdo é Markdown ou texto corrido. "
-                            + "É o ponto de entrada a usar quando a origem do conteúdo não é conhecida à partida.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.chunk(conteudo)\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    _log.info(chunk.getString('text'))\n"
-                                            + "}"
-                            )
-                    }
+    @MethodDoc(
+            description = "Splits a document into chunks, automatically detecting whether the content is Markdown or running text. "
+                    + "This is the entry point to use when the content origin is not known upfront.",
+            howToUse = @SourceCodeDoc(
+                    code = "const chunks = chunker.chunk(content)\n"
+                            + "\n"
+                            + "for (const chunk of chunks.listOfValues()) {\n"
+                            + "    _log.info(chunk.getString('text'))\n"
+                            + "}"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Splits a document into chunks, automatically detecting whether the content is Markdown or running text. "
-                            + "This is the entry point to use when the content origin is not known upfront.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.chunk(content)\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    _log.info(chunk.getString('text'))\n"
-                                            + "}"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "content", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "conteudo", description = "Texto a dividir em blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Text to split into chunks.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Lista de blocos. Ver a descrição dos campos em `markdown`."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "List of chunks. See the field descriptions in `markdown`.")
-    })
+            parameters = @ParameterDoc(name = "content", description = "Text to split into chunks."),
+            returnDescription = "List of chunks. See the field descriptions in `markdown`."
+    )
     public Values chunk(String content) {
         return chunk(content, null);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Divide um documento em blocos com opções, detetando automaticamente se o conteúdo é Markdown ou texto corrido.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.chunk(conteudo, _val.map()\n"
-                                            + "    .set('unit', 'tokens')\n"
-                                            + "    .set('chunkSize', 320)\n"
-                                            + "    .set('overlap', 48))"
-                            )
-                    }
+    @MethodDoc(
+            description = "Splits a document into chunks with options, automatically detecting whether the content is Markdown or running text.",
+            howToUse = @SourceCodeDoc(
+                    code = "const chunks = chunker.chunk(content, _val.map()\n"
+                            + "    .set('unit', 'tokens')\n"
+                            + "    .set('chunkSize', 320)\n"
+                            + "    .set('overlap', 48))"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Splits a document into chunks with options, automatically detecting whether the content is Markdown or running text.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.chunk(content, _val.map()\n"
-                                            + "    .set('unit', 'tokens')\n"
-                                            + "    .set('chunkSize', 320)\n"
-                                            + "    .set('overlap', 48))"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "content", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "conteudo", description = "Texto a dividir em blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Text to split into chunks.")
-            }),
-            @ParameterDoc(name = "options", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "opcoes", description = "Opções que sobrepõem a configuração da instância. Ver a lista completa em `markdown`."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Options overriding the instance configuration. See the full list in `markdown`.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Lista de blocos. Ver a descrição dos campos em `markdown`."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "List of chunks. See the field descriptions in `markdown`.")
-    })
+            parameters = {
+                    @ParameterDoc(name = "content", description = "Text to split into chunks."),
+                    @ParameterDoc(
+                            name = "options",
+                            description = "Options overriding the instance configuration. See the full list in `markdown`."
+                    )
+            },
+            returnDescription = "List of chunks. See the field descriptions in `markdown`."
+    )
     public Values chunk(String content, Values options) {
         return process(content, looksLikeMarkdown(content) ? Kind.MARKDOWN : Kind.TEXT, options);
     }
@@ -945,212 +560,95 @@ public class ContextRetrievalChunker {
         return chunk(content, sizeOptions(chunkSize, overlap));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Divide um documento Markdown em blocos, usando a configuração da instância.\n\n"
-                            + "O documento é primeiro segmentado em blocos atómicos, respeitando a marcação: cabeçalhos, parágrafos, "
-                            + "blocos de código, tabelas, listas e citações. Um `# comentário` dentro de um bloco de código nunca é "
-                            + "confundido com um cabeçalho, porque a deteção é feita com estado de marcação. Os blocos são depois "
-                            + "agrupados até ao orçamento, preferindo começar num cabeçalho.\n\n"
-                            + "Cada bloco recebe a árvore de cabeçalhos em vigor, prefixada ao campo `text`, o que melhora "
-                            + "substancialmente a recuperação semântica em documentos com secções aninhadas.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.markdown('# Título\\n\\nConteúdo do documento...')\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    _log.info(chunk.getString('breadcrumb') +' -> '+ chunk.getInt('tokens') +' tokens')\n"
-                                            + "    _log.info(chunk.getString('text'))\n"
-                                            + "}"
-                            )
-                    }
+    @MethodDoc(
+            description = "Splits a Markdown document into chunks, using the instance configuration.\n\n"
+                    + "The document is first segmented into atomic blocks, respecting the markup: headings, paragraphs, "
+                    + "code blocks, tables, lists and quotes. A `# comment` inside a code block is never mistaken for a "
+                    + "heading, because detection is done with markup state. The blocks are then packed up to the budget, "
+                    + "preferring to start at a heading.\n\n"
+                    + "Every chunk carries the heading tree in effect, prepended to the `text` field, which substantially "
+                    + "improves semantic retrieval on documents with nested sections.",
+            howToUse = @SourceCodeDoc(
+                    code = "const chunks = chunker.markdown('# Title\\n\\nDocument content...')\n"
+                            + "\n"
+                            + "for (const chunk of chunks.listOfValues()) {\n"
+                            + "    _log.info(chunk.getString('breadcrumb') +' -> '+ chunk.getInt('tokens') +' tokens')\n"
+                            + "    _log.info(chunk.getString('text'))\n"
+                            + "}"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Splits a Markdown document into chunks, using the instance configuration.\n\n"
-                            + "The document is first segmented into atomic blocks, respecting the markup: headings, paragraphs, "
-                            + "code blocks, tables, lists and quotes. A `# comment` inside a code block is never mistaken for a "
-                            + "heading, because detection is done with markup state. The blocks are then packed up to the budget, "
-                            + "preferring to start at a heading.\n\n"
-                            + "Every chunk carries the heading tree in effect, prepended to the `text` field, which substantially "
-                            + "improves semantic retrieval on documents with nested sections.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.markdown('# Title\\n\\nDocument content...')\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    _log.info(chunk.getString('breadcrumb') +' -> '+ chunk.getInt('tokens') +' tokens')\n"
-                                            + "    _log.info(chunk.getString('text'))\n"
-                                            + "}"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "markdown", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, description = "Texto em formato Markdown a dividir em blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Text in Markdown format to split into chunks.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Lista de blocos, cada um com os campos: `id` (identificador estável, próprio para reindexação idempotente), "
-                            + "`hash` (resumo do conteúdo), `index` e `total` (posição e total), `start` e `end` (posições no texto normalizado), "
-                            + "`length` e `tokens` (tamanho em caracteres e em tokens), `heading` e `headingLevel` (cabeçalho mais próximo e nível), "
-                            + "`path` (lista da árvore de cabeçalhos), `breadcrumb` (a mesma árvore em texto), `sections` (todas as secções que o bloco toca), `header` (cabeçalho de contexto já renderizado), `content` (corpo do bloco), "
-                            + "`context` (nota de recuperação, frases de situação mais termos, preenchida por `contextualize`), `text` (a cadeia a embeber, composta segundo `embed`), `embed` (modo usado), "
-                            + "`type` (`markdown`, `text` ou `pdf`), `blocks` (tipos de bloco presentes), `overlap` (caracteres repetidos do bloco anterior), "
-                            + "`page` (página em que o bloco começa) e `pages` (todas as páginas que o bloco atravessa), ambos apenas em PDF paginado, `metadata` (metadados configurados) e `synthetic` "
-                            + "(verdadeiro quando o corpo não é uma fatia literal da origem, por reabertura de marcação de código ou repetição de cabeçalho de tabela)."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "List of chunks, each with the fields: `id` (stable identifier, suitable for idempotent reindexing), "
-                            + "`hash` (content digest), `index` and `total` (position and total), `start` and `end` (positions in the normalized text), "
-                            + "`length` and `tokens` (size in characters and in tokens), `heading` and `headingLevel` (nearest heading and level), "
-                            + "`path` (heading tree as a list), `breadcrumb` (the same tree as text), `sections` (every section the chunk touches), `header` (the rendered context header), `content` (chunk body), "
-                            + "`context` (retrieval note, situating sentences plus terms, filled in by `contextualize`), `text` (the string to embed, composed according to `embed`), `embed` (the mode used), "
-                            + "`type` (`markdown`, `text` or `pdf`), `blocks` (block types present), `overlap` (characters repeated from the previous chunk), "
-                            + "`page` (the page the chunk starts on) and `pages` (every page the chunk spans), both only on paginated PDF, `metadata` (configured metadata) and `synthetic` "
-                            + "(true when the body is not a literal slice of the source, because a code fence was reopened or a table header repeated)."
-            )
-    })
+            parameters = @ParameterDoc(name = "markdown", description = "Text in Markdown format to split into chunks."),
+            returnDescription = "List of chunks, each with the fields: `id` (stable identifier, suitable for idempotent reindexing), "
+                    + "`hash` (content digest), `index` and `total` (position and total), `start` and `end` (positions in the normalized text), "
+                    + "`length` and `tokens` (size in characters and in tokens), `heading` and `headingLevel` (nearest heading and level), "
+                    + "`path` (heading tree as a list), `breadcrumb` (the same tree as text), `sections` (every section the chunk touches), `header` (the rendered context header), `content` (chunk body), "
+                    + "`context` (retrieval note, situating sentences plus terms, filled in by `contextualize`), `text` (the string to embed, composed according to `embed`), `embed` (the mode used), "
+                    + "`type` (`markdown`, `text` or `pdf`), `blocks` (block types present), `overlap` (characters repeated from the previous chunk), "
+                    + "`page` (the page the chunk starts on) and `pages` (every page the chunk spans), both only on paginated PDF, `metadata` (configured metadata) and `synthetic` "
+                    + "(true when the body is not a literal slice of the source, because a code fence was reopened or a table header repeated)."
+    )
     public Values markdown(String markdown) {
         return process(markdown, Kind.MARKDOWN, null);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Divide um documento Markdown em blocos com tamanho e sobreposição explícitos, na unidade configurada em `unit`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Blocos de 1500 caracteres com sobreposição de 200\n"
-                                            + "const chunks = chunker.markdown(markdown, 1500, 200)"
-                            )
-                    }
+    @MethodDoc(
+            description = "Splits a Markdown document into chunks with explicit size and overlap, in the unit configured with `unit`.",
+            howToUse = @SourceCodeDoc(
+                    code = "// Chunks of 1500 characters with overlap of 200\n"
+                            + "const chunks = chunker.markdown(markdown, 1500, 200)"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Splits a Markdown document into chunks with explicit size and overlap, in the unit configured with `unit`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "// Chunks of 1500 characters with overlap of 200\n"
-                                            + "const chunks = chunker.markdown(markdown, 1500, 200)"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "markdown", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, description = "Texto em formato Markdown a dividir em blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Text in Markdown format to split into chunks.")
-            }),
-            @ParameterDoc(name = "chunkSize", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "tamanhoDoBloco", description = "Tamanho máximo de cada bloco."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Maximum size of each chunk.")
-            }),
-            @ParameterDoc(name = "overlap", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "sobreposicao", description = "Sobreposição entre blocos consecutivos, limitada a metade do tamanho do bloco."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Overlap between consecutive chunks, clamped to half the chunk size.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Lista de blocos. Ver a descrição dos campos em `markdown`."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "List of chunks. See the field descriptions in `markdown`.")
-    })
+            parameters = {
+                    @ParameterDoc(
+                            name = "markdown",
+                            description = "Text in Markdown format to split into chunks."
+                    ),
+                    @ParameterDoc(name = "chunkSize", description = "Maximum size of each chunk."),
+                    @ParameterDoc(
+                            name = "overlap",
+                            description = "Overlap between consecutive chunks, clamped to half the chunk size."
+                    )
+            },
+            returnDescription = "List of chunks. See the field descriptions in `markdown`."
+    )
     public Values markdown(String markdown, int chunkSize, int overlap) {
         return process(markdown, Kind.MARKDOWN, sizeOptions(chunkSize, overlap));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Divide um documento Markdown em blocos com opções, que sobrepõem a configuração da instância apenas nesta chamada.\n\n"
-                            + "Opções aceites: `chunkSize`, `overlap`, `minChunkSize`, `unit` (`chars` ou `tokens`), `embed` (`full`, `context` ou `content`), `encoding`, "
-                            + "`prependHeading`, `headingPath`, `splitOnHeadings`, `stripDataUri`, `stripHtmlComments`, `source` e `metadata`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.markdown(markdown, _val.map()\n"
-                                            + "    .set('unit', 'tokens')\n"
-                                            + "    .set('chunkSize', 320)\n"
-                                            + "    .set('overlap', 48)\n"
-                                            + "    .set('source', 'manual-v1')\n"
-                                            + "    .set('metadata', _val.map().set('idioma', 'pt')))"
-                            )
-                    }
+    @MethodDoc(
+            description = "Splits a Markdown document into chunks with options, overriding the instance configuration for this call only.\n\n"
+                    + "Accepted options: `chunkSize`, `overlap`, `minChunkSize`, `unit` (`chars` or `tokens`), `embed` (`full`, `context` or `content`), `encoding`, "
+                    + "`prependHeading`, `headingPath`, `splitOnHeadings`, `stripDataUri`, `stripHtmlComments`, `source` and `metadata`.",
+            howToUse = @SourceCodeDoc(
+                    code = "const chunks = chunker.markdown(markdown, _val.map()\n"
+                            + "    .set('unit', 'tokens')\n"
+                            + "    .set('chunkSize', 320)\n"
+                            + "    .set('overlap', 48)\n"
+                            + "    .set('source', 'manual-v1')\n"
+                            + "    .set('metadata', _val.map().set('language', 'en')))"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Splits a Markdown document into chunks with options, overriding the instance configuration for this call only.\n\n"
-                            + "Accepted options: `chunkSize`, `overlap`, `minChunkSize`, `unit` (`chars` or `tokens`), `embed` (`full`, `context` or `content`), `encoding`, "
-                            + "`prependHeading`, `headingPath`, `splitOnHeadings`, `stripDataUri`, `stripHtmlComments`, `source` and `metadata`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.markdown(markdown, _val.map()\n"
-                                            + "    .set('unit', 'tokens')\n"
-                                            + "    .set('chunkSize', 320)\n"
-                                            + "    .set('overlap', 48)\n"
-                                            + "    .set('source', 'manual-v1')\n"
-                                            + "    .set('metadata', _val.map().set('language', 'en')))"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "markdown", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, description = "Texto em formato Markdown a dividir em blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Text in Markdown format to split into chunks.")
-            }),
-            @ParameterDoc(name = "options", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "opcoes", description = "Opções que sobrepõem a configuração da instância."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Options overriding the instance configuration.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Lista de blocos. Ver a descrição dos campos em `markdown`."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "List of chunks. See the field descriptions in `markdown`.")
-    })
+            parameters = {
+                    @ParameterDoc(
+                            name = "markdown",
+                            description = "Text in Markdown format to split into chunks."
+                    ),
+                    @ParameterDoc(
+                            name = "options",
+                            description = "Options overriding the instance configuration."
+                    )
+            },
+            returnDescription = "List of chunks. See the field descriptions in `markdown`."
+    )
     public Values markdown(String markdown, Values options) {
         return process(markdown, Kind.MARKDOWN, options);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Divide texto corrido em blocos, agrupando parágrafos inteiros e cortando por frases apenas quando "
-                            + "um parágrafo ultrapassa o orçamento. Títulos numerados, no formato `3.1 Instalação`, são reconhecidos "
-                            + "como cabeçalhos e alimentam a árvore de contexto.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.text(textoSimples)"
-                            )
-                    }
-            ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Splits running text into chunks, packing whole paragraphs and cutting by sentences only when "
-                            + "a paragraph goes over the budget. Numbered titles, in the `3.1 Install` shape, are recognised "
-                            + "as headings and feed the context tree.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const chunks = chunker.text(plainText)"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "text", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "texto", description = "Texto corrido a dividir em blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Running text to split into chunks.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Lista de blocos. Ver a descrição dos campos em `markdown`."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "List of chunks. See the field descriptions in `markdown`.")
-    })
+    @MethodDoc(
+            description = "Splits running text into chunks, packing whole paragraphs and cutting by sentences only when "
+                    + "a paragraph goes over the budget. Numbered titles, in the `3.1 Install` shape, are recognised "
+                    + "as headings and feed the context tree.",
+            howToUse = @SourceCodeDoc(code = "const chunks = chunker.text(plainText)"),
+            parameters = @ParameterDoc(name = "text", description = "Running text to split into chunks."),
+            returnDescription = "List of chunks. See the field descriptions in `markdown`."
+    )
     public Values text(String text) {
         return process(text, Kind.TEXT, null);
     }
@@ -1159,80 +657,37 @@ public class ContextRetrievalChunker {
         return process(text, Kind.TEXT, sizeOptions(chunkSize, overlap));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Divide texto corrido em blocos com opções. Ver a lista de opções aceites em `markdown`.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Splits running text into chunks with options. See the accepted options in `markdown`.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "text", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "texto", description = "Texto corrido a dividir em blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Running text to split into chunks.")
-            }),
-            @ParameterDoc(name = "options", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "opcoes", description = "Opções que sobrepõem a configuração da instância."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Options overriding the instance configuration.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Lista de blocos. Ver a descrição dos campos em `markdown`."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "List of chunks. See the field descriptions in `markdown`.")
-    })
+    @MethodDoc(
+            description = "Splits running text into chunks with options. See the accepted options in `markdown`.",
+            parameters = {
+                    @ParameterDoc(name = "text", description = "Running text to split into chunks."),
+                    @ParameterDoc(
+                            name = "options",
+                            description = "Options overriding the instance configuration."
+                    )
+            },
+            returnDescription = "List of chunks. See the field descriptions in `markdown`."
+    )
     public Values text(String text, Values options) {
         return process(text, Kind.TEXT, options);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Divide texto extraído de um PDF em blocos, aplicando antes a limpeza específica desta origem: "
-                            + "junção de palavras cortadas por hífen no fim da linha, remoção de cabeçalhos e rodapés repetidos entre "
-                            + "páginas, e remoção de linhas que são apenas o número da página. Quando o texto traz separadores de "
-                            + "página, cada bloco recebe também o campo `page`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const texto = _pdf.toText(_storage.filesystem('server', 'docs', 'manual.pdf'))\n"
-                                            + "const chunks = chunker.source('manual.pdf').pdf(texto)\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    _log.info('Página '+ chunk.getInt('page') +': '+ chunk.getString('content'))\n"
-                                            + "}"
-                            )
-                    }
+    @MethodDoc(
+            description = "Splits text extracted from a PDF into chunks, first applying the cleanup specific to this source: "
+                    + "joining words hyphenated at the end of a line, removing headers and footers repeated across pages, "
+                    + "and removing lines that are just the page number. When the text carries page separators, each chunk "
+                    + "also gets the `page` field.",
+            howToUse = @SourceCodeDoc(
+                    code = "const text = _pdf.toText(_storage.filesystem('server', 'docs', 'manual.pdf'))\n"
+                            + "const chunks = chunker.source('manual.pdf').pdf(text)\n"
+                            + "\n"
+                            + "for (const chunk of chunks.listOfValues()) {\n"
+                            + "    _log.info('Page '+ chunk.getInt('page') +': '+ chunk.getString('content'))\n"
+                            + "}"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Splits text extracted from a PDF into chunks, first applying the cleanup specific to this source: "
-                            + "joining words hyphenated at the end of a line, removing headers and footers repeated across pages, "
-                            + "and removing lines that are just the page number. When the text carries page separators, each chunk "
-                            + "also gets the `page` field.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const text = _pdf.toText(_storage.filesystem('server', 'docs', 'manual.pdf'))\n"
-                                            + "const chunks = chunker.source('manual.pdf').pdf(text)\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    _log.info('Page '+ chunk.getInt('page') +': '+ chunk.getString('content'))\n"
-                                            + "}"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "pdfText", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "textoDoPdf", description = "Texto extraído de um PDF."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Text extracted from a PDF.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Lista de blocos. Ver a descrição dos campos em `markdown`."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "List of chunks. See the field descriptions in `markdown`.")
-    })
+            parameters = @ParameterDoc(name = "pdfText", description = "Text extracted from a PDF."),
+            returnDescription = "List of chunks. See the field descriptions in `markdown`."
+    )
     public Values pdf(String pdfText) {
         return process(pdfText, Kind.PDF, null);
     }
@@ -1241,30 +696,17 @@ public class ContextRetrievalChunker {
         return process(pdfText, Kind.PDF, sizeOptions(chunkSize, overlap));
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Divide texto extraído de um PDF em blocos com opções. Ver a lista de opções aceites em `markdown`.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Splits text extracted from a PDF into chunks with options. See the accepted options in `markdown`.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "pdfText", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "textoDoPdf", description = "Texto extraído de um PDF."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Text extracted from a PDF.")
-            }),
-            @ParameterDoc(name = "options", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "opcoes", description = "Opções que sobrepõem a configuração da instância."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Options overriding the instance configuration.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Lista de blocos. Ver a descrição dos campos em `markdown`."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "List of chunks. See the field descriptions in `markdown`.")
-    })
+    @MethodDoc(
+            description = "Splits text extracted from a PDF into chunks with options. See the accepted options in `markdown`.",
+            parameters = {
+                    @ParameterDoc(name = "pdfText", description = "Text extracted from a PDF."),
+                    @ParameterDoc(
+                            name = "options",
+                            description = "Options overriding the instance configuration."
+                    )
+            },
+            returnDescription = "List of chunks. See the field descriptions in `markdown`."
+    )
     public Values pdf(String pdfText, Values options) {
         return process(pdfText, Kind.PDF, options);
     }
@@ -1273,66 +715,28 @@ public class ContextRetrievalChunker {
     // Token counting
     // ------------------------------------------------------------------
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Conta os tokens de um texto com a codificação configurada em `encoding`, usando o mesmo algoritmo BPE "
-                            + "dos modelos. Útil para orçamentar prompts e para verificar que um bloco cabe no limite do modelo de embeddings.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "_log.info('Tokens: '+ chunker.countTokens(texto))"
-                            )
-                    }
-            ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Counts the tokens of a text with the encoding configured in `encoding`, using the same BPE algorithm "
-                            + "the models use. Useful to budget prompts and to check that a chunk fits the embedding model limit.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "_log.info('Tokens: '+ chunker.countTokens(text))"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "text", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "texto", description = "Texto a medir."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Text to measure.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Número de tokens do texto."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "Number of tokens in the text.")
-    })
+    @MethodDoc(
+            description = "Counts the tokens of a text with the encoding configured in `encoding`, using the same BPE algorithm "
+                    + "the models use. Useful to budget prompts and to check that a chunk fits the embedding model limit.",
+            howToUse = @SourceCodeDoc(code = "_log.info('Tokens: '+ chunker.countTokens(text))"),
+            parameters = @ParameterDoc(name = "text", description = "Text to measure."),
+            returnDescription = "Number of tokens in the text."
+    )
     public int countTokens(String text) {
         return countTokens(text, encoding);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Conta os tokens de um texto com uma codificação específica, ou com a codificação deduzida do nome de um modelo.",
-                    howToUse = {}
-                ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Counts the tokens of a text with a specific encoding, or with the encoding inferred from a model name.",
-                    howToUse = {}
-                )
-    }, parameters = {
-            @ParameterDoc(name = "text", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "texto", description = "Texto a medir."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Text to measure.")
-            }),
-            @ParameterDoc(name = "encoding", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "codificacao", description = "Nome da codificação, como `cl100k_base` ou `o200k_base`, ou nome de um modelo."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Encoding name, such as `cl100k_base` or `o200k_base`, or a model name.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "Número de tokens do texto."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "Number of tokens in the text.")
-    })
+    @MethodDoc(
+            description = "Counts the tokens of a text with a specific encoding, or with the encoding inferred from a model name.",
+            parameters = {
+                    @ParameterDoc(name = "text", description = "Text to measure."),
+                    @ParameterDoc(
+                            name = "encoding",
+                            description = "Encoding name, such as `cl100k_base` or `o200k_base`, or a model name."
+                    )
+            },
+            returnDescription = "Number of tokens in the text."
+    )
     public int countTokens(String text, String encoding) {
         if (text == null || text.isEmpty()) {
             return 0;
@@ -1349,142 +753,73 @@ public class ContextRetrievalChunker {
     // Contextual retrieval
     // ------------------------------------------------------------------
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Preenche o campo `context` de cada bloco com uma nota de recuperação, gerada pelo modelo a partir do "
-                            + "documento completo, e reconstrói o campo `text` com essa nota incluída. É a técnica de *contextual "
-                            + "retrieval*: um bloco que diz apenas \"o valor subiu 3%\" passa a dizer também de que empresa e de que "
-                            + "trimestre se trata, o que reduz muito as falhas de recuperação.\n\n"
-                            + "A nota tem duas partes, porque uma pesquisa chega em duas formas. Duas ou três frases situam o bloco "
-                            + "nomeando o produto, a tarefa e as condições que o bloco dá como garantidas, para responder a quem "
-                            + "descreve o problema por palavras suas. A seguir, uma linha de termos reúne o vocabulário exato: nomes, "
-                            + "identificadores, chaves de configuração, comandos, códigos de erro, siglas com o respetivo significado, "
-                            + "sinónimos e, em documentos que não estejam em inglês, o termo inglês ao lado do original. É isto que "
-                            + "encontra quem cola uma mensagem de erro ou o nome de um parâmetro.\n\n"
-                            + "É uma operação paga: faz uma chamada ao modelo por bloco. Correr apenas na fase de ingestão, nunca por pedido.\n\n"
-                            + "As chamadas são sequenciais de propósito, porque o `Client` mantém estado de sessão e de contabilização "
-                            + "de tokens que não é seguro partilhar entre chamadas em paralelo. Um erro num bloco não interrompe os "
-                            + "restantes: fica registado no log, o `context` desse bloco fica vazio e o processamento continua.\n\n"
-                            + "Opções aceites: `model`, `temperature` (0 por omissão, para o resultado ser reproduzível), "
-                            + "`documentMaxChars` (trunca documentos muito grandes), `template` (marcadores `{document}`, `{chunk}`, `{breadcrumb}` e `{heading}`), `system` (mensagem de sistema), "
-                            + "`skipIfPresent` (não repete blocos que já tenham contexto) e `failFast`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const client = _ai.client()\n"
-                                            + "const chunks = chunker.markdown(documento)\n"
-                                            + "\n"
-                                            + "chunker.contextualize(client, documento, chunks)\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    _log.info(chunk.getString('context'))\n"
-                                            + "    // text já inclui o contexto, é o que se deve embeber\n"
-                                            + "}"
-                            )
-                    }
+    @MethodDoc(
+            description = "Fills the `context` field of each chunk with a retrieval note, generated by the model from the whole "
+                    + "document, and rebuilds the `text` field with that note included. This is the "
+                    + "*contextual retrieval* technique: a chunk that only says \"the value went up 3%\" also comes to say "
+                    + "which company and which quarter it is about, which greatly reduces retrieval misses.\n\n"
+                    + "The note has two parts, because a query arrives in two shapes. Two or three sentences situate the chunk "
+                    + "by naming the product, the task and the conditions it takes for granted, which answers whoever describes "
+                    + "the problem in their own words. Then a line of terms gathers the exact vocabulary: names, identifiers, "
+                    + "configuration keys, commands, error codes, acronyms with what they stand for, synonyms and, on documents "
+                    + "not written in English, the English term next to the original. That is what finds whoever pastes an error "
+                    + "message or the name of a parameter.\n\n"
+                    + "It is a paid operation: it makes one model call per chunk. Run it during ingestion only, never per request.\n\n"
+                    + "The calls are sequential on purpose, because `Client` keeps session and token accounting state that is "
+                    + "not safe to share across parallel calls. An error on one chunk does not stop the rest: it is logged, "
+                    + "that chunk's `context` stays empty and processing continues.\n\n"
+                    + "Accepted options: `model`, `temperature` (0 by default, so the result is reproducible), "
+                    + "`documentMaxChars` (truncates very large documents), `template` (placeholders `{document}`, `{chunk}`, `{breadcrumb}` and `{heading}`), `system` (system message), "
+                    + "`skipIfPresent` (does not redo chunks that already have context) and `failFast`.",
+            howToUse = @SourceCodeDoc(
+                    code = "const client = _ai.client()\n"
+                            + "const chunks = chunker.markdown(document)\n"
+                            + "\n"
+                            + "chunker.contextualize(client, document, chunks)\n"
+                            + "\n"
+                            + "for (const chunk of chunks.listOfValues()) {\n"
+                            + "    _log.info(chunk.getString('context'))\n"
+                            + "    // text already includes the context, it is what should be embedded\n"
+                            + "}"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Fills the `context` field of each chunk with a retrieval note, generated by the model from the whole "
-                            + "document, and rebuilds the `text` field with that note included. This is the "
-                            + "*contextual retrieval* technique: a chunk that only says \"the value went up 3%\" also comes to say "
-                            + "which company and which quarter it is about, which greatly reduces retrieval misses.\n\n"
-                            + "The note has two parts, because a query arrives in two shapes. Two or three sentences situate the chunk "
-                            + "by naming the product, the task and the conditions it takes for granted, which answers whoever describes "
-                            + "the problem in their own words. Then a line of terms gathers the exact vocabulary: names, identifiers, "
-                            + "configuration keys, commands, error codes, acronyms with what they stand for, synonyms and, on documents "
-                            + "not written in English, the English term next to the original. That is what finds whoever pastes an error "
-                            + "message or the name of a parameter.\n\n"
-                            + "It is a paid operation: it makes one model call per chunk. Run it during ingestion only, never per request.\n\n"
-                            + "The calls are sequential on purpose, because `Client` keeps session and token accounting state that is "
-                            + "not safe to share across parallel calls. An error on one chunk does not stop the rest: it is logged, "
-                            + "that chunk's `context` stays empty and processing continues.\n\n"
-                            + "Accepted options: `model`, `temperature` (0 by default, so the result is reproducible), "
-                            + "`documentMaxChars` (truncates very large documents), `template` (placeholders `{document}`, `{chunk}`, `{breadcrumb}` and `{heading}`), `system` (system message), "
-                            + "`skipIfPresent` (does not redo chunks that already have context) and `failFast`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const client = _ai.client()\n"
-                                            + "const chunks = chunker.markdown(document)\n"
-                                            + "\n"
-                                            + "chunker.contextualize(client, document, chunks)\n"
-                                            + "\n"
-                                            + "for (const chunk of chunks.listOfValues()) {\n"
-                                            + "    _log.info(chunk.getString('context'))\n"
-                                            + "    // text already includes the context, it is what should be embedded\n"
-                                            + "}"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "client", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "cliente", description = "Cliente de IA usado para gerar o contexto."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "AI client used to generate the context.")
-            }),
-            @ParameterDoc(name = "document", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "documento", description = "Documento completo, o mesmo que originou os blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "The whole document, the same one the chunks came from.")
-            }),
-            @ParameterDoc(name = "chunks", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "blocos", description = "Lista de blocos devolvida por `markdown`, `text`, `pdf` ou `chunk`."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "List of chunks returned by `markdown`, `text`, `pdf` or `chunk`.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A mesma lista de blocos, com `context` e `text` atualizados."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The same list of chunks, with `context` and `text` updated.")
-    })
+            parameters = {
+                    @ParameterDoc(name = "client", description = "AI client used to generate the context."),
+                    @ParameterDoc(
+                            name = "document",
+                            description = "The whole document, the same one the chunks came from."
+                    ),
+                    @ParameterDoc(
+                            name = "chunks",
+                            description = "List of chunks returned by `markdown`, `text`, `pdf` or `chunk`."
+                    )
+            },
+            returnDescription = "The same list of chunks, with `context` and `text` updated."
+    )
     public Values contextualize(Client client, String document, Values chunks) {
         return contextualize(client, document, chunks, null);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Preenche o campo `context` de cada bloco com opções. Ver a descrição completa e a lista de opções em `contextualize`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "chunker.contextualize(client, documento, chunks, _val.map()\n"
-                                            + "    .set('model', 'gpt-4o-mini')\n"
-                                            + "    .set('documentMaxChars', 40000))"
-                            )
-                    }
+    @MethodDoc(
+            description = "Fills the `context` field of each chunk with options. See the full description and option list in `contextualize`.",
+            howToUse = @SourceCodeDoc(
+                    code = "chunker.contextualize(client, document, chunks, _val.map()\n"
+                            + "    .set('model', 'gpt-4o-mini')\n"
+                            + "    .set('documentMaxChars', 40000))"
             ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Fills the `context` field of each chunk with options. See the full description and option list in `contextualize`.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "chunker.contextualize(client, document, chunks, _val.map()\n"
-                                            + "    .set('model', 'gpt-4o-mini')\n"
-                                            + "    .set('documentMaxChars', 40000))"
-                            )
-                    }
-            )
-    }, parameters = {
-            @ParameterDoc(name = "client", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "cliente", description = "Cliente de IA usado para gerar o contexto."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "AI client used to generate the context.")
-            }),
-            @ParameterDoc(name = "document", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "documento", description = "Documento completo, o mesmo que originou os blocos."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "The whole document, the same one the chunks came from.")
-            }),
-            @ParameterDoc(name = "chunks", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "blocos", description = "Lista de blocos devolvida por `markdown`, `text`, `pdf` ou `chunk`."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "List of chunks returned by `markdown`, `text`, `pdf` or `chunk`.")
-            }),
-            @ParameterDoc(name = "options", translations = {
-                    @ParameterTranslationDoc(language = LanguageDoc.PT, name = "opcoes", description = "Opções da geração de contexto."),
-                    @ParameterTranslationDoc(language = LanguageDoc.EN, description = "Context generation options.")
-            })
-    }, returns = {
-            @ReturnTranslationDoc(language = LanguageDoc.PT, description = "A mesma lista de blocos, com `context` e `text` atualizados."),
-            @ReturnTranslationDoc(language = LanguageDoc.EN, description = "The same list of chunks, with `context` and `text` updated.")
-    })
+            parameters = {
+                    @ParameterDoc(name = "client", description = "AI client used to generate the context."),
+                    @ParameterDoc(
+                            name = "document",
+                            description = "The whole document, the same one the chunks came from."
+                    ),
+                    @ParameterDoc(
+                            name = "chunks",
+                            description = "List of chunks returned by `markdown`, `text`, `pdf` or `chunk`."
+                    ),
+                    @ParameterDoc(name = "options", description = "Context generation options.")
+            },
+            returnDescription = "The same list of chunks, with `context` and `text` updated."
+    )
     public Values contextualize(Client client, String document, Values chunks, Values options) {
         if (chunks == null || chunks.isEmpty()) {
             return chunks;

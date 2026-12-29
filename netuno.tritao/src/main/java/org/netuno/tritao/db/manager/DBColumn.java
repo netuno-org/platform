@@ -34,25 +34,19 @@ import org.netuno.tritao.db.DBError;
  * Database Column Management
  * @author Eduardo Fonseca Velasques - @eduveks
  */
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language=LanguageDoc.PT,
-                title = "DBColumn",
-                introduction = "Realiza a manipulação de colunas em base de dados.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "if (!_db.checkExists().column(\"client\", \"description\")) {\n"
-                                + "    _db.column().rename(\n"
-                                + "        \"client\", // Tabela\n"
-                                + "        \"description\", // Nome Antigo\n"
-                                + "        \"name\" // Novo Nome\n"
-                                + "    );\n"
-                                + "}"
-                        )
-                }
+@LibraryDoc(
+        title = "DBColumn",
+        introduction = "Performs the manipulation of columns in the database.",
+        howToUse = @SourceCodeDoc(
+                code = "if (!_db.checkExists().column(\"client\", \"description\")) {\n"
+                        + "    _db.column().rename(\n"
+                        + "        \"client\", // Table\n"
+                        + "        \"description\", // Old Name\n"
+                        + "        \"name\" // New Name\n"
+                        + "    );\n"
+                        + "}"
         )
-})
+)
 public class DBColumn extends ManagerBase {
 
     public enum Type {

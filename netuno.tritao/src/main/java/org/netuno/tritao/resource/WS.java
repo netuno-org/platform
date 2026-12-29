@@ -41,20 +41,10 @@ import org.netuno.tritao.resource.util.ResourceException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "ws")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "WebSocket",
-                introduction = "Gestão das conexões e comunicação com os clientes.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "WebSocket",
-                introduction = "Management of connections and communication with customers.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "WebSocket",
+        introduction = "Management of connections and communication with clients."
+)
 public class WS extends ResourceBase {
     private static Logger logger = LogManager.getLogger(WS.class);
     
@@ -797,20 +787,10 @@ public class WS extends ResourceBase {
         broadcastBinary(endpointName, "", content);
     }
 
-    @LibraryDoc(translations = {
-            @LibraryTranslationDoc(
-                    language = LanguageDoc.PT,
-                    title = "WSMessage",
-                    introduction = "Objeto que contém os detalhes das mensagens obtidas através dos clientes nas conexões via WebSocket.",
-                    howToUse = {}
-            ),
-            @LibraryTranslationDoc(
-                    language = LanguageDoc.EN,
-                    title = "WSMessage",
-                    introduction = "Object containing the details of messages obtained through clients in WebSocket connections.",
-                    howToUse = {}
-            )
-    })
+    @LibraryDoc(
+            title = "WSMessage",
+            introduction = "Object containing the details of messages obtained through clients in WebSocket connections."
+    )
     public class WSMessage {
         public String service = null;
         

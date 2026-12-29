@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 @Target({ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface MethodTranslationDoc {
-    LanguageDoc language();
+    LanguageDoc language() default LanguageDoc.EN;
     String description();
     SourceCodeDoc[] howToUse();
 }

@@ -25,48 +25,22 @@ import org.netuno.tritao.resource.Resource;
  * Manages the dynamic build of OpenAPI Schema.
  * @author Eduardo Fonseca Velasques - @eduveks
  */
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language= LanguageDoc.PT,
-                title = "DataSchema",
-                introduction = "Gere a construção dinâmica do OpenAPI Schema e é utilizada nos scripts que ficam em `server/services/_schema`.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "if (_dataSchema.isMethod('POST')) {\n" +
-                                        "    _dataSchema.getValues('properties')\n" +
-                                        "        .set(\n" +
-                                        "            'uid',\n" +
-                                        "            _val.map()\n" +
-                                        "                .set('type', 'uid')\n" +
-                                        "        )\n" +
-                                        "    _dataSchema.getValues('required')\n" +
-                                        "        .add('uid')\n"+
-                                        "}"
-                        )
-                }
-        ),
-        @LibraryTranslationDoc(
-                language= LanguageDoc.EN,
-                title = "DataSchema",
-                introduction = "Manages the dynamic build of OpenAPI Schema and is used in scripts that are in `server/services/_schema`.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "if (_dataSchema.isMethod('POST')) {\n" +
-                                        "    _dataSchema.getValues('properties')\n" +
-                                        "        .set(\n" +
-                                        "            'uid',\n" +
-                                        "            _val.map()\n" +
-                                        "                .set('type', 'uid')\n" +
-                                        "        )\n" +
-                                        "    _dataSchema.getValues('required')\n" +
-                                        "        .add('uid')\n"+
-                                        "}"
-                        )
-                }
+@LibraryDoc(
+        title = "DataSchema",
+        introduction = "Manages the dynamic build of OpenAPI Schema and is used in scripts that are in `server/services/_schema`.",
+        howToUse = @SourceCodeDoc(
+                code = "if (_dataSchema.isMethod('POST')) {\n" +
+                        "    _dataSchema.getValues('properties')\n" +
+                        "        .set(\n" +
+                        "            'uid',\n" +
+                        "            _val.map()\n" +
+                        "                .set('type', 'uid')\n" +
+                        "        )\n" +
+                        "    _dataSchema.getValues('required')\n" +
+                        "        .add('uid')\n"+
+                        "}"
         )
-})
+)
 public class DataSchema extends Values {
     public String method = "";
     public String service = "";

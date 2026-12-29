@@ -31,20 +31,10 @@ import org.netuno.tritao.hili.Hili;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "res")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Res",
-                introduction = "Permite realizar a manipulação da resposta HTTP.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Res",
-                introduction = "Allows you to manipulate the HTTP response.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Res",
+        introduction = "Allows you to manipulate the HTTP response."
+)
 public class Res extends ResourceBaseValues {
 
     public Values cookies = getProteu().getResponseCookie();
@@ -73,23 +63,17 @@ public class Res extends ResourceBaseValues {
         return getProteu().getResponseHeaderStatus().getCode();
     }
 
-    @MethodDoc(translations = {
-    }, parameters = {
-        @ParameterDoc(name = "httpStatus", translations = {
-        })
-    }, returns = {
-    })
+    @MethodDoc(
+            parameters = @ParameterDoc(name = "httpStatus")
+    )
     public Res status(int httpStatus) {
         getProteu().setResponseHeader(Proteu.HTTPStatus.fromCode(httpStatus));
         return this;
     }
 
-    @MethodDoc(translations = {
-    }, parameters = {
-        @ParameterDoc(name = "httpStatus", translations = {
-        })
-    }, returns = {
-    })
+    @MethodDoc(
+            parameters = @ParameterDoc(name = "httpStatus")
+    )
     public Res status(Proteu.HTTPStatus httpStatus) {
         getProteu().setResponseHeader(httpStatus);
         return this;
@@ -99,12 +83,9 @@ public class Res extends ResourceBaseValues {
         return getProteu().getRequestHeaderContentType();
     }
 
-    @MethodDoc(translations = {
-    }, parameters = {
-        @ParameterDoc(name = "contentType", translations = {
-        })
-    }, returns = {
-    })
+    @MethodDoc(
+            parameters = @ParameterDoc(name = "contentType")
+    )
     public Res contentType(String contentType) {
         getProteu().setResponseHeaderContentType(contentType);
         return this;
@@ -155,12 +136,9 @@ public class Res extends ResourceBaseValues {
         return this;
     }
 
-    @MethodDoc(translations = {
-    }, parameters = {
-        @ParameterDoc(name = "time", translations = {
-        })
-    }, returns = {
-    })
+    @MethodDoc(
+            parameters = @ParameterDoc(name = "time")
+    )
     public Res cache(int time) {
         getProteu().setResponseHeaderCache(time);
         return this;
@@ -171,12 +149,9 @@ public class Res extends ResourceBaseValues {
         return this;
     }
 
-    @MethodDoc(translations = {
-    }, parameters = {
-        @ParameterDoc(name = "fileName", translations = {
-        })
-    }, returns = {
-    })
+    @MethodDoc(
+            parameters = @ParameterDoc(name = "fileName")
+    )
     public Res downloadFile(String fileName) {
         getProteu().setResponseHeaderDownloadFile(fileName);
         return this;

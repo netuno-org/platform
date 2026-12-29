@@ -66,22 +66,11 @@ import java.net.MalformedURLException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "pdf")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "PDF",
-                introduction = "Permite ler, criar e alterar arquivos PDF.\n\n" +
-                        "É utilizado a biblioteca [iText](https://itextpdf.com/) para gerar os PDFs.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "PDF",
-                introduction = "Allows you to read, create and modify PDF files.\n\n" +
-                        "The [iText](https://itextpdf.com/) library is used to generate PDFs.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "PDF",
+        introduction = "Allows you to read, create and modify PDF files.\n\n" +
+                "The [iText](https://itextpdf.com/) library is used to generate PDFs."
+)
 public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtract, PDFToImage, HTMLToPDF {
     private static org.apache.logging.log4j.Logger logger = LogManager.getLogger(PDF.class);
 
@@ -94,267 +83,92 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         super(proteu, hili);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um novo objeto de recurso para a construção de PDFs.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const pdf = _pdf.init();"
-                            )
-                    }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a new resource object to build PDFs.",
-                    howToUse = {
-                            @SourceCodeDoc(
-                                    type = SourceCodeTypeDoc.JavaScript,
-                                    code = "const pdf = _pdf.init();"
-                            )
-                    })
-    },
-    parameters = {},
-    returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Nova instância do recurso PDF."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "New instance of the PDF resource."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a new resource object to build PDFs.",
+            howToUse = @SourceCodeDoc(code = "const pdf = _pdf.init();"),
+            returnDescription = "New instance of the PDF resource."
+    )
     public PDF init() {
         return new PDF(getProteu(), getHili());
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém o objecto PdfWriter do iText para a escrita dos bytes do arquivo PDF.",
-                    howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Gets the PdfWriter object of the iText to bytes write in the PDF file.",
-                    howToUse = {}
-            )
-    },
-    parameters = {},
-    returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Gere a escrita dos bytes do arquivo PDF."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Manage the bytes write in the PDF file."
-            )
-    })
+    @MethodDoc(
+            description = "Gets the iText PdfWriter object for writing the bytes of the PDF file.",
+            returnDescription = "Manages the writing of bytes in the PDF file."
+    )
     public PdfWriter getPdfWriter() {
         return writer;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém o objecto PdfDocument do iText para a construção do documento PDF.",
-                    howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Gets the PdfDocument object of the iText to build the PDf document.",
-                    howToUse = {}
-            )
-    },
-    parameters = {},
-    returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Gere a construção do documento PDF."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Manage the PDF document build."
-            )
-    })
+    @MethodDoc(
+            description = "Gets the iText PdfDocument object for building the PDF document.",
+            returnDescription = "Manages the building of the PDF document."
+    )
     public PdfDocument getPdfDocument() {
         return pdfDocument;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém o objecto PdfReader do iText para a leitura do documento PDF.",
-                    howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Gets the PdfReader object of the iText to read the PDF document.",
-                    howToUse = {}
-            )
-    }, parameters = {}, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Gere a leitura de documento PDF."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Manage the PDF document read."
-            )
-    })
+    @MethodDoc(
+            description = "Gets the iText PdfReader object for reading the PDF document.",
+            returnDescription = "Manages the reading of the PDF document."
+    )
     public PdfReader getPdfReader() {
         return reader;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém o objecto Document do iText para a estrutura do documento PDF.",
-                    howToUse = {}
-            )
-    }, parameters = {}, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Gere a estrutura do documento."
-            )
-    })
+    @MethodDoc(
+            description = "Gets the iText Document object for the PDF document structure.",
+            returnDescription = "Manages the document structure."
+    )
     public Document getDocument() {
         return document;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Define o objeto de documento PDF do iText.",
-                    howToUse = {}
-            ),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Sets the PDF document object of the iText.",
-                    howToUse = {}
-            )
-    }, parameters = {
-        @ParameterDoc(name = "document", translations = {
-            @ParameterTranslationDoc(
-                    language=LanguageDoc.PT,
-                    name = "documento",
-                    description = "Objeto de documento do iText."
-            ),
-            @ParameterTranslationDoc(
-                    language=LanguageDoc.EN,
-                    description = "Document object of the iText."
-            )
-        })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "A instância atual do recurso PDF."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The current instance of the PDF resource."
-            )
-    })
+    @MethodDoc(
+            description = "Sets the iText PDF document object.",
+            parameters = @ParameterDoc(name = "document", description = "iText document object."),
+            returnDescription = "The current instance of the PDF resource."
+    )
     public PDF setDocument(Document document) {
         this.document = document;
         return this;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém definição de tamanho de página, códigos de páginas suportados:<br/>"+
-                        "<ul>"+
-                        "<li>A0</li>"+
-                        "<li>A1</li>"+
-                        "<li>A2</li>"+
-                        "<li>A3</li>"+
-                        "<li>A4</li>"+
-                        "<li>A5</li>"+
-                        "<li>A6</li>"+
-                        "<li>A7</li>"+
-                        "<li>A8</li>"+
-                        "<li>A9</li>"+
-                        "<li>A10</li>"+
-                        "<li>B0</li>"+
-                        "<li>B1</li>"+
-                        "<li>B2</li>"+
-                        "<li>B3</li>"+
-                        "<li>B4</li>"+
-                        "<li>B5</li>"+
-                        "<li>B6</li>"+
-                        "<li>B7</li>"+
-                        "<li>B8</li>"+
-                        "<li>B9</li>"+
-                        "<li>B10</li>"+
-                        "<li>default</li>"+
-                        "<li>executive</li>"+
-                        "<li>ledger</li>"+
-                        "<li>legal</li>"+
-                        "<li>letter</li>"+
-                        "<li>tabloid</li>"+
-                        "</ul>",
-                    howToUse = {
-                    }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Gets page size definition, pages codes supported:<br/>"+
-                        "<ul>"+
-                        "<li>A0</li>"+
-                        "<li>A1</li>"+
-                        "<li>A2</li>"+
-                        "<li>A3</li>"+
-                        "<li>A4</li>"+
-                        "<li>A5</li>"+
-                        "<li>A6</li>"+
-                        "<li>A7</li>"+
-                        "<li>A8</li>"+
-                        "<li>A9</li>"+
-                        "<li>A10</li>"+
-                        "<li>B0</li>"+
-                        "<li>B1</li>"+
-                        "<li>B2</li>"+
-                        "<li>B3</li>"+
-                        "<li>B4</li>"+
-                        "<li>B5</li>"+
-                        "<li>B6</li>"+
-                        "<li>B7</li>"+
-                        "<li>B8</li>"+
-                        "<li>B9</li>"+
-                        "<li>B10</li>"+
-                        "<li>default</li>"+
-                        "<li>executive</li>"+
-                        "<li>ledger</li>"+
-                        "<li>legal</li>"+
-                        "<li>letter</li>"+
-                        "<li>tabloid</li>"+
-                        "</ul>",
-                    howToUse = {
-                    })
-    }, parameters = {
-        @ParameterDoc(name = "page", translations = {
-            @ParameterTranslationDoc(
-                    language=LanguageDoc.PT,
-                    name = "pagina",
-                    description = "Código do tipo de página."
-            ),
-            @ParameterTranslationDoc(
-                    language=LanguageDoc.EN,
-                    description = "Page type code."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Definição da página."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Page definition."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the page size definition, supported page codes:<br/>"+
+                    "<ul>"+
+                    "<li>A0</li>"+
+                    "<li>A1</li>"+
+                    "<li>A2</li>"+
+                    "<li>A3</li>"+
+                    "<li>A4</li>"+
+                    "<li>A5</li>"+
+                    "<li>A6</li>"+
+                    "<li>A7</li>"+
+                    "<li>A8</li>"+
+                    "<li>A9</li>"+
+                    "<li>A10</li>"+
+                    "<li>B0</li>"+
+                    "<li>B1</li>"+
+                    "<li>B2</li>"+
+                    "<li>B3</li>"+
+                    "<li>B4</li>"+
+                    "<li>B5</li>"+
+                    "<li>B6</li>"+
+                    "<li>B7</li>"+
+                    "<li>B8</li>"+
+                    "<li>B9</li>"+
+                    "<li>B10</li>"+
+                    "<li>default</li>"+
+                    "<li>executive</li>"+
+                    "<li>ledger</li>"+
+                    "<li>legal</li>"+
+                    "<li>letter</li>"+
+                    "<li>tabloid</li>"+
+                    "</ul>",
+            parameters = @ParameterDoc(name = "page", description = "Page type code."),
+            returnDescription = "Page definition."
+    )
     public PageSize pageSize(String page) {
         try {
             return (PageSize)PageSize.class.getDeclaredField(page.toUpperCase()).get(PageSize.class);
@@ -363,120 +177,38 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém a definição do tamanho da página atráves da largura e altura.",
-                    howToUse = {
-                    }),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Gets the page size definition from the width and height.",
-                    howToUse = {
-                    })
-    }, parameters = {
-        @ParameterDoc(name = "width", translations = {
-                @ParameterTranslationDoc(
-                        language=LanguageDoc.PT,
-                        name = "largura",
-                        description = "Largura da página."
-                ),
-                @ParameterTranslationDoc(
-                        language=LanguageDoc.EN,
-                        description = "Width of the page."
-                )
-        }),
-        @ParameterDoc(name = "height", translations = {
-                @ParameterTranslationDoc(
-                        language=LanguageDoc.PT,
-                        name = "altura",
-                        description = "Altura da página."
-                ),
-                @ParameterTranslationDoc(
-                        language=LanguageDoc.EN,
-                        description = "Height of the page."
-                )
-        })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Definição da página."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Page Definition."
-            )
-    })
+    @MethodDoc(
+            description = "Gets the page size definition from the width and height.",
+            parameters = {
+                    @ParameterDoc(name = "width", description = "Width of the page."),
+                    @ParameterDoc(name = "height", description = "Height of the page.")
+            },
+            returnDescription = "Page definition."
+    )
     public PageSize pageSize(float width, float height) {
         return new PageSize(width, height);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um novo documento.",
-                    howToUse = {
-                    })
-    }, parameters = {}, returns = {})
+    @MethodDoc(
+            description = "Creates a new document."
+    )
     public Document newDocument() {
         return newDocument(PageSize.A4);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um novo documento PDF com tamanho de página A4.",
-                    howToUse = {
-                    }),
-            @MethodTranslationDoc(
-            language = LanguageDoc.EN,
+    @MethodDoc(
             description = "Creates a new PDF document with A4 page size.",
-            howToUse = {})
-    }, parameters = {}, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um novo documento com o tamanho de página A4."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns PDF document with the page size A4."
-            )
-    })
+            returnDescription = "Returns a new document with A4 page size."
+    )
     public Document newDocument(java.io.OutputStream out) {
         return newDocument(out, PageSize.A4);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um novo documento PDF com tamanho de página específica.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a PDF document with specific page size.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "pageSize", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "tamanhoPagina",
-                            description = "Tamanho da página."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Page size."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um novo documento com o tamanho de página definida."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns PDF document with the page size defined."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a new PDF document with a specific page size.",
+            parameters = @ParameterDoc(name = "pageSize", description = "Page size."),
+            returnDescription = "Returns a new document with the defined page size."
+    )
     public Document newDocument(PageSize pageSize) {
         writer = new PdfWriter(getProteu().getOutput());
         pdfDocument = new PdfDocument(writer);
@@ -484,48 +216,14 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return document;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um novo documento PDF com tamanho de página específica.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a PDF document with specific page size.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "out", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "saida",
-                            description = "Caminho do ficheiro."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "File path."
-                    )
-            }),
-            @ParameterDoc(name = "pageSize", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "nPaginas",
-                            description = "Número de páginas."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Page size."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um novo documento com o tamanho de página definida."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns PDF document with the page size defined."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a new PDF document with a specific page size.",
+            parameters = {
+                    @ParameterDoc(name = "out", description = "File path."),
+                    @ParameterDoc(name = "pageSize", description = "Page size.")
+            },
+            returnDescription = "Returns a new document with the defined page size."
+    )
     public Document newDocument(org.netuno.psamata.io.IO out, PageSize pageSize) throws IOException {
         return newDocument(out.getOutputStream(), pageSize);
     }
@@ -536,37 +234,11 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return document;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Abre o documento PDF referente ao caminho inserido.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Opens a PDF documment corresponding to the inserted path.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "path", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "caminho",
-                            description = "Caminho do ficheiro."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "File path."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o documento PDF aberto."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns PDF document openned."
-            )
-    })
+    @MethodDoc(
+            description = "Opens the PDF document corresponding to the inserted path.",
+            parameters = @ParameterDoc(name = "path", description = "File path."),
+            returnDescription = "Returns the opened PDF document."
+    )
     public Document openDocument(org.netuno.psamata.io.IO io) throws IOException {
         return openDocument(io.getInputStream());
     }
@@ -599,98 +271,30 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return document;
     }
     
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma área de quebra que termina um tipo de área anterior.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates an AreaBreak that terminates a previous area type.",
-                    howToUse = {})
-    }, parameters = {},
-            returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Termina a área anterior e retorna a nova área."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Terminates the previous area and returns a new one."
-            )
-    })
+    @MethodDoc(
+            description = "Creates an AreaBreak that terminates a previous area type.",
+            returnDescription = "Terminates the previous area and returns a new one."
+    )
     public AreaBreak areaBreak() {
         AreaBreak areaBreak = new AreaBreak();
         return areaBreak;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma área de quebra que termina um tipo de área anterior.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates an AreaBreak that terminates a previous area type.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "pageSize", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "nPaginas",
-                            description = "Tamanho do novo conteúdo."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Size of the new content."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Termina a área anterior e retorna a nova área."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Terminates the previous area and returns a new one."
-            )
-    })
+    @MethodDoc(
+            description = "Creates an AreaBreak that terminates a previous area type.",
+            parameters = @ParameterDoc(name = "pageSize", description = "Size of the new content."),
+            returnDescription = "Terminates the previous area and returns a new one."
+    )
     public AreaBreak areaBreak(PageSize pageSize) {
         AreaBreak areaBreak = new AreaBreak(pageSize);
         return areaBreak;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma área de quebra que termina um tipo de área anterior.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates an AreaBreak that terminates a previous area type.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "type", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "tipo",
-                            description = "Tipo da nova área."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Type of the new area."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Termina a área anterior e retorna a nova área."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Terminates the previous area and returns a new one."
-            )
-    })
+    @MethodDoc(
+            description = "Creates an AreaBreak that terminates a previous area type.",
+            parameters = @ParameterDoc(name = "type", description = "Type of the new area."),
+            returnDescription = "Terminates the previous area and returns a new one."
+    )
     public AreaBreak areaBreak(String type) {
         type = type.toLowerCase().replace('-', '_');
         try {
@@ -701,115 +305,37 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma área de texto retangular.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates an rectangular text area.",
-                    howToUse = {})
-    }, parameters = {},
-            returns = {
-            })
+    @MethodDoc(
+            description = "Creates a rectangular text area."
+    )
     public PdfCanvas canvas(PdfDocument doc, int pageNum) {
         return new PdfCanvas(doc, pageNum);
     }
     
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma área de texto retangular.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates an rectangular text area.",
-                    howToUse = {})
-    }, parameters = {},
-            returns = {
-            })
+    @MethodDoc(
+            description = "Creates a rectangular text area."
+    )
     public PdfCanvas canvas(PdfPage page) {
         return new PdfCanvas(page);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma tabela.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a new table.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "columns", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "colunas",
-                            description = "Número de colunas."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Columns number."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna a tabela criada."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created table."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a new table.",
+            parameters = @ParameterDoc(name = "columns", description = "Number of columns."),
+            returnDescription = "Returns the created table."
+    )
     public Table table(int columns) {
         return new Table(columns);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma tabela com a largura das colunas definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a table with the columns width defined.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "columnWidth", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Lista com as larguras de cada coluna da tabela."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "List of widths of each table column."
-                    )
-            }),
-            @ParameterDoc(name = "largeTable", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "tabelaLarga",
-                            description = "Define que a tabela é larga."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Define as large table."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma tabela com a largura das colunas definidas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a table with the columns width has been defined."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a table with the column widths defined.",
+            parameters = {
+                    @ParameterDoc(name = "columnWidth", description = "List of widths of each table column."),
+                    @ParameterDoc(name = "largeTable", description = "Defines the table as large.")
+            },
+            returnDescription = "Returns a table with the defined column widths."
+    )
     public Table table(java.util.List<?> columnWidths, boolean largeTable) {
         float[] widths = new float[columnWidths.size()];
         for (int i = 0; i < columnWidths.size(); i++) {
@@ -882,472 +408,119 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return new Table(columnWidths);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma célula de tabela.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a new table cell.",
-                    howToUse = {})
-    }, parameters = {}, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna a célula criada."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created cell."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a new table cell.",
+            returnDescription = "Returns the created cell."
+    )
     public Cell cell() {
         return new Cell();
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma célula de tabela, com agregação vertical ou horizontal.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a new table cell with rowspan or colspan.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "rowspan", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "agregVertical",
-                            description = "Número de linhas agregadas."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Number of rowspan."
-                    )
-            }),
-            @ParameterDoc(name = "colspan", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "agregHorizontal",
-                            description = "Número de colunas agregadas."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Number of colspan."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna a célula criada."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created cell."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a new table cell with rowspan or colspan.",
+            parameters = {
+                    @ParameterDoc(name = "rowspan", description = "Number of spanned rows."),
+                    @ParameterDoc(name = "colspan", description = "Number of spanned columns.")
+            },
+            returnDescription = "Returns the created cell."
+    )
     public Cell cell(int rowspan, int colspan) {
         return new Cell(rowspan, colspan);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma moldura do tipo inserido."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border width of the type inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type.",
+            parameters = @ParameterDoc(name = "border", description = "Border type."),
+            returnDescription = "Returns a border of the specified type."
+    )
     public Border border(String border) {
         return border(border, ColorConstants.BLACK, 1, 1);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura definida.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma moldura do tipo inserido e com a largura inserida de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border width of the type inserted,coloured black and the width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a black border with the specified type and width."
+    )
     public Border border(String border, int width) {
         return border(border, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura definida.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma moldura do tipo inserido e com a largura inserida de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border width of the type inserted,coloured black and the width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a black border with the specified type and width."
+    )
     public Border border(String border, double width) {
         return border(border, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura definida.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma moldura do tipo inserido e com a largura inserida de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border width of the type inserted,coloured black and the width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a black border with the specified type and width."
+    )
     public Border border(String border, float width) {
         return border(border, ColorConstants.BLACK, width, 1);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black border with the specified type, width and opacity."
+    )
     public Border border(String border, int width, int opacity) {
         return border(border, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black border with the specified type, width and opacity."
+    )
     public Border border(String border, int width, double opacity) {
         return border(border, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black border with the specified type, width and opacity."
+    )
     public Border border(String border, int width, float opacity) {
         return border(border, (float)width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black border with the specified type, width and opacity."
+    )
     public Border border(String border, double width, double opacity) {
         return border(border, (float)width, (float)opacity);
     }
@@ -1356,936 +529,212 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return border(border, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black border with the specified type, width and opacity."
+    )
     public Border border(String border, double width, float opacity) {
         return border(border, (float)width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black border with the specified type, width and opacity."
+    )
     public Border border(String border, float width, int opacity) {
         return border(border, width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black border with the specified type, width and opacity."
+    )
     public Border border(String border, float width, double opacity) {
         return border(border, width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black border with the specified type, width and opacity."
+    )
     public Border border(String border, float width, float opacity) {
         return border(border, ColorConstants.BLACK, width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, int width) {
         return border(border, color, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, double width) {
         return border(border, color, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, float width) {
         return border(border, color, width, 1);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, int width, int opacity) {
         return border(border, color, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, int width, double opacity) {
         return border(border, color, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, int width, float opacity) {
         return border(border, color, (float)width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, double width, double opacity) {
         return border(border, color, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, double width, int opacity) {
         return border(border, color, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, double width, float opacity) {
         return border(border, color, (float)width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura, cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type, color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, cor, largura e opacidade inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, color, width and opacity inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a border with the specified type, color, width and opacity."
+    )
     public Border border(String border, Color color, float width, int opacity) {
         return border(border, color, width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura, largura e com a cor inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a border type, width and color inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a border with the specified type, width and color."
+    )
     public Border border(String border, Color color, float width, double opacity) {
         return border(border, color, width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma border personalizada com tipo de moldura, cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a customized border with type, color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna a moldura personalizada criada."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created customized border."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a customized border with the specified border type, color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns the created customized border."
+    )
     public Border border(String border, Color color, float width, float opacity) {
         try {
             if (border.replace("-", "").replace("_", "").equalsIgnoreCase("noborder")) {
@@ -2312,1376 +761,311 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return border3D(border, ColorConstants.BLACK, 1, 1);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type 3D.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma moldura 3D do tipo inserido e de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border width of the type inserted,coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type.",
+            parameters = @ParameterDoc(name = "border", description = "Border type."),
+            returnDescription = "Returns a black 3D border of the specified type."
+    )
     public Border3D border3D(String border, int width) {
         return border3D(border, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura definida.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type 3D with a inserted width.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma moldura 3D do tipo inserido e com a largura inserida de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border width of the type inserted,coloured black and the width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type and width."
+    )
     public Border3D border3D(String border, double width) {
         return border3D(border, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura definida.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a border type 3D with a inserted width.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna uma moldura 3D do tipo inserido e com a largura inserida de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border width of the type inserted,coloured black and the width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type and width."
+    )
     public Border3D border3D(String border, float width) {
         return border3D(border, ColorConstants.BLACK, width, 1);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type, width and opacity."
+    )
     public Border3D border3D(String border, int width, int opacity) {
         return border3D(border, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type, width and opacity."
+    )
     public Border3D border3D(String border, int width, double opacity) {
         return border3D(border, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type, width and opacity."
+    )
     public Border3D border3D(String border, int width, float opacity) {
         return border3D(border, (float)width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type, width and opacity."
+    )
     public Border3D border3D(String border, double width, double opacity) {
         return border3D(border, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type, width and opacity."
+    )
     public Border3D border3D(String border, double width, int opacity) {
         return border3D(border, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type, width and opacity."
+    )
     public Border3D border3D(String border, double width, float opacity) {
         return border3D(border, (float)width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type, width and opacity."
+    )
     public Border3D border3D(String border, float width, int opacity) {
         return border3D(border, width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type, width and opacity."
+    )
     public Border3D border3D(String border, float width, double opacity) {
         return border3D(border, width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D com uma largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type with a inserted width and opacity.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, largura e opacidade inseridas de cor preta."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, the width and opacity inserted, coloured black."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a black 3D border with the specified type, width and opacity."
+    )
     public Border3D border3D(String border, float width, float opacity) {
         return border3D(border, ColorConstants.BLACK, width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color and width."
+    )
     public Border3D border3D(String border, Color color, int width) {
         return border3D(border, color, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color and width."
+    )
     public Border3D border3D(String border, Color color, double width) {
         return border3D(border, color, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color and width."
+    )
     public Border3D border3D(String border, Color color, float width) {
         return border3D(border, color, width, 1);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura e opacidade inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width and opacity inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color, width and opacity."
+    )
     public Border3D border3D(String border, Color color, int width, int opacity) {
         return border3D(border, color, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color and width."
+    )
     public Border3D border3D(String border, Color color, int width, double opacity) {
         return border3D(border, color, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color and width."
+    )
     public Border3D border3D(String border, Color color, int width, float opacity) {
         return border3D(border, color, (float)width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color and width."
+    )
     public Border3D border3D(String border, Color color, double width, double opacity) {
         return border3D(border, color, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color and width."
+    )
     public Border3D border3D(String border, Color color, double width, int opacity) {
         return border3D(border, color, (float)width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color and width."
+    )
     public Border3D border3D(String border, Color color, double width, float opacity) {
         return border3D(border, color, (float)width, opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D, cor, largura e opacidade inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type, color, width and opacity inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color, width and opacity."
+    )
     public Border3D border3D(String border, Color color, float width, int opacity) {
         return border3D(border, color, width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de moldura 3D, cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a 3D border type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um tipo de moldura 3D,cor, largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a 3D border type,color,width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a 3D border type with the specified color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width.")
+            },
+            returnDescription = "Returns a 3D border with the specified type, color and width."
+    )
     public Border3D border3D(String border, Color color, float width, double opacity) {
         return border3D(border, color, width, (float)opacity);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma border 3D personalizada com tipo de moldura,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a customized 3D border with type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "border", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "moldura",
-                            description = "Tipo de moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border width."
-                    )
-            }),
-            @ParameterDoc(name = "opacity", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "opacidade",
-                            description = "Opacidade da moldura."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Border opacity."
-                    )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna a moldura 3D personalizada criada."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created customized 3D border."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a customized 3D border with the specified border type, color, width and opacity.",
+            parameters = {
+                    @ParameterDoc(name = "border", description = "Border type."),
+                    @ParameterDoc(name = "color", description = "Border color."),
+                    @ParameterDoc(name = "width", description = "Border width."),
+                    @ParameterDoc(name = "opacity", description = "Border opacity.")
+            },
+            returnDescription = "Returns the created customized 3D border."
+    )
     public Border3D border3D(String border, Color color, float width, float opacity) {
         try {
             if (border.replace("-", "").replace("_", "").equalsIgnoreCase("noborder")) {
@@ -3704,173 +1088,41 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de linha com cor e largura definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a line type with color and width inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "line", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "linha",
-                            description = "Tipo de linha."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Line type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da linha."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Line color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da linha."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Line width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna tipo de linha, cor e largura inseridas."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the line type, color and width inserted."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a line type with the specified color and width.",
+            parameters = {
+                    @ParameterDoc(name = "line", description = "Line type."),
+                    @ParameterDoc(name = "color", description = "Line color."),
+                    @ParameterDoc(name = "width", description = "Line width.")
+            },
+            returnDescription = "Returns the line with the specified type, color and width."
+    )
     public ILineDrawer line(String type, Color color, int width) {
         return line(type, color, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma linha com tipo,cor, largura e opacidade definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a customized border with type,color, width and opacity inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "type", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "tipo",
-                            description = "Tipo da linha."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Line type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da linha."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Line color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da linha."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Line width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna a linha personalizada criada."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created customized border."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a line with the specified type, color and width.",
+            parameters = {
+                    @ParameterDoc(name = "type", description = "Line type."),
+                    @ParameterDoc(name = "color", description = "Line color."),
+                    @ParameterDoc(name = "width", description = "Line width.")
+            },
+            returnDescription = "Returns the created customized line."
+    )
     public ILineDrawer line(String type, Color color, double width) {
         return line(type, color, (float)width);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria uma linha personalizada com tipo de moldura,cor, largura e definidas.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a customized line with type,color, width inserted.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "type", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "tipo",
-                            description = "Tipo da linha."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Line type."
-                    )
-            }),
-            @ParameterDoc(name = "color", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "cor",
-                            description = "Cor da linha."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Line color."
-                    )
-            }),
-            @ParameterDoc(name = "width", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "largura",
-                            description = "Largura da linha."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Line width."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna a linha personalidade criada."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created customized line."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a customized line with the specified type, color and width.",
+            parameters = {
+                    @ParameterDoc(name = "type", description = "Line type."),
+                    @ParameterDoc(name = "color", description = "Line color."),
+                    @ParameterDoc(name = "width", description = "Line width.")
+            },
+            returnDescription = "Returns the created customized line."
+    )
     public ILineDrawer line(String type, Color color, float width) {
         ILineDrawer line = null;
         if (type.equalsIgnoreCase("solid")) {
@@ -3885,75 +1137,24 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return line;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um parágrafo.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a paragraph.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "text", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "texto",
-                            description = "Texto que será apresentado no parágrafo."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Text that will be presented in the paragraph."
-                    )
-            })
-    },
-    returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O novo objeto de parágrafo com o texto."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The new paragraph object with the text."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a paragraph.",
+            parameters = @ParameterDoc(name = "text", description = "Text that will be presented in the paragraph."),
+            returnDescription = "The new paragraph object with the text."
+    )
     public Paragraph paragraph(String text) {
         Paragraph paragraph = new Paragraph(text);
         return paragraph;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um parágrafo.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a paragraph.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "text", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "texto",
-                            description = "Objeto de texto que será utilizado como conteúdo no parágrafo."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Text object that will be used as content in the paragraph."
-                    )
-            })
-    },
-    returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O novo objeto de parágrafo com o objeto de texto adicionado como conteúdo."
+    @MethodDoc(
+            description = "Creates a paragraph.",
+            parameters = @ParameterDoc(
+                    name = "text",
+                    description = "Text object that will be used as content in the paragraph."
             ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The new paragraph object with the text object added as content."
-            )
-    })
+            returnDescription = "The new paragraph object with the text object added as content."
+    )
     public Paragraph paragraph(Text text) {
         Paragraph paragraph = new Paragraph(text);
         return paragraph;
@@ -3964,38 +1165,14 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return paragraph;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Calcula a área de um parágrafo, permite obter a altura e a largura que o texto do parágrafo ocupará no PDF.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Calculates the area of a paragraph, allows you to obtain the height and width that the paragraph text will occupy in the PDF.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "paragraph", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "paragrafo",
-                            description = "O objeto de parágrafo que será calculado a área."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "The paragraph object whose area will be calculated."
-                    )
-            })
-    },
-    returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retângulo com a largura e altura que a dimensão do texto do parágrafo ocupa no PDF."
+    @MethodDoc(
+            description = "Calculates the area of a paragraph, allows you to obtain the height and width that the paragraph text will occupy in the PDF.",
+            parameters = @ParameterDoc(
+                    name = "paragraph",
+                    description = "The paragraph object whose area will be calculated."
             ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The new paragraph object with the text."
-            )
-    })
+            returnDescription = "A rectangle with the width and height that the paragraph text dimensions occupy in the PDF."
+    )
     public Rectangle paragraphArea(Paragraph paragraph) {
         float max = Math.max(getPdfDocument().getFirstPage().getPageSize().getWidth(), getPdfDocument().getFirstPage().getPageSize().getHeight()) * 5;
         IRenderer paragraphRenderer = paragraph.createRendererSubTree();
@@ -4004,49 +1181,17 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return result.getOccupiedArea().getBBox();
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "String é uma sequência de caracteres, ou seja é um texto, este método obtém um objeto de string nativo para PDF.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "String is a sequence of characters, that is, it is a text, this method obtains a native string object for PDF.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "text", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "texto",
-                            description = "A string que será utilizada na nova string nativa de PDF."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
+    @MethodDoc(
+            description = "String is a sequence of characters, that is, it is a text, this method obtains a native string object for PDF.",
+            parameters = {
+                    @ParameterDoc(
+                            name = "text",
                             description = "The string that will be used in the new PDF native string."
-                    )
-            }),
-            @ParameterDoc(name = "encoding", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "codificacao",
-                            description = "Nome do tipo de codificação para o texto."
                     ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Name of the encoding type for the text."
-                    )
-            })
-    },
-    returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "A nova string nativa para PDF."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The new native string for PDF."
-            )
-    })
+                    @ParameterDoc(name = "encoding", description = "Name of the encoding type for the text.")
+            },
+            returnDescription = "The new native string for PDF."
+    )
     public PdfString string(String text, String encoding) {
         return new PdfString(text, encoding);
     }
@@ -4055,74 +1200,23 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return new PdfString(text);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "String é uma sequência de caracteres, ou seja é um texto, este método obtém um objeto de string nativo para PDF a partir de um array de bytes.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "String is a sequence of characters, that is, it is a text, this method obtains a native string object for PDF from an array of bytes.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "text", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "texto",
-                            description = "Os bytes de texto que vão ser utilizados na nova string nativa de PDF."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "The text bytes that will be used in the new native PDF string."
-                    )
-            })
-    },
-    returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "A nova string nativa para PDF."
+    @MethodDoc(
+            description = "String is a sequence of characters, that is, it is a text, this method obtains a native string object for PDF from an array of bytes.",
+            parameters = @ParameterDoc(
+                    name = "text",
+                    description = "The text bytes that will be used in the new native PDF string."
             ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The new native string for PDF."
-            )
-    })
+            returnDescription = "The new native string for PDF."
+    )
     public PdfString string(byte[] text) {
         return new PdfString(text);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um novo texto com o conteúdo inserido.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates new text with the inserted text.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "content", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "conteúdo",
-                            description = "Conteúdo para ser criado."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Content to be created."
-                    )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o conteudo do texto."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the text content."
-            )
-    })
+    @MethodDoc(
+            description = "Creates new text with the inserted content.",
+            parameters = @ParameterDoc(name = "content", description = "Content to be created."),
+            returnDescription = "Returns the text content."
+    )
     public Text text(String content) {
         Text text = new Text(content);
         return text;
@@ -4195,38 +1289,11 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return image;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de letra.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a font.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "storage", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "armazenamento",
-                            description = "Caminho do armazenamento."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Storage path."
-                    )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o tipo de letra."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created font."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a font.",
+            parameters = @ParameterDoc(name = "storage", description = "Storage path."),
+            returnDescription = "Returns the created font."
+    )
     public PdfFont font(String font) throws IOException {
         if (font.equalsIgnoreCase("helvetica")) {
             return PdfFontFactory.createFont(StandardFonts.HELVETICA);
@@ -4241,38 +1308,11 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de letra.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a font.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "storage", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "armazenamento",
-                            description = "Caminho do armazenamento."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Storage path."
-                    )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o tipo de letra."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created font."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a font.",
+            parameters = @ParameterDoc(name = "storage", description = "Storage path."),
+            returnDescription = "Returns the created font."
+    )
     public PdfFont font(Storage storage) throws IOException {
         PdfFont font = PdfFontFactory.createFont(
                 FileSystemPath.absoluteFromStorage(getProteu(), storage)
@@ -4285,49 +1325,14 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return font;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de letra.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a font.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "storage", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "armazenamento",
-                            description = "Caminho do armazenamento."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Storage path."
-                    )
-            }),
-            @ParameterDoc(name = "encoding", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "codificação",
-                            description = "Codificação."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Font encoding."
-                    )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o tipo de letra."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created font."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a font.",
+            parameters = {
+                    @ParameterDoc(name = "storage", description = "Storage path."),
+                    @ParameterDoc(name = "encoding", description = "Font encoding.")
+            },
+            returnDescription = "Returns the created font."
+    )
     public PdfFont font(Storage storage, String encoding) throws IOException {
         PdfFont font = PdfFontFactory.createFont(
                 FileSystemPath.absoluteFromStorage(getProteu(), storage),
@@ -4341,49 +1346,14 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return font;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de letra.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a font.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "storage", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "armazenamento",
-                            description = "Caminho do armazenamento."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Storage path."
-                    )
-            }),
-            @ParameterDoc(name = "encoding", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "codificação",
-                            description = "Codificação."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Font encoding."
-                    )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o tipo de letra."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created font."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a font.",
+            parameters = {
+                    @ParameterDoc(name = "storage", description = "Storage path."),
+                    @ParameterDoc(name = "encoding", description = "Font encoding.")
+            },
+            returnDescription = "Returns the created font."
+    )
     public PdfFont font(Storage storage, boolean embedded) throws IOException {
         PdfFont font = PdfFontFactory.createFont(
                 FileSystemPath.absoluteFromStorage(getProteu(), storage),
@@ -4402,49 +1372,14 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return font;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um tipo de letra.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a font.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "storage", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "armazenamento",
-                            description = "Caminho do armazenamento."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Storage path."
-                    )
-            }),
-            @ParameterDoc(name = "encoding", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "codificação",
-                            description = "Codificação."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Font encoding."
-                    )
-            })
-
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o tipo de letra."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the created font."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a font.",
+            parameters = {
+                    @ParameterDoc(name = "storage", description = "Storage path."),
+                    @ParameterDoc(name = "encoding", description = "Font encoding.")
+            },
+            returnDescription = "Returns the created font."
+    )
     public PdfFont font(Storage storage, String encoding, boolean embedded) throws IOException {
         PdfFont font = PdfFontFactory.createFont(
                 FileSystemPath.absoluteFromStorage(getProteu(), storage),
@@ -4463,76 +1398,30 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         return font;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria um novo estilo que é útil para reutilizar a estilização.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates a new style that is useful for reusing styling.",
-                    howToUse = {})
-    }, parameters = {
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna um novo estilo para PDF."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns a new style to PDF."
-            )
-    })
+    @MethodDoc(
+            description = "Creates a new style that is useful for reusing styling.",
+            returnDescription = "Returns a new style for PDF."
+    )
     public Style style() {
         Style style = new Style();
         return style;
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria o tipo de alinhamento de texto.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates the text alignment type.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "type", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "tipo",
-                            description = "Nome do tipo de alinhamento, suporta:"+
-                                    "<ul>"+
-                                    "<li>left</li>"+
-                                    "<li>center</li>"+
-                                    "<li>right</li>"+
-                                    "<li>justified</li>"+
-                                    "<li>justified-all</li>"+
-                                    "</ul>"
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Alignment type name, supports:"+
-                                    "<ul>"+
-                                    "<li>left</li>"+
-                                    "<li>center</li>"+
-                                    "<li>right</li>"+
-                                    "<li>justified</li>"+
-                                    "<li>justified-all</li>"+
-                                    "</ul>"
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o tipo de alinhamento para texto."
+    @MethodDoc(
+            description = "Creates the text alignment type.",
+            parameters = @ParameterDoc(
+                    name = "type",
+                    description = "Name of the alignment type, supports:"+
+                            "<ul>"+
+                            "<li>left</li>"+
+                            "<li>center</li>"+
+                            "<li>right</li>"+
+                            "<li>justified</li>"+
+                            "<li>justified-all</li>"+
+                            "</ul>"
             ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the alignment type for text."
-            )
-    })
+            returnDescription = "Returns the alignment type for text."
+    )
     public TextAlignment textAlignment(String key) {
         try {
             key = key.toUpperCase().replace('-', '_');
@@ -4542,47 +1431,19 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria o tipo de alinhamento horizontal.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates the horizontal alignment type.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "type", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "tipo",
-                            description = "Nome do tipo de alinhamento, suporta:"+
-                                    "<ul>"+
-                                    "<li>left</li>"+
-                                    "<li>center</li>"+
-                                    "<li>right</li>"+
-                                    "</ul>"
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Alignment type name, supports:"+
-                                    "<ul>"+
-                                    "<li>left</li>"+
-                                    "<li>center</li>"+
-                                    "<li>right</li>"+
-                                    "</ul>"
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o tipo de alinhamento horizontal."
+    @MethodDoc(
+            description = "Creates the horizontal alignment type.",
+            parameters = @ParameterDoc(
+                    name = "type",
+                    description = "Name of the alignment type, supports:"+
+                            "<ul>"+
+                            "<li>left</li>"+
+                            "<li>center</li>"+
+                            "<li>right</li>"+
+                            "</ul>"
             ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the horizontal alignment type."
-            )
-    })
+            returnDescription = "Returns the horizontal alignment type."
+    )
     public HorizontalAlignment horizontalAlignment(String key) {
         try {
             key = key.toUpperCase();
@@ -4592,47 +1453,19 @@ public class PDF extends ResourceBase implements PDFToText, PDFToHTML, PDFExtrac
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Cria o tipo de alinhamento vertical.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Creates the vertical alignment type.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "type", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "tipo",
-                            description = "Nome do tipo de alinhamento, suporta:"+
-                                    "<ul>"+
-                                    "<li>top</li>"+
-                                    "<li>middle</li>"+
-                                    "<li>bottom</li>"+
-                                    "</ul>"
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Alignment type name, supports:"+
-                                    "<ul>"+
-                                    "<li>top</li>"+
-                                    "<li>middle</li>"+
-                                    "<li>bottom</li>"+
-                                    "</ul>"
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o tipo de alinhamento vertical."
+    @MethodDoc(
+            description = "Creates the vertical alignment type.",
+            parameters = @ParameterDoc(
+                    name = "type",
+                    description = "Name of the alignment type, supports:"+
+                            "<ul>"+
+                            "<li>top</li>"+
+                            "<li>middle</li>"+
+                            "<li>bottom</li>"+
+                            "</ul>"
             ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the vertical alignment type."
-            )
-    })
+            returnDescription = "Returns the vertical alignment type."
+    )
     public VerticalAlignment verticalAlignment(String key) {
         try {
             key = key.toUpperCase();

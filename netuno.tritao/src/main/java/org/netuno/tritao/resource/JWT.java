@@ -45,20 +45,10 @@ import org.netuno.tritao.resource.event.ResourceEventType;
  * @author Érica Ferreira
  */
 @Resource(name = "jwt")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "JWT",
-                introduction = "Manipulação de JSON Web Tokens.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "JWT",
-                introduction = "Handling JSON Web Tokens.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "JWT",
+        introduction = "Handling JSON Web Tokens."
+)
 public class JWT extends ResourceBase {
     private static org.apache.logging.log4j.Logger logger = LogManager.getLogger(JWT.class);
     private boolean enabled = false;
@@ -109,27 +99,8 @@ public class JWT extends ResourceBase {
     }
 
     @MethodDoc(
-        translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Verifica se o JWT está ativo.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Verify if the JWT is enable.",
-                    howToUse = {})
-        },
-        parameters = {},
-        returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna se está ativado."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns if is enabled."
-            )
-        }
+            description = "Checks whether the JWT is enabled.",
+            returnDescription = "Returns whether it is enabled."
     )
     public boolean enabled() {
         return enabled;
@@ -172,39 +143,10 @@ public class JWT extends ResourceBase {
         return key(key);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Gera um token através do jwtBuilder.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Generates a token through jwtBuilder.",
-                    howToUse = {})
-    },
-            parameters = {
-                    @ParameterDoc(name = "Values", translations = {
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.PT,
-                                    name = "valores",
-                                    description = "Valores para o jwtBuilder."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.EN,
-                                    description = "Values for the jwtBuilder."
-                            )
-                    })
-            },
-            returns = {
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Retorna o que foi gerado."
-                    ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Returns the generation."
-                    )
-            }
+    @MethodDoc(
+            description = "Generates a token through jwtBuilder.",
+            parameters = @ParameterDoc(name = "Values", description = "Values for the jwtBuilder."),
+            returnDescription = "Returns what was generated."
     )
     public String token(Values data) {
         JwtBuilder jwtBuilder = Jwts.builder();
@@ -223,87 +165,23 @@ public class JWT extends ResourceBase {
         return jwtBuilder.signWith(key()).compact();
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Codifica o valor do body inserido.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Encodes the body value inserted.",
-                    howToUse = {})
-    },
-            parameters = {
-                    @ParameterDoc(name = "body", translations = {
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.PT,
-                                    name = "corpo",
-                                    description = "Valor do corpo."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.EN,
-                                    description = "Body value."
-                            )
-
-                    })
-            }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o valores codificado."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the value enconded."
-            )
-    })
+    @MethodDoc(
+            description = "Encodes the inserted body value.",
+            parameters = @ParameterDoc(name = "body", description = "Body value."),
+            returnDescription = "Returns the encoded value."
+    )
     public String encode(Values body) {
         return encode(new Values(), body);
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Codifica os valores do header e do body inseridos.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Encodes the values of the header and body inserted.",
-                    howToUse = {})
-    },
+    @MethodDoc(
+            description = "Encodes the inserted header and body values.",
             parameters = {
-                    @ParameterDoc(name = "header", translations = {
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.PT,
-                                    name = "cabeçalho",
-                                    description = "Valor do cabeçalho."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.EN,
-                                    description = "Header value."
-                            )
-                    }),
-                    @ParameterDoc(name = "body", translations = {
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.PT,
-                                    name = "corpo",
-                                    description = "Valor do corpo."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.EN,
-                                    description = "Body value."
-                            )
-
-                    })
-            }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna os valores codificados."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the values encoded."
-            )
-    })
+                    @ParameterDoc(name = "header", description = "Header value."),
+                    @ParameterDoc(name = "body", description = "Body value.")
+            },
+            returnDescription = "Returns the encoded values."
+    )
     public String encode(Values header, Values body) {
         JwtBuilder jwtBuilder = Jwts.builder();
         header.keys().forEach(key -> {
@@ -314,39 +192,11 @@ public class JWT extends ResourceBase {
         });
         return jwtBuilder.signWith(key()).compact();
     }
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Codifica os valores do header e do body inseridos.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Encodes the values of the header and body inserted.",
-                    howToUse = {})
-    },
-            parameters = {
-                    @ParameterDoc(name = "token", translations = {
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.PT,
-                                    name = "token",
-                                    description = "Código de acesso."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language = LanguageDoc.EN,
-                                    description = "Acess code."
-                            )
-
-                    })
-            }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna os valores decodificados."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the values decoded."
-            )
-    })
+    @MethodDoc(
+            description = "Decodes the token, returning the header and body values.",
+            parameters = @ParameterDoc(name = "token", description = "Access code."),
+            returnDescription = "Returns the decoded values."
+    )
     public Values decode(String token) {
         Jws<Claims> jwtParts = Jwts.parser().verifyWith(key()).build().parseSignedClaims(token);
         JwsHeader jwtHeader = jwtParts.getHeader();
@@ -378,38 +228,13 @@ public class JWT extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Obtém o tipo de algoritmo para assinatura do tipo ECDSA.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Gets the type of algorithm for signing of type ECDSA.",
-                    howToUse = {})
-    },
-            parameters = {
-                    @ParameterDoc(name = "bits", translations = {
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.PT,
-                                    name = "bits",
-                                    description = "Quantidade de bits do algoritmo de assinatura, pode ser 256, 384 ou 512."
-                            ),
-                            @ParameterTranslationDoc(
-                                    language=LanguageDoc.EN,
-                                    description = "Number of bits in the signature algorithm, it can be 256, 384 or 512."
-                            )
-                    })
-            },
-            returns = {
-                    @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o objeto do tipo de algoritmo da assinatura."
+    @MethodDoc(
+            description = "Gets the signing algorithm type for ECDSA.",
+            parameters = @ParameterDoc(
+                    name = "bits",
+                    description = "Number of bits in the signature algorithm, which can be 256, 384 or 512."
             ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Returns the signature algorithm type object."
-                    )}
+            returnDescription = "Returns the signature algorithm type object."
     )
     public SignatureAlgorithm algorithmES(int bits) {
         try {
@@ -419,38 +244,13 @@ public class JWT extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o tipo de algoritmo para assinatura do tipo HMAC.",
-                howToUse = {}),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the type of algorithm for signing of type HMAC.",
-                howToUse = {})
-    },
-        parameters = {
-                @ParameterDoc(name = "bits", translations = {
-                        @ParameterTranslationDoc(
-                                language=LanguageDoc.PT,
-                                name = "bits",
-                                description = "Quantidade de bits do algoritmo de assinatura, pode ser 256, 384 ou 512."
-                        ),
-                        @ParameterTranslationDoc(
-                                language=LanguageDoc.EN,
-                                description = "Number of bits in the signature algorithm, it can be 256, 384 or 512."
-                        )
-                })
-        },
-        returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Retorna o objeto do tipo de algoritmo da assinatura."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Returns the signature algorithm type object."
-                )}
+    @MethodDoc(
+            description = "Gets the signing algorithm type for HMAC.",
+            parameters = @ParameterDoc(
+                    name = "bits",
+                    description = "Number of bits in the signature algorithm, which can be 256, 384 or 512."
+            ),
+            returnDescription = "Returns the signature algorithm type object."
     )
     public MacAlgorithm algorithmHS(int bits) {
         try {
@@ -460,38 +260,13 @@ public class JWT extends ResourceBase {
         }
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o tipo de algoritmo para assinatura do tipo RSASS e MGF1.",
-                howToUse = {}),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the type of algorithm for signing of type RSASS and MGF1.",
-                howToUse = {})
-        },
-        parameters = {
-                @ParameterDoc(name = "bits", translations = {
-                        @ParameterTranslationDoc(
-                                language=LanguageDoc.PT,
-                                name = "bits",
-                                description = "Quantidade de bits do algoritmo de assinatura, pode ser 256, 384 ou 512."
-                        ),
-                        @ParameterTranslationDoc(
-                                language=LanguageDoc.EN,
-                                description = "Number of bits in the signature algorithm, it can be 256, 384 or 512."
-                        )
-                })
-        },
-        returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Retorna o objeto do tipo de algoritmo da assinatura."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Returns the signature algorithm type object."
-                )}
+    @MethodDoc(
+            description = "Gets the signing algorithm type for RSASSA-PSS and MGF1.",
+            parameters = @ParameterDoc(
+                    name = "bits",
+                    description = "Number of bits in the signature algorithm, which can be 256, 384 or 512."
+            ),
+            returnDescription = "Returns the signature algorithm type object."
     )
     public SignatureAlgorithm algorithmPS(int bits) {
         try {
@@ -501,38 +276,13 @@ public class JWT extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o tipo de algoritmo para assinatura do tipo RSASSA-PKCS1-v1_5.",
-                howToUse = {}),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the type of algorithm for signing of type RSASSA-PKCS1-v1_5.",
-                howToUse = {})
-        },
-        parameters = {
-                @ParameterDoc(name = "bits", translations = {
-                        @ParameterTranslationDoc(
-                                language=LanguageDoc.PT,
-                                name = "bits",
-                                description = "Quantidade de bits do algoritmo de assinatura, pode ser 256, 384 ou 512."
-                        ),
-                        @ParameterTranslationDoc(
-                                language=LanguageDoc.EN,
-                                description = "Number of bits in the signature algorithm, it can be 256, 384 or 512."
-                        )
-                })
-        },
-        returns = {
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.PT,
-                        description = "Retorna o objeto do tipo de algoritmo da assinatura."
-                ),
-                @ReturnTranslationDoc(
-                        language = LanguageDoc.EN,
-                        description = "Returns the signature algorithm type object."
-                )}
+    @MethodDoc(
+            description = "Gets the signing algorithm type for RSASSA-PKCS1-v1_5.",
+            parameters = @ParameterDoc(
+                    name = "bits",
+                    description = "Number of bits in the signature algorithm, which can be 256, 384 or 512."
+            ),
+            returnDescription = "Returns the signature algorithm type object."
     )
     public SignatureAlgorithm algorithmRS(int bits) {
         try {

@@ -29,20 +29,11 @@ import org.netuno.tritao.hili.Hili;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "url")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "URL",
-                introduction = "Recurso de gestão de URLs da aplicação.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "URL",
-                introduction = "Application URL management resource.",
-                howToUse = { }
-        )
-}, hasEquals = true)
+@LibraryDoc(
+        title = "URL",
+        introduction = "Application URL management resource.",
+        hasEquals = true
+)
 public class URL extends ResourceBase {
 
     public String url;

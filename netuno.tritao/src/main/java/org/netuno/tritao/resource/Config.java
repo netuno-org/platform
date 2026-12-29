@@ -26,42 +26,19 @@ import org.netuno.tritao.hili.Hili;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "config")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Config",
-                introduction = "Com o recurso Config pode partilhar informação durante o processamento, sendo possível acessar os seus parâmetros em qualquer altura do ciclo de vida do pedido.\n" +
+@LibraryDoc(
+        title = "Config",
+        introduction = "With the Config resource you can share information during processing, and you can access its parameters at any time during the request life cycle.\n" +
+                "\n" +
+                "For example, when a request to process a service arrives at Netuno, a series of application scripts are executed, and in any of these scripts it is possible to share information centrally with Config.",
+        howToUse = @SourceCodeDoc(
+                code = "// Adds a configuration\n" +
+                        "_config.set('admin-mail', 'admin@netuno.org');\n" +
                         "\n" +
-                        "Por exemplo, quando um pedido para processar um serviço chega ao Netuno é executado uma série de scripts da aplicação e em qualquer um destes scripts é possível partilhar informação de forma centralizada com o Config.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "// Adiciona uma configuração\n" +
-                                        "_config.set('admin-mail', 'admin@netuno.org');\n" +
-                                        "\n" +
-                                        "// Pega o valor da configuração\n" +
-                                        "const adminMail = _config.getString('admin-mail');"
-                        )
-                }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Config",
-                introduction = "With the Config feature you can share information during processing and you can access your parameters at any time during the life cycle's order.\n" +
-                        "\n" +
-                        "For example, when a request to process a service arrives at Netuno a series of application scripts are run and in any of these scripts it is possible to share information centrally with Config.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "// Add a configuration\n" +
-                                        "_config.set('admin-mail', 'admin@netuno.org');\n" +
-                                        "\n" +
-                                        "// Take the configuration value\n" +
-                                        "const adminMail = _config.getString('admin-mail');"
-                        )
-                }
+                        "// Gets the configuration value\n" +
+                        "const adminMail = _config.getString('admin-mail');"
         )
-})
+)
 public class Config extends ResourceBaseValues {
 
     public Config(Proteu proteu, Hili hili) {

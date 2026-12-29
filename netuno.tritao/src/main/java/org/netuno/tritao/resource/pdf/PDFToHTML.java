@@ -35,37 +35,11 @@ import java.io.IOException;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 public interface PDFToHTML {
-    @MethodDoc(translations = {
-            @MethodTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Passa para HTML o conteúdo inserido.",
-                    howToUse = {}),
-            @MethodTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Converts the inserted content to HTML.",
-                    howToUse = {})
-    }, parameters = {
-            @ParameterDoc(name = "content", translations = {
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.PT,
-                            name = "conteúdo",
-                            description = "Conteúdo a passar pra HTML."
-                    ),
-                    @ParameterTranslationDoc(
-                            language=LanguageDoc.EN,
-                            description = "Content to HTML."
-                    )
-            })
-    }, returns = {
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Retorna o HTML."
-            ),
-            @ReturnTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Returns the Html."
-            )
-    })
+    @MethodDoc(
+            description = "Converts the inserted content to HTML.",
+            parameters = @ParameterDoc(name = "content", description = "Content to convert to HTML."),
+            returnDescription = "Returns the HTML."
+    )
     default String toHTML(Storage storage) throws IOException {
         try (FileInputStream fis = new FileInputStream(storage.absolutePath())) {
             return toHTML(fis);

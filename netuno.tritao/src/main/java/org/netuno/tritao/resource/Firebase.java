@@ -46,20 +46,10 @@ import org.netuno.tritao.resource.event.ResourceEventType;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "firebase")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Firebase",
-                introduction = "Recurso de integração com o Firebase.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Firebase",
-                introduction = "Firebase integration feature.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Firebase",
+        introduction = "Resource for Firebase integration."
+)
 public class Firebase extends ResourceBase {
     private static org.apache.logging.log4j.Logger logger = LogManager.getLogger(Firebase.class);
 

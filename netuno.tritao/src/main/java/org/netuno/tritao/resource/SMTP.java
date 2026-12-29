@@ -40,20 +40,10 @@ import java.util.TimeZone;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "smtp")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "SMTP",
-                introduction = "Recurso de envio de e-mail por SMTP.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "SMTP",
-                introduction = "Resource of sending e-mail by SMTP.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "SMTP",
+        introduction = "Resource for sending e-mail via SMTP."
+)
 public class SMTP extends ResourceBase {
     private static final org.apache.logging.log4j.Logger logger = LogManager.getLogger(SMTP.class);
 
@@ -100,25 +90,10 @@ public class SMTP extends ResourceBase {
         getProteu().getConfig().set("_smtp", getProteu().getConfig().getValues("_app:config").getValues("smtp"));
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova instância do SMTP utilizando a configuração do STMP da chave `default`.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new instance of SMTP using the STMP configuration of the `default` key.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "A nova instância do recurso SMTP com base na configuração do STMP `default`."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The new instance of the SMTP resource based on the `default` STMP configuration."
-        )
-    })
+    @MethodDoc(
+            description = "Starts a new instance of SMTP using the SMTP configuration of the `default` key.",
+            returnDescription = "The new instance of the SMTP resource based on the `default` SMTP configuration."
+    )
     public SMTP init() throws ResourceException {
         if (getProteu().getConfig().hasKey("_smtp")) {
             if (getProteu().getConfig().getValues("_smtp").hasKey("default")) {
@@ -133,38 +108,14 @@ public class SMTP extends ResourceBase {
         throw new ResourceException("App config without default SMTP.");
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova instância do SMTP a partir de uma configuração específica.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new instance of SMTP from a specific configuration.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "configKey", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "configKey",
-                    description = "Chave da configuração SMTP que será utilizada."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
+    @MethodDoc(
+            description = "Starts a new instance of SMTP from a specific configuration.",
+            parameters = @ParameterDoc(
                     name = "configKey",
                     description = "Key of the SMTP configuration that will be used."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "A nova instância do recurso SMTP com base na configuração do SMTP especificada."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The new instance of the SMTP resource based on the specified SMTP configuration."
-        )
-    })
+            ),
+            returnDescription = "The new instance of the SMTP resource based on the specified SMTP configuration."
+    )
     public SMTP init(String configKey) throws ResourceException {
         try {
             if (getProteu().getConfig().hasKey("_smtp")) {
@@ -187,36 +138,11 @@ public class SMTP extends ResourceBase {
         }
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova instância do SMTP a partir de uma configuração que é definida em um objeto de configuração própria.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new instance of SMTP from a configuration that is defined in its own configuration object.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "config", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Configuração que será utilizada."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Configuration that will be used."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "A nova instância do recurso SMTP com base na configuração definida."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The new instance of the SMTP resource based on the defined configuration."
-        )
-    })
+    @MethodDoc(
+            description = "Starts a new instance of SMTP from a configuration that is defined in its own configuration object.",
+            parameters = @ParameterDoc(name = "config", description = "Configuration that will be used."),
+            returnDescription = "The new instance of the SMTP resource based on the defined configuration."
+    )
     public SMTP init(SMTPConfig config) {
         return new SMTP(
                 getProteu(),
@@ -226,29 +152,9 @@ public class SMTP extends ResourceBase {
         );
     }
 
-    @MethodDoc(translations = {
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Obtém a chave da configuração de SMTP que está sendo utilizada.",
-                            howToUse = { }
-                    ),
-                    @MethodTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Obtain the SMTP configuration key that is being used.",
-                            howToUse = { }
-                    ),
-            },
-            parameters = {},
-            returns = {
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.PT,
-                            description = "Nome da chave de configuração SMTP que está sendo utilizada."
-                    ),
-                    @ReturnTranslationDoc(
-                            language = LanguageDoc.EN,
-                            description = "Name of the SMTP configuration key being used."
-                    )
-            }
+    @MethodDoc(
+            description = "Gets the SMTP configuration key that is being used.",
+            returnDescription = "Name of the SMTP configuration key being used."
     )
     public String key() {
         return key;
@@ -258,36 +164,11 @@ public class SMTP extends ResourceBase {
         return key();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Inicia uma nova configuração própria.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Starts a new configuration of its own.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "config", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Estrutura de dados da definição da configuração."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Configuration definition data structure."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto de configuração carregada a partir dos dados recebidos."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Configuration object loaded from received data."
-        )
-    })
+    @MethodDoc(
+            description = "Starts a new custom configuration.",
+            parameters = @ParameterDoc(name = "config", description = "Configuration definition data structure."),
+            returnDescription = "Configuration object loaded from received data."
+    )
     public SMTPConfig config(Values values) {
         SMTPConfig config = new SMTPConfig();
         config.setEnabled(values.getBoolean("enabled", config.isEnabled()));
@@ -318,25 +199,10 @@ public class SMTP extends ResourceBase {
         return config;
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém a configuração que está a ser utilizada.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the configuration that is being used.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto da configuração ativa."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Object of the active configuration."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the configuration that is being used.",
+            returnDescription = "Object of the active configuration."
+    )
     public SMTPConfig getConfig() {
         return config;
     }
@@ -344,32 +210,11 @@ public class SMTP extends ResourceBase {
         return getConfig();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define outra configuração que deve ser utilizada.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "config", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "Definição da nova configuração."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Definition of the new configuration."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Defines another configuration to be used.",
+            parameters = @ParameterDoc(name = "config", description = "Definition of the new configuration."),
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setConfig(SMTPConfig config) {
         this.config = config;
         return this;
@@ -378,25 +223,10 @@ public class SMTP extends ResourceBase {
         return setConfig(config);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Verifica se está habilitado.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Checks if it is enabled.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Resultado se está ou não ativado."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Result whether or not it is activated."
-        )
-    })
+    @MethodDoc(
+            description = "Checks if it is enabled.",
+            returnDescription = "Result whether or not it is activated."
+    )
     public boolean isEnabled() {
         return enabled;
     }
@@ -404,37 +234,11 @@ public class SMTP extends ResourceBase {
         return isEnabled();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define se está habilitado.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Sets whether it is enabled.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "enabled", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "ativo",
-                    description = "Se fica ativo ou inactivo."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Whether it is active or inactive."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Sets whether it is enabled.",
+            parameters = @ParameterDoc(name = "enabled", description = "Whether it is active or inactive."),
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setEnabled(boolean enabled) {
         this.enabled = enabled;
         return this;
@@ -443,25 +247,10 @@ public class SMTP extends ResourceBase {
         return setEnabled(enabled);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o endereço do remetente do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the sender's e-mail address.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O endereço de e-mail de quem envia."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The e-mail address of the sender."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the sender's e-mail address.",
+            returnDescription = "The e-mail address of the sender."
+    )
     public String getFrom() {
         return from;
     }
@@ -469,37 +258,11 @@ public class SMTP extends ResourceBase {
         return getFrom();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o endereço do remetente do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Sets the sender's e-mail address.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "from", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "de",
-                    description = "O endereço de e-mail de quem envia."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The e-mail address of the sender."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Sets the sender's e-mail address.",
+            parameters = @ParameterDoc(name = "from", description = "The e-mail address of the sender."),
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setFrom(String from) {
         this.from = from;
         return this;
@@ -508,25 +271,10 @@ public class SMTP extends ResourceBase {
         return setFrom(from);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o endereço de destinatário do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the recipient's e-mail address.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O endereço de e-mail de quem recebe."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The recipient's e-mail address."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the recipient's e-mail address.",
+            returnDescription = "The recipient's e-mail address."
+    )
     public String getTo() {
         return to;
     }
@@ -534,37 +282,11 @@ public class SMTP extends ResourceBase {
         return getTo();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o endereço do destinatário do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Sets the recipient's e-mail address.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "to", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "para",
-                    description = "O endereço de e-mail de quem recebe."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The recipient's e-mail address."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Sets the recipient's e-mail address.",
+            parameters = @ParameterDoc(name = "to", description = "The recipient's e-mail address."),
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setTo(String to) {
         this.to = to;
         return this;
@@ -573,25 +295,10 @@ public class SMTP extends ResourceBase {
         return setTo(to);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém quem recebe uma cópia do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets whoever receives a copy of the e-mail.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O e-mail de quem vai receber o e-mail como cópia."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The e-mail of who will receive the e-mail as a copy."
-        )
-    })
+    @MethodDoc(
+            description = "Gets whoever receives a copy of the e-mail.",
+            returnDescription = "The e-mail of whoever will receive the e-mail as a copy."
+    )
     public String getCc() {
         return cc;
     }
@@ -599,36 +306,14 @@ public class SMTP extends ResourceBase {
         return getCc();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define quem recebe uma cópia do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines who receives a copy of the e-mail.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "cc", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O e-mail de quem vai receber o e-mail como cópia."
+    @MethodDoc(
+            description = "Defines who receives a copy of the e-mail.",
+            parameters = @ParameterDoc(
+                    name = "cc",
+                    description = "The e-mail of whoever will receive the e-mail as a copy."
             ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The e-mail of who will receive the e-mail as a copy."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setCc(String cc) {
         this.cc = cc;
         return this;
@@ -637,25 +322,10 @@ public class SMTP extends ResourceBase {
         return setCc(cc);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém quem recebe uma cópia escondida do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets whoever receives a hidden copy of the e-mail.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O e-mail de quem vai receber o e-mail como cópia oculta."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The e-mail of who will receive the e-mail as a blind copy."
-        )
-    })
+    @MethodDoc(
+            description = "Gets whoever receives a hidden copy of the e-mail.",
+            returnDescription = "The e-mail of whoever will receive the e-mail as a blind copy."
+    )
     public String getBcc() {
         return bcc;
     }
@@ -663,36 +333,14 @@ public class SMTP extends ResourceBase {
         return getBcc();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define quem recebe uma cópia escondida do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines who receives a hidden copy of the e-mail.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "bcc", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O e-mail de quem vai receber o e-mail como cópia oculta."
+    @MethodDoc(
+            description = "Defines who receives a hidden copy of the e-mail.",
+            parameters = @ParameterDoc(
+                    name = "bcc",
+                    description = "The e-mail of whoever will receive the e-mail as a blind copy."
             ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The e-mail of who will receive the e-mail as a blind copy."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setBcc(String bcc) {
         this.bcc = bcc;
         return this;
@@ -701,25 +349,10 @@ public class SMTP extends ResourceBase {
         return setBcc(bcc);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém quem deve receber a resposta ao e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets who should receive the email reply.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O e-mail de quem vai receber o e-mail como resposta."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The e-mail of who will receive the e-mail as a reply."
-        )
-    })
+    @MethodDoc(
+            description = "Gets who should receive the email reply.",
+            returnDescription = "The e-mail of whoever will receive the e-mail as a reply."
+    )
     public String getReplyTo() {
         return replyTo;
     }
@@ -727,36 +360,14 @@ public class SMTP extends ResourceBase {
         return getReplyTo();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define quem deve ser respondido ao e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines who should be replied to the email.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "replyTo", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O e-mail de quem vai receber o e-mail como resposta."
+    @MethodDoc(
+            description = "Defines who should be replied to the email.",
+            parameters = @ParameterDoc(
+                    name = "replyTo",
+                    description = "The e-mail of whoever will receive the e-mail as a reply."
             ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The e-mail of who will receive the e-mail as a reply."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setReplyTo(String replyTo) {
         this.replyTo = replyTo;
         return this;
@@ -765,25 +376,10 @@ public class SMTP extends ResourceBase {
         return setReplyTo(replyTo);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o prefixo do título do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the prefix of the e-mail title.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O prefixo do título que vai ir no e-mail."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The prefix of the title that will go in the e-mail."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the prefix of the e-mail title.",
+            returnDescription = "The prefix of the title that will go in the e-mail."
+    )
     public String getSubjectPrefix() {
         return subjectPrefix;
     }
@@ -791,37 +387,14 @@ public class SMTP extends ResourceBase {
         return getSubjectPrefix();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o prefixo do título do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the prefix of the e-mail title.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "subjectPrefix", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "tituloPrefixo",
-                    description = "O prefixo do título que vai ir no e-mail."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
+    @MethodDoc(
+            description = "Defines the prefix of the e-mail title.",
+            parameters = @ParameterDoc(
+                    name = "subjectPrefix",
                     description = "The prefix of the title that will go in the e-mail."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+            ),
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setSubjectPrefix(String subjectPrefix) {
         this.subjectPrefix = subjectPrefix;
         return this;
@@ -830,25 +403,10 @@ public class SMTP extends ResourceBase {
         return setSubjectPrefix(subjectPrefix);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o título do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the title of the email.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O título que vai ir no e-mail."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The title that will go in the e-mail."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the title of the email.",
+            returnDescription = "The title that will go in the e-mail."
+    )
     public String getSubject() {
         return subject;
     }
@@ -856,37 +414,11 @@ public class SMTP extends ResourceBase {
         return getSubject();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o título do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Sets the title of the e-mail.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "subject", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "titulo",
-                    description = "O título que vai ir no e-mail."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The title that will go in the e-mail."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Sets the title of the e-mail.",
+            parameters = @ParameterDoc(name = "subject", description = "The title that will go in the e-mail."),
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setSubject(String subject) {
         this.subject = subject;
         return this;
@@ -895,25 +427,10 @@ public class SMTP extends ResourceBase {
         return setSubject(subject);
     }
     
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o texto do corpo do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the body text of the e-mail.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O texto que vai ir no e-mail."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The text that will go in the e-mail."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the body text of the e-mail.",
+            returnDescription = "The text that will go in the e-mail."
+    )
     public String getText() {
         return text;
     }
@@ -921,37 +438,11 @@ public class SMTP extends ResourceBase {
         return getText();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o texto do corpo do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the body text of the e-mail.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "text", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "texto",
-                    description = "O texto que vai ir no e-mail."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The text that will go in the e-mail."
-            )
-        }),
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Defines the body text of the e-mail.",
+            parameters = @ParameterDoc(name = "text", description = "The text that will go in the e-mail."),
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setText(String text) {
         this.text = text;
         return this;
@@ -960,25 +451,10 @@ public class SMTP extends ResourceBase {
         return setText(text);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o HTML do corpo do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the HTML of the e-mail body.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O HTML que vai ir no e-mail."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The HTML that will go in the e-mail."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the HTML of the e-mail body.",
+            returnDescription = "The HTML that will go in the e-mail."
+    )
     public String getHTML() {
         return html;
     }
@@ -986,36 +462,11 @@ public class SMTP extends ResourceBase {
         return getHTML();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o HTML do corpo do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the HTML of the e-mail body.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "html", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    description = "O HTML que vai ir no e-mail."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The HTML that will go in the e-mail."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Defines the HTML of the e-mail body.",
+            parameters = @ParameterDoc(name = "html", description = "The HTML that will go in the e-mail."),
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setHTML(String html) {
         this.html = html;
         return this;
@@ -1024,25 +475,10 @@ public class SMTP extends ResourceBase {
         return setHTML(html);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Obtém o subtipo do multipart como por exemplo `mixed`, `alternative`, `digest` e `parallel`.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Gets the multipart subtype such as `mixed`,` alternative`, `digest` and` parallel`.",
-                howToUse = { })
-    }, parameters = { }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "O subtipo do multipart."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "The multipart subtype."
-        )
-    })
+    @MethodDoc(
+            description = "Gets the multipart subtype, such as `mixed`, `alternative`, `digest` and `parallel`.",
+            returnDescription = "The multipart subtype."
+    )
     public String getMultipartSubtype() {
         return multipartSubtype;
     }
@@ -1050,37 +486,11 @@ public class SMTP extends ResourceBase {
         return getMultipartSubtype();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Define o subtipo do multipart como por exemplo `mixed`, `alternative`, `digest` e `parallel`.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Defines the multipart subtype such as `mixed`,` alternative`, `digest` and` parallel`.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "multipartSubtype", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "multipartSubtipo",
-                    description = "O subtipo do multipart."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The multipart subtype."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Defines the multipart subtype, such as `mixed`, `alternative`, `digest` and `parallel`.",
+            parameters = @ParameterDoc(name = "multipartSubtype", description = "The multipart subtype."),
+            returnDescription = "Current SMTP object."
+    )
     public SMTP setMultipartSubtype(String multipartSubtype) {
         this.multipartSubtype = multipartSubtype;
         return this;
@@ -1089,81 +499,26 @@ public class SMTP extends ResourceBase {
         return setMultipartSubtype(html);
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Adiciona ficheiro de anexo ao e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Add attachment file to e-mail.",
-                howToUse = { })
-    }, parameters = {
-        @ParameterDoc(name = "name", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "nome",
-                    description = "O nome do anexo."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The name of the attachment."
-            )
-        }),
-        @ParameterDoc(name = "type", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "tipo",
-                    description = "O tipo de conteúdo do anexo, por exemplo image/png, text/html, application/zip, e muitos outros..."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The content type of the attachment, for example image/png, text/html, application/zip, and many others..."
-            )
-        }),
-        @ParameterDoc(name = "file", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "ficheiro",
-                    description = "O ficheiro."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The file."
-            )
-        }),
-        @ParameterDoc(name = "contentId", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "idConteudo",
-                    description = "O ID do anexo para ser utilizado no conteúdo HTML como `<img src=\"cid:anexo\"/>`."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "The attachment ID to be used in HTML content as `<img src=\"cid:attachment\"/>`."
-            )
-        }),
-        @ParameterDoc(name = "inline", translations = {
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.PT,
-                    name = "emLinha",
-                    description = "Se é ou não para ser injetado no conteúdo."
-            ),
-            @ParameterTranslationDoc(
-                    language = LanguageDoc.EN,
-                    description = "Whether or not to be injected into the content."
-            )
-        })
-    }, returns = {
-        @ReturnTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Objeto SMTP atual."
-        ),
-        @ReturnTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Current SMTP object."
-        )
-    })
+    @MethodDoc(
+            description = "Adds an attachment file to the e-mail.",
+            parameters = {
+                    @ParameterDoc(name = "name", description = "The name of the attachment."),
+                    @ParameterDoc(
+                            name = "type",
+                            description = "The content type of the attachment, for example image/png, text/html, application/zip, and many others..."
+                    ),
+                    @ParameterDoc(name = "file", description = "The file."),
+                    @ParameterDoc(
+                            name = "contentId",
+                            description = "The attachment ID to be used in HTML content as `<img src=\"cid:attachment\"/>`."
+                    ),
+                    @ParameterDoc(
+                            name = "inline",
+                            description = "Whether or not to be injected into the content."
+                    )
+            },
+            returnDescription = "Current SMTP object."
+    )
     public SMTP attachment(String name, String type, File file, String contentId, boolean inline) {
         transport.addAttachment(
                 name, type, file, contentId, inline
@@ -1223,16 +578,9 @@ public class SMTP extends ResourceBase {
         return transport.getSession();
     }
 
-    @MethodDoc(translations = {
-        @MethodTranslationDoc(
-                language = LanguageDoc.PT,
-                description = "Realiza o envio do e-mail.",
-                howToUse = { }),
-        @MethodTranslationDoc(
-                language = LanguageDoc.EN,
-                description = "Performs the sending of the e-mail.",
-                howToUse = { })
-    }, parameters = { }, returns = { })
+    @MethodDoc(
+            description = "Performs the sending of the e-mail."
+    )
     public void send() {
         if (!enabled) {
             return;

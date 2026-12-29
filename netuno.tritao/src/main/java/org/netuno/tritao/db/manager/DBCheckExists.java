@@ -31,25 +31,19 @@ import org.netuno.tritao.hili.Hili;
  * Check Exists Operations
  * @author Eduardo Fonseca Velasques - @eduveks
  */
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language=LanguageDoc.PT,
-                title = "DBCheckExists",
-                introduction = "Verifica se sequências, tabelas, colunas e indexes existem na base de dados.",
-                howToUse = {
-                        @SourceCodeDoc(
-                                type = SourceCodeTypeDoc.JavaScript,
-                                code = "if (!_db.checkExists().table(\"client\")) {\n"
-                                + "    _db.table().create(\n"
-                                + "        \"client\",\n"
-                                + "        _db.column().setName(\"id\").setType(\"int\").setPrimaryKey(true),\n"
-                                + "        _db.column().setName(\"name\").setType(\"varchar\").setNotNull(true).setDefault()\n"
-                                + "    );\n"
-                                + "}"
-                        )
-                }
+@LibraryDoc(
+        title = "DBCheckExists",
+        introduction = "Checks whether sequences, tables, columns and indexes exist in the database.",
+        howToUse = @SourceCodeDoc(
+                code = "if (!_db.checkExists().table(\"client\")) {\n"
+                        + "    _db.table().create(\n"
+                        + "        \"client\",\n"
+                        + "        _db.column().setName(\"id\").setType(\"int\").setPrimaryKey(true),\n"
+                        + "        _db.column().setName(\"name\").setType(\"varchar\").setNotNull(true).setDefault()\n"
+                        + "    );\n"
+                        + "}"
         )
-})
+)
 public class DBCheckExists extends ManagerBase {
 
     public DBCheckExists(BuilderBase base) {

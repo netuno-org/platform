@@ -29,20 +29,10 @@ import org.netuno.tritao.hili.Hili;
  * @author Eduardo Fonseca Velasques - @eduveks
  */
 @Resource(name = "req")
-@LibraryDoc(translations = {
-        @LibraryTranslationDoc(
-                language = LanguageDoc.PT,
-                title = "Req",
-                introduction = "Permite realizar a obtenção de dados dos pedidos HTTP, ou seja da requisição.",
-                howToUse = { }
-        ),
-        @LibraryTranslationDoc(
-                language = LanguageDoc.EN,
-                title = "Req",
-                introduction = "Allows you to obtain data from HTTP requests.",
-                howToUse = { }
-        )
-})
+@LibraryDoc(
+        title = "Req",
+        introduction = "Allows you to obtain data from HTTP requests."
+)
 public class Req extends ResourceBaseValues {
 
     public Values get = getProteu().getRequestGet();
