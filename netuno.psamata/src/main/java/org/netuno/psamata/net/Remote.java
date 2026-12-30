@@ -613,7 +613,11 @@ public class Remote {
             boolean isRequestBodyString = dataReady != null && !dataReady.isEmpty() && !contentType.equals(contentTypeMultipartFormData);
             boolean isContentTypeLoaded = false;
             if (isRequestBodyString) {
-                builder.header("Content-Type", contentType + "; charset=" + getCharset());
+                if (isJSON() || isForm()) {
+                    builder.header("Content-Type", contentType);
+                } else {
+                    builder.header("Content-Type", contentType + "; charset=" + getCharset());
+                }
                 isContentTypeLoaded = true;
             } else if (data != null && !data.isEmpty() && contentType.equals(contentTypeMultipartFormData)) {
                 builder.header("Content-Type", contentType + "; boundary=" + boundary);
