@@ -1,5 +1,10 @@
 {
   "compilerOptions": {
+    "moduleResolution": "NodeNext",
+    "module": "NodeNext",
+    "target": "ES2022",
+    "allowJs": true,
+    "checkJs": false,
     "paths": {
       "#actions/*": ["./actions/*"],
       "#components/*": ["./components/*"],
@@ -7,9 +12,11 @@
       "#reports/*": ["./reports/*"],
       "#services/*": ["./services/*"],
       "#setup/*": ["./setup/*"],
-      "#templates/*": ["./templates/*"],
+      "#templates/*": ["./templates/*"]
     },
-    "moduleResolution": "NodeNext",
-    "allowImportingTsExtensions": true
-  }
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+  },
+  "include": ["**/*"],
+  "exclude": ["node_modules"]
 }
