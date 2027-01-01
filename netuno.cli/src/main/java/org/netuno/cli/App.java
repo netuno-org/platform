@@ -496,6 +496,7 @@ public class App implements MainArg {
 
         AppPath.copyApp(appPath, null, "_.gitignore");
         AppPath.copyApp(appPath, null, ".editorconfig");
+        AppPath.copyApp(appPath, null, "AGENTS.md");
 
         Values configJSON = new Values();
         configJSON.set("name", name);
