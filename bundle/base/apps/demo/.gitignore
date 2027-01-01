@@ -5,6 +5,7 @@ node_modules/
 .DS_Store
 *.log
 .idea/
+.openidea/
 .metadata/
 .vscode
 
